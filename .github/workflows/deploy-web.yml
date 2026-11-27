@@ -8,8 +8,12 @@ on:
       - 'web/**'
       - 'data/**'
       - '.github/workflows/deploy-web.yml'
+  workflow_run:
+    workflows:
+      - 'Watch WF2027 Lotto'
+    types:
+      - completed
   workflow_dispatch:
-  workflow_call:
 
 permissions:
   contents: read
@@ -22,6 +26,7 @@ concurrency:
 
 jobs:
   deploy:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
