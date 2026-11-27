@@ -1,0 +1,76 @@
+name: Watch WF2027 Lotto
+
+on:
+  schedule:
+    # เช็กทุก 30 นาที ช่วง 08:00–21:30 JST (23:00 UTC และ 00:00–12:30 UTC) กันพลาด Lotto เปิดเช้า-ปิดเย็น
+    - cron: '*/30 0-12,23 * * *'
+    # เช็กเสริมช่วงดึก 02:00 JST (17:00 UTC) เผื่อประกาศเที่ยงคืนญี่ปุ่น
+    - cron: '0 17 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'ทดสอบรันแบบ Dry-Run (ไม่ส่งแจ้งเตือนจริง และไม่ commit ไฟล์)'
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    outputs:
+      committed: ${{ steps.commit.outputs.committed }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run Zero-Token Watcher Bot (Node.js)
+        id: watcher
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            node watcher/check_updates.mjs --dry-run
+          elif [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            node watcher/check_updates.mjs --force-save
+          else
+            # อัปเดตทันทีเมื่อเว็บเปลี่ยน/ถึงวัน Milestone และบังคับ Heartbeat อย่างน้อยทุก 7 วัน (168 ชม.) กัน GitHub ปิด Cron หลัง 60 วัน
+            node watcher/check_updates.mjs --heartbeat-hours 168
+          fi
+
+      - name: Auto-commit updated data/bot_status.json
+        id: commit
+        if: ${{ inputs.dry_run != true }}
+        run: |
+          git config user.name "wf2027-watcher-bot[bot]"
+          git config user.email "wf2027-watcher-bot[bot]@users.noreply.github.com"
+          if git diff --quiet data/bot_status.json; then
+            echo "No changes in data/bot_status.json to commit."
+            echo "committed=false" >> "$GITHUB_OUTPUT"
+          else
+            git add data/bot_status.json
+            git commit -m "chore(bot): update bot_status.json [skip ci]"
+            git push
+            echo "committed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  # สั่งทริกเกอร์ deploy-web.yml ทันทีเมื่อ bot_status.json ถูก commit ใหม่ (ไม่ต้องใช้ PAT)
+  deploy-dashboard:
+    needs: watch
+    if: ${{ needs.watch.outputs.committed == 'true' }}
+    uses: ./.github/workflows/deploy-web.yml
+    permissions:
+      contents: read
+      pages: write
+      id-token: write

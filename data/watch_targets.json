@@ -1,0 +1,157 @@
+{
+  "meta": {
+    "schema_version": 2,
+    "description": "รายการเว็บที่บอท Zero-Token เฝ้าดู (รองรับทั้งเว็บเฝ้า Lotto ถาวรตลอดปีแบบแจ้งทุกโพสต์ใหม่ และเว็บประกาศงานเฉพาะกิจ)",
+    "updated_at": "2026-11-27",
+    "alert_modes": {
+      "any_post": "แจ้งเตือนทันทีทุกครั้งที่เนื้อหา/โพสต์เปลี่ยน โดยไม่ต้องรอคีย์เวิร์ดเฉพาะงาน (เหมาะกับค่ายที่เปิด Lotto ตลอดปี)",
+      "keywords_or_change": "แจ้งเตือนเมื่อหน้าเว็บเปลี่ยน พร้อมไฮไลต์คีย์เวิร์ดสำคัญ (เช่น 当日版権, エリアマップ, 企業)"
+    },
+    "default_keywords": [
+      "WF2027",
+      "Wonder Festival",
+      "ワンフェス",
+      "Lotto",
+      "Lottery",
+      "抽選",
+      "事前選考抽選",
+      "2027"
+    ]
+  },
+  "targets": [
+    {
+      "id": "headlock-studio-info",
+      "name_en": "Headlock Studio — Information List",
+      "name_jp": "ヘッドロックスタジオ お知らせ一覧",
+      "url": "https://headlockstudio.com/content/",
+      "priority": "CRITICAL",
+      "scope": "permanent",
+      "alert_mode": "any_post",
+      "category": "Sofubi / Year-Round Lotto",
+      "enabled": true,
+      "keywords": [
+        "Lotto",
+        "Lottery",
+        "抽選",
+        "事前選考抽選",
+        "選考",
+        "応募",
+        "OPEN",
+        "WF2027",
+        "ワンフェス"
+      ],
+      "ignore_selectors": [
+        "script",
+        "style",
+        "noscript",
+        "svg",
+        "iframe",
+        "footer"
+      ],
+      "notes": "เฝ้าถาวรตลอดปี — แจ้งเตือนทุกโพสต์ใหม่ทันทีพร้อม Text Diff โดยไม่ต้องรอคีย์เวิร์ด WF2027"
+    },
+    {
+      "id": "headlock-studio-home",
+      "name_en": "Headlock Studio (Homepage News)",
+      "name_jp": "ヘッドロックスタジオ トップ",
+      "url": "https://www.headlockstudio.com/",
+      "priority": "CRITICAL",
+      "scope": "permanent",
+      "alert_mode": "any_post",
+      "category": "Sofubi / Year-Round Lotto",
+      "enabled": true,
+      "keywords": [
+        "Lotto",
+        "Lottery",
+        "抽選",
+        "事前選考抽選",
+        "WF2027",
+        "ワンフェス"
+      ],
+      "ignore_selectors": [
+        "script",
+        "style",
+        "noscript",
+        "svg",
+        "iframe",
+        "footer"
+      ],
+      "notes": "เฝ้าถาวรตลอดปี — เช็กหัวข้อส่วน News LIST หน้าแรกสำรองคู่กับหน้า /content/"
+    },
+    {
+      "id": "wonfes-official",
+      "name_en": "Wonder Festival 2027 [W] Official",
+      "name_jp": "ワンダーフェスティバル2027[冬] 公式",
+      "url": "https://wonfes.jp/specialsite/",
+      "priority": "HIGH",
+      "scope": "wf2027-winter",
+      "alert_mode": "keywords_or_change",
+      "category": "Official Event Trigger",
+      "enabled": true,
+      "keywords": [
+        "当日版権",
+        "エリアマップ",
+        "企業",
+        "会場マップ",
+        "ディーラー",
+        "WF2027",
+        "チケット",
+        "抽選"
+      ],
+      "trigger_keywords": [
+        "当日版権",
+        "エリアマップ",
+        "企業"
+      ],
+      "ignore_selectors": [
+        "script",
+        "style",
+        "noscript",
+        "svg",
+        "iframe",
+        "footer"
+      ],
+      "notes": "จับสัญญาณอัปเดตแผนงาน: 当日版権 (รายชื่อลิขสิทธิ์วันเดียว ม.ค. 2027), エリアマップ (ผังฮอลล์), 企業 (ข่าวบูธบริษัท)"
+    },
+    {
+      "id": "wonfes-ticket",
+      "name_en": "Wonder Festival 2027 [W] Tickets",
+      "name_jp": "ワンフェス2027[冬] 入場チケット",
+      "url": "https://wonfes.jp/specialsite/ticket/",
+      "priority": "HIGH",
+      "scope": "wf2027-winter",
+      "alert_mode": "keywords_or_change",
+      "category": "Official Ticket Trigger",
+      "enabled": true,
+      "keywords": [
+        "海外在住者",
+        "For overseas customer",
+        "A区分",
+        "B区分",
+        "C区分",
+        "完売",
+        "12月18日",
+        "優先入場券",
+        "当日版権",
+        "エリアマップ",
+        "企業"
+      ],
+      "trigger_keywords": [
+        "海外在住者",
+        "完売",
+        "当日版権",
+        "エリアマップ",
+        "企業"
+      ],
+      "ignore_selectors": [
+        "script",
+        "style",
+        "noscript",
+        "svg",
+        "iframe",
+        "footer"
+      ],
+      "notes": "จับลิงก์ซื้อตั๋ว Overseas (18 ธ.ค. 12:00 JST / 10:00 น. ไทย) และการแจ้งสถานะ完売/แบ่งรอบเข้างาน"
+    }
+  ]
+}

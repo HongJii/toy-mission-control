@@ -1,0 +1,19 @@
+{
+  "name": "Reseller Mission Control — WF2027 & Sofubi Radar",
+  "short_name": "Mission Control",
+  "description": "Zero-Token Lotto Watcher, Dealer Radar & Offline Checklist for Sofubi / Designer Toy Resellers",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b0f19",
+  "theme_color": "#0b0f19",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "meta": {
+    "schema_version": 2,
+    "description": "รายการแบรนด์ที่เฝ้า Lotto ถาวรตลอดทั้งปี (แยกขาดจากงาน Event เฉพาะกิจ — เพิ่ม/ลดแบรนด์ได้ง่าย)",
+    "updated_at": "2026-11-27",
+    "status_flow": [
+      "Watching",
+      "Open",
+      "Applied",
+      "Won",
+      "Claimed"
+    ]
+  },
+  "brands": [
+    {
+      "id": "headlock-studio-permanent",
+      "target_id": "headlock-studio-info",
+      "featured": true,
+      "priority": "CRITICAL",
+      "brand_en": "Headlock Studio",
+      "brand_jp": "ヘッドロックスタジオ",
+      "product_en": "Year-Round Sofubi & Event Pre-Selection Lotto",
+      "product_jp": "事前選考抽選・新作ソフビ抽選（通年監視）",
+      "status": "Watching",
+      "watch_rule": "แจ้งเตือนทุกโพสต์ใหม่ (Any Post) + Text Diff",
+      "open_date": "สุ่มประกาศเป็นรอบตลอดปี (เช็กทุก 30 นาทีช่วง 08:00–21:30 JST)",
+      "close_date": "มักปิดรับไวภายในวันเดียว — ต้องรีบกดเมื่อบอทแจ้งเตือน",
+      "estimated_jpy": 25000,
+      "est_margin_thb": 12000,
+      "url": "https://headlockstudio.com/content/",
+      "home_url": "https://www.headlockstudio.com/",
+      "last_verified": "2026-11-27",
+      "notes": "แบรนด์หลักที่เฝ้าตลอดปี — บอทจับทั้งหน้า /content/ และหน้าแรก แจ้งเข้า Discord/Telegram ทันทีที่มีโพสต์ใหม่พร้อมข้อความส่วนที่เปลี่ยนจริง"
+    }
+  ]
+}

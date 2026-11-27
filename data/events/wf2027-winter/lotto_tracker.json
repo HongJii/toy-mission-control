@@ -1,0 +1,78 @@
+{
+  "meta": {
+    "event_id": "wf2027-winter",
+    "event": "Wonder Festival 2027 [Winter]",
+    "event_dates": "2027-02-13 to 2027-02-14",
+    "updated_at": "2026-11-27",
+    "source_url": "https://wonfes.jp/specialsite/ticket/",
+    "status_flow": [
+      "Watching",
+      "Open",
+      "Applied",
+      "Won",
+      "Claimed"
+    ]
+  },
+  "items": [
+    {
+      "id": "wf2027-overseas-cat-a-sat",
+      "target_id": "wonfes-ticket",
+      "priority": "CRITICAL",
+      "brand_en": "Overseas 1DAY Pass — Category A (วันเสาร์ 13 ก.พ.)",
+      "brand_jp": "海外在住者向け 前売り入場券 1DAY（A区分・2/13土）",
+      "status": "Watching",
+      "day": "SAT",
+      "open_date": "18 ธ.ค. 2026 เวลา 10:00 น. ไทย (12:00 JST)",
+      "close_date": "มาก่อนได้ก่อน จนกว่ากลุ่ม A หมด",
+      "estimated_jpy": 3700,
+      "url": "https://wonfes.jp/specialsite/ticket/",
+      "last_verified": "2026-11-27",
+      "notes": "แนะนำที่สุดสำหรับต่างชาติ! ราคา ¥3,700/คน (ทีม 2 คน = ¥7,400) ได้คิวเข้ากลุ่ม A ต่อจาก Priority"
+    },
+    {
+      "id": "wf2027-overseas-cat-a-sun",
+      "target_id": "wonfes-ticket",
+      "priority": "CRITICAL",
+      "brand_en": "Overseas 1DAY Pass — Category A (วันอาทิตย์ 14 ก.พ.)",
+      "brand_jp": "海外在住者向け 前売り入場券 1DAY（A区分・2/14日）",
+      "status": "Watching",
+      "day": "SUN",
+      "open_date": "18 ธ.ค. 2026 เวลา 10:00 น. ไทย (12:00 JST)",
+      "close_date": "มาก่อนได้ก่อน จนกว่ากลุ่ม A หมด",
+      "estimated_jpy": 3700,
+      "url": "https://wonfes.jp/specialsite/ticket/",
+      "last_verified": "2026-11-27",
+      "notes": "จำเป็นมาก! วันอาทิตย์มีบูธ S-Tier เฉพาะวันอาทิตย์ (HxS, 暗黒エンターテイメント, 日ノ元重工) ต้องเข้ากลุ่ม A ให้ไวที่สุด (¥3,700 × 2 = ¥7,400)"
+    },
+    {
+      "id": "wf2027-2days-pass-warning",
+      "target_id": "wonfes-ticket",
+      "priority": "MEDIUM",
+      "brand_en": "Overseas 2DAYS Pass [⚠️ กลุ่ม C — ไม่แนะนำสำหรับวิ่งคิว]",
+      "brand_jp": "ワンフェス2DAYSパス（海外向け・両日ともC区分）",
+      "status": "Watching",
+      "day": "BOTH",
+      "open_date": "18 ธ.ค. 2026 เวลา 10:00 น. ไทย (12:00 JST)",
+      "close_date": "12 ก.พ. 2027 23:59 JST",
+      "estimated_jpy": 5200,
+      "url": "https://wonfes.jp/specialsite/ticket/",
+      "last_verified": "2026-11-27",
+      "notes": "⚠️ ข้อควรระวัง: 2DAYS Pass (¥5,200) ถูกจัดเข้ากลุ่ม C ทั้ง 2 วัน (เข้าหลัง Priority → A → B) เสี่ยงพลาดของแรร์ แนะนำซื้อ 1DAY กลุ่ม A แยก 2 วันแทน"
+    },
+    {
+      "id": "wf2027-priority-domestic",
+      "target_id": "wonfes-ticket",
+      "priority": "HIGH",
+      "brand_en": "Priority Entry Ticket (เฉพาะในญี่ปุ่น Lawson e-tike)",
+      "brand_jp": "優先入場券（国内向け・ローチケ電子チケット抽選）",
+      "status": "Watching",
+      "day": "BOTH",
+      "open_date": "4 ธ.ค. 2026 12:00 JST (ปิด 14 ธ.ค. / ผล 17 ธ.ค.)",
+      "close_date": "14 ธ.ค. 2026 23:59 JST",
+      "estimated_jpy": 7500,
+      "url": "https://wonfes.jp/specialsite/ticket/",
+      "last_verified": "2026-11-27",
+      "notes": "¥7,500/วัน ต้องใช้เบอร์มือถือญี่ปุ่นยืนยันแอป Lawson e-tike — หากไม่มีเบอร์ญี่ปุ่นให้กด Overseas 1DAY กลุ่ม A วันที่ 18 ธ.ค. แทน"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": 2,
+  "default_event": "wf2027-winter",
+  "events": [
+    {
+      "id": "wf2027-winter",
+      "name": "Wonder Festival 2027 [Winter]",
+      "short_name": "WF2027 [Winter]",
+      "dates": "13–14 ก.พ. 2027",
+      "start_iso": "2027-02-13T10:00:00+09:00",
+      "venue": "Makuhari Messe (Halls 1–8)",
+      "status": "ACTIVE",
+      "currency": "JPY",
+      "team_size": 2,
+      "data_dir": "events/wf2027-winter",
+      "notes": "งานหลัก 2 วันเต็ม — โฟกัส Sofubi / Designer Toy / Corporate Exclusive สำหรับตลาดเมก้าสะพานเหล็ก + จีน/ไทย"
+    },
+    {
+      "id": "wf2027-summer",
+      "name": "Wonder Festival 2027 [Summer]",
+      "short_name": "WF2027 [Summer]",
+      "dates": "ก.ค. 2027 (รอประกาศทางการ)",
+      "start_iso": "2027-07-25T10:00:00+09:00",
+      "venue": "Makuhari Messe",
+      "status": "PLANNED",
+      "currency": "JPY",
+      "team_size": 2,
+      "data_dir": "events/wf2027-summer",
+      "notes": "โครงสร้างเตรียมพร้อมสำหรับงานถัดไป — คัดลอกและอัปเดตไฟล์ใน data/events/wf2027-summer/ เมื่อมีประกาศทางการ"
+    }
+  ]
+}

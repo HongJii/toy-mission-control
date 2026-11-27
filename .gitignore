@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Local environment secrets (NEVER commit tokens or webhooks)
+.env
+.env.local
+
+# Build / Pages staging
+_site/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

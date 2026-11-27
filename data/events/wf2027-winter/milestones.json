@@ -1,0 +1,60 @@
+{
+  "meta": {
+    "event_id": "wf2027-winter",
+    "event_name": "Wonder Festival 2027 [Winter]",
+    "updated_at": "2026-11-27",
+    "source_url": "https://wonfes.jp/specialsite/ticket/"
+  },
+  "milestones": [
+    {
+      "id": "wf2027-ticket-remind-dec15",
+      "title": "เตือนล่วงหน้า 3 วัน: เตรียมกดตั๋ว WF2027 Overseas 1DAY (กลุ่ม A)",
+      "event_date": "2026-12-18",
+      "alert_date": "2026-12-15",
+      "priority": "HIGH",
+      "category": "Ticket Prep",
+      "url": "https://wonfes.jp/specialsite/ticket/",
+      "notes": "เตรียมบัตรเครดิต/YouTrip/Travel Card สำหรับ 2 คน (¥3,700 × 2 วัน × 2 คน = ¥14,800) และตั้งนาฬิกาปลุกวันที่ 18 ธ.ค. เวลา 09:50 น. ไทย (เปิดขาย 10:00 น. ไทย / 12:00 JST)"
+    },
+    {
+      "id": "wf2027-ticket-remind-dec17",
+      "title": "เตือนล่วงหน้า 1 วัน: พรุ่งนี้ 10:00 น. ไทย กดตั๋ว Overseas 1DAY กลุ่ม A!",
+      "event_date": "2026-12-18",
+      "alert_date": "2026-12-17",
+      "priority": "CRITICAL",
+      "category": "Ticket Prep",
+      "url": "https://wonfes.jp/specialsite/ticket/",
+      "notes": "พรุ่งนี้ 18 ธ.ค. 10:00 น. ไทย (12:00 JST) เปิดขาย Overseas 1DAY Pass Category A (¥3,700) — ย้ำ: กด 1DAY แยกทั้งวันเสาร์และวันอาทิตย์ ห้ามหลงกด 2DAYS Pass ¥5,200 เพราะโดนจัดเข้ากลุ่ม C!"
+    },
+    {
+      "id": "wf2027-ticket-drop-dec18",
+      "title": "D-DAY! เปิดขายตั๋ว WF2027 Overseas 1DAY Category A (10:00 น. ไทย)",
+      "event_date": "2026-12-18",
+      "alert_date": "2026-12-18",
+      "priority": "CRITICAL",
+      "category": "Ticket Drop",
+      "url": "https://wonfes.jp/specialsite/ticket/",
+      "notes": "รีบเข้าลิงก์ซื้อตั๋ว For overseas customer เวลา 10:00 น. ไทย (12:00 JST) กด 1DAY Category A ทั้งเสาร์ 13 ก.พ. และอาทิตย์ 14 ก.พ. ให้ครบ 2 คน"
+    },
+    {
+      "id": "wf2027-license-map-jan10",
+      "title": "เช็กประกาศ 当日版権 (ลิขสิทธิ์วันเดียว) + エリアマップ (ผังฮอลล์)",
+      "event_date": "2027-01-15",
+      "alert_date": "2027-01-10",
+      "priority": "HIGH",
+      "category": "Plan Update",
+      "url": "https://wonfes.jp/specialsite/",
+      "notes": "ช่วง ม.ค. 2027 เว็บทางการจะปล่อยรายชื่อ作品ลิขสิทธิ์วันเดียวและผังฮอลล์ — กลับมาอัปเดตเลขบูธ (Hall 1–8) และจัดเส้นทางวิ่งวันเสาร์/อาทิตย์ใน booths.json"
+    },
+    {
+      "id": "wf2027-final-prep-feb06",
+      "title": "นับถอยหลัง 7 วันก่อน WF2027: สรุปเงินเยนสด, โควต้ากระเป๋า S/M/L และอีเมล Lotto",
+      "event_date": "2027-02-13",
+      "alert_date": "2027-02-06",
+      "priority": "HIGH",
+      "category": "Final Prep",
+      "url": "https://wonfes.jp/specialsite/",
+      "notes": "ตรวจเช็กยอดเงินเยนสดสำหรับบูธ Sofubi ที่ไม่รับบัตร, แคป QR ตั๋วกลุ่ม A, พาสปอร์ตตัวจริง และเช็กแอป PWA ออฟไลน์บนมือถือทั้ง 2 เครื่อง"
+    }
+  ]
+}
