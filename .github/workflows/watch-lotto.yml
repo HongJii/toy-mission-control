@@ -13,6 +13,11 @@ on:
         required: false
         type: boolean
         default: false
+      test_alert:
+        description: 'ยิงข้อความทดสอบเข้า Discord ทั้ง 2 ห้อง (Brand Lotto + Event/Milestones)'
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -32,10 +37,13 @@ jobs:
       - name: Run Zero-Token Watcher Bot (Node.js)
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          DISCORD_EVENT_WEBHOOK_URL: ${{ secrets.DISCORD_EVENT_WEBHOOK_URL }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
-          if [ "${{ inputs.dry_run }}" = "true" ]; then
+          if [ "${{ inputs.test_alert }}" = "true" ]; then
+            node watcher/check_updates.mjs --test-alert
+          elif [ "${{ inputs.dry_run }}" = "true" ]; then
             node watcher/check_updates.mjs --dry-run
           else
             # บันทึกเวลาเช็กล่าสุดลง bot_status.json ทุกรอบ (แต่ส่ง Discord/Telegram เฉพาะเมื่อมี Text Diff จริงเท่านั้น!)
@@ -44,7 +52,7 @@ jobs:
           fi
 
       - name: Auto-commit updated data/bot_status.json
-        if: ${{ inputs.dry_run != true }}
+        if: ${{ inputs.dry_run != true && inputs.test_alert != true }}
         run: |
           git config user.name "wf2027-watcher-bot[bot]"
           git config user.email "wf2027-watcher-bot[bot]@users.noreply.github.com"

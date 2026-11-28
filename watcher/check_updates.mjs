@@ -277,9 +277,24 @@ function escapeTelegramHtml(str) {
   return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
+function resolveDiscordWebhook(alert) {
+  const brandUrl = (process.env.DISCORD_WEBHOOK_URL || "").trim();
+  const eventUrl = (process.env.DISCORD_EVENT_WEBHOOK_URL || "").trim();
+
+  // Brand Lotto year-round (any_post) -> DISCORD_WEBHOOK_URL
+  if (alert.kind === "web_change" && alert.alert_mode === "any_post") {
+    return { url: brandUrl, channel: "discord:brand" };
+  }
+  // Event triggers (keywords_or_change) & Milestones -> DISCORD_EVENT_WEBHOOK_URL (fallback to DISCORD_WEBHOOK_URL)
+  if (eventUrl) {
+    return { url: eventUrl, channel: "discord:event" };
+  }
+  return { url: brandUrl, channel: "discord:fallback" };
+}
+
 async function sendDiscordAlert(alert) {
-  const webhookUrl = (process.env.DISCORD_WEBHOOK_URL || "").trim();
-  if (!webhookUrl) return false;
+  const { url: webhookUrl, channel } = resolveDiscordWebhook(alert);
+  if (!webhookUrl) return null;
 
   const color = PRIORITY_COLORS[alert.priority] || 0x38bdf8;
   const fields = [];
@@ -305,7 +320,12 @@ async function sendDiscordAlert(alert) {
   }
   if (alert.url) fields.push({ name: "ลิงก์เป้าหมาย", value: alert.url, inline: false });
 
-  const titlePrefix = alert.kind === "milestone" ? "⏰ [REMINDER]" : `[${alert.priority}] ตรวจพบอัปเดต:`;
+  const titlePrefix =
+    alert.kind === "milestone"
+      ? "⏰ [REMINDER]"
+      : alert.alert_mode === "any_post"
+        ? `🚨 [BRAND LOTTO | ${alert.priority}]`
+        : `🗓️ [EVENT | ${alert.priority}]`;
   const payload = JSON.stringify({
     username: "Reseller Mission Control Bot",
     embeds: [
@@ -327,7 +347,7 @@ async function sendDiscordAlert(alert) {
     timeoutMs: 15000,
   });
   if (res.status < 200 || res.status >= 300) throw new Error(`Discord HTTP ${res.status}: ${res.text.slice(0, 200)}`);
-  return true;
+  return channel;
 }
 
 async function sendTelegramAlert(alert) {
@@ -375,15 +395,17 @@ async function sendTelegramAlert(alert) {
 }
 
 async function dispatchNotifications(alert, dryRun) {
+  const { channel: discordRoute } = resolveDiscordWebhook(alert);
   if (dryRun) {
-    console.log(`    [DRY-RUN] ข้ามการส่งแจ้งเตือนจริงสำหรับ ${alert.target_name}`);
+    console.log(`    [DRY-RUN] ข้ามการส่งแจ้งเตือนจริงสำหรับ ${alert.target_name} (route: ${discordRoute})`);
     return [];
   }
   const sent = [];
   try {
-    if (await sendDiscordAlert(alert)) {
-      sent.push("discord");
-      console.log("    [NOTIFY] ส่งแจ้งเตือนไปที่ Discord สำเร็จ");
+    const discordChannel = await sendDiscordAlert(alert);
+    if (discordChannel) {
+      sent.push(discordChannel);
+      console.log(`    [NOTIFY] ส่งแจ้งเตือนไปที่ Discord (${discordChannel}) สำเร็จ`);
     }
   } catch (err) {
     console.error(`    [WARN] ส่งแจ้งเตือน Discord ไม่สำเร็จ: ${err.message}`);
@@ -397,7 +419,7 @@ async function dispatchNotifications(alert, dryRun) {
     console.error(`    [WARN] ส่งแจ้งเตือน Telegram ไม่สำเร็จ: ${err.message}`);
   }
   if (sent.length === 0) {
-    console.log("    [INFO] ยังไม่ได้ตั้งค่า DISCORD_WEBHOOK_URL หรือ TELEGRAM_BOT_TOKEN/CHAT_ID");
+    console.log("    [INFO] ยังไม่ได้ตั้งค่า DISCORD_WEBHOOK_URL / DISCORD_EVENT_WEBHOOK_URL หรือ TELEGRAM_BOT_TOKEN");
   }
   return sent;
 }
@@ -457,16 +479,63 @@ function parseArgs(argv) {
     timeout: 20,
     heartbeatHours: 168,
     forceSave: false,
+    testAlert: false,
   };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === "--dry-run") args.dryRun = true;
     else if (a === "--force-save") args.forceSave = true;
+    else if (a === "--test-alert") args.testAlert = true;
     else if (a === "--target" && argv[i + 1]) args.target = argv[++i];
     else if (a === "--timeout" && argv[i + 1]) args.timeout = Number(argv[++i]) || 20;
     else if (a === "--heartbeat-hours" && argv[i + 1]) args.heartbeatHours = Number(argv[++i]) || 168;
   }
   return args;
+}
+
+async function runTestAlerts(dryRun) {
+  const ts = nowIsoUtc();
+  console.log("=".repeat(76));
+  console.log("Reseller Mission Control — Dual-Channel Test Alert");
+  console.log("=".repeat(76));
+
+  const brandAlert = {
+    kind: "web_change",
+    alert_mode: "any_post",
+    timestamp: ts,
+    target_id: "test-brand",
+    target_name: "Headlock Studio (Test Brand Lotto Room)",
+    url: "https://headlockstudio.com/content/",
+    priority: "CRITICAL",
+    reason: "✅ ทดสอบเชื่อมต่อห้อง Discord: Brand Lotto (ตลอดปี — DISCORD_WEBHOOK_URL)",
+    new_keywords: ["抽選"],
+    triggered_keywords: [],
+    matched_keywords: ["抽選"],
+    diff_preview: "+ [TEST] ตัวอย่างข้อความโพสต์ Lotto ใหม่จาก Headlock Studio",
+    old_hash: "0000000000",
+    new_hash: "1111111111",
+  };
+
+  const eventAlert = {
+    kind: "milestone",
+    alert_mode: "keywords_or_change",
+    timestamp: ts,
+    target_id: "test-event",
+    target_name: "WF2027 [Winter] (Test Event & Milestones Room)",
+    url: "https://wonfes.jp/specialsite/ticket/",
+    priority: "HIGH",
+    category: "Test Alert",
+    event_date: "2026-12-18",
+    reason: "✅ ทดสอบเชื่อมต่อห้อง Discord: Event & Milestones (DISCORD_EVENT_WEBHOOK_URL)",
+    notes: "ทดสอบแจ้งเตือนแยกห้องสำหรับข่าวงานอีเวนต์ (wonfes.jp) และ Milestones กันลืม",
+  };
+
+  console.log("\n[1/2] Sending Brand Lotto room test...");
+  await dispatchNotifications(brandAlert, dryRun);
+  console.log("\n[2/2] Sending Event & Milestones room test...");
+  await dispatchNotifications(eventAlert, dryRun);
+  console.log("\nDone.");
+  return 0;
 }
 
 function writeGitHubOutput(key, value) {
@@ -738,7 +807,7 @@ async function runWatcher(opts) {
 }
 
 const opts = parseArgs(process.argv.slice(2));
-runWatcher(opts)
+(opts.testAlert ? runTestAlerts(opts.dryRun) : runWatcher(opts))
   .then((code) => process.exit(code))
   .catch((err) => {
     console.error("[FATAL]", err);
