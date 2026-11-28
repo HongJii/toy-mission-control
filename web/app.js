@@ -38,6 +38,7 @@
     activeZone: "dashboard", // Default tab = ภาพรวม (Dashboard)
     activePhase: "phase1",
     boothFilters: { query: "", day: "ALL", grade: "ALL", risk: "ALL", category: "ALL" },
+    feedFilters: { query: "", scope: "ALL" },
     phase2Filters: { day: "ALL", status: "ALL" },
     checklistFilter: { day: "ALL", hideCollected: false },
   };
@@ -456,11 +457,10 @@
     const metaEl = document.getElementById("dash-feed-meta");
     const badgeEl = document.getElementById("dash-feed-badge");
     const sumEl = document.getElementById("dash-feed-summary");
-    const drawerSumEl = document.getElementById("dash-feed-drawer-summary");
-    const listEl = document.getElementById("dash-feed-list");
-    if (!sumEl || !listEl) return;
+    if (!sumEl) return;
 
     const items = feed?.items || [];
+    const sourcesCount = (feed?.meta?.sources || []).length;
     const lastCol = feed?.meta?.last_collected_at;
     const sevenDaysMs = 7 * 24 * 60 * 60 * 1000;
     const nowMs = Date.now();
@@ -473,24 +473,72 @@
 
     if (metaEl) {
       metaEl.textContent = lastCol
-        ? `กวาดล่าสุด ${formatBangkokTime(lastCol, true)} • สะสมทั้งหมด ${items.length} ชิ้น (ตรง Watchlist ${totalWl} ชิ้น)`
+        ? `กวาดล่าสุด ${formatBangkokTime(lastCol, true)} • ${sourcesCount || 10} แหล่ง RSS/Atom • สะสม ${items.length} ชิ้น (ตรง Watchlist ${totalWl})`
         : "กวาดวันละ 2 รอบ (09:00 / 21:00 JST) จาก RSS/Atom ฟีดหลัก • กรองเฉพาะข่าว WF2027";
     }
     if (badgeEl) {
       badgeEl.textContent = `+${recent7d.length} ชิ้น (7 วัน)`;
     }
     sumEl.innerHTML = `ช่วง 7 วันล่าสุด พบข่าวสินค้า ${escapeHtml(state.currentEvent?.short_name || "WF2027")} ใหม่ <strong>+${recent7d.length} ชิ้น</strong> (ตรง Watchlist <strong>${recent7dWl.length} ชิ้น</strong>)`;
-    if (drawerSumEl) {
-      drawerSumEl.textContent = `ดูรายการข่าวที่กวาดได้ทั้งหมด (${items.length} รายการ)`;
+  }
+
+  function renderPlannerFeedTab() {
+    const feed = state.eventFeedData;
+    const items = feed?.items || [];
+    const sources = feed?.meta?.sources || [];
+    const lastCol = feed?.meta?.last_collected_at;
+
+    const stepBadge = document.getElementById("phase-feed-badge");
+    if (stepBadge) stepBadge.textContent = items.length > 0 ? `${items.length} ข่าว` : "Bot #2";
+
+    const metaEl = document.getElementById("planner-feed-meta");
+    if (metaEl) {
+      metaEl.textContent = lastCol
+        ? `กวาดล่าสุด ${formatBangkokTime(lastCol, true)} • เฝ้าดู ${sources.length || 10} แหล่ง RSS/Atom • บังคับกรองเฉพาะข่าวที่มีคำ WF2027`
+        : "กวาดอัตโนมัติวันละ 2 รอบ (09:00 / 21:00 JST) • บังคับกรองเฉพาะข่าวที่มีคำ WF2027";
     }
 
+    const srcEl = document.getElementById("planner-feed-sources");
+    if (srcEl) {
+      srcEl.innerHTML = sources
+        .map((s) => `<span class="feed-source-pill ${s.status === "OK" ? "ok" : ""}">${s.status === "OK" ? "✓" : "!"} ${escapeHtml(s.name)} (${s.scanned ?? 0})</span>`)
+        .join("");
+    }
+
+    const { query, scope } = state.feedFilters;
+    const q = query.trim().toLowerCase();
+    const filtered = items.filter((it) => {
+      const wl = it.matched_watchlist || [];
+      const dl = it.matched_dealers || [];
+      if (scope === "WATCHLIST" && wl.length === 0) return false;
+      if (scope === "DEALER" && dl.length === 0 && wl.length === 0) return false;
+      if (q) {
+        const hay = [it.title, it.summary, it.source_name, wl.map((w) => w.brand_en).join(" "), dl.join(" ")]
+          .join(" ")
+          .toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    const countEl = document.getElementById("planner-feed-count-badge");
+    if (countEl) countEl.textContent = `${filtered.length} / ${items.length} รายการ`;
+
+    const listEl = document.getElementById("planner-feed-list");
+    if (!listEl) return;
+
     if (items.length === 0) {
-      listEl.innerHTML = `<p class="small muted" style="margin-top:6px;">ยังไม่มีบทความ WF2027 ในฟีดล่าสุด (บอทจะสะสมให้อัตโนมัติทุกวันเวลา 09:00 และ 21:00 JST)</p>`;
+      listEl.innerHTML = `<div class="empty-state">ยังไม่มีบทความ WF2027 ในฟีดล่าสุดทั้ง ${sources.length || 10} แหล่ง<br/><span class="small muted">บอท Bot #2 จะสะสมข่าวให้อัตโนมัติทุกวันเวลา 09:00 และ 21:00 JST เมื่อค่ายเริ่มปล่อยประกาศช่วง ธ.ค.–ม.ค.</span></div>`;
       return;
     }
 
-    listEl.innerHTML = items
-      .slice(0, 30)
+    if (filtered.length === 0) {
+      listEl.innerHTML = `<div class="empty-state">ไม่พบข่าวที่ตรงกับตัวกรองนี้</div>`;
+      return;
+    }
+
+    listEl.innerHTML = filtered
+      .slice(0, 60)
       .map((it) => {
         const wl = it.matched_watchlist || [];
         const dl = it.matched_dealers || [];
@@ -503,7 +551,7 @@
               ${wl.length === 0 && dl.length > 0 ? `<span class="badge badge-neutral">🏷️ ${escapeHtml(dl.slice(0, 2).join(", "))}</span>` : ""}
             </div>
             <div class="feed-item-title">${escapeHtml(it.title)}</div>
-            ${it.summary ? `<p class="small muted">${escapeHtml(it.summary.slice(0, 140))}${it.summary.length > 140 ? "..." : ""}</p>` : ""}
+            ${it.summary ? `<p class="small muted">${escapeHtml(it.summary.slice(0, 180))}${it.summary.length > 180 ? "..." : ""}</p>` : ""}
             <div class="small">
               <a href="${escapeHtml(it.url)}" target="_blank" rel="noopener noreferrer">เปิดอ่านข่าวต้นทาง ↗</a>
             </div>
@@ -781,6 +829,28 @@
             : b.plan_status === "skip"
               ? `<span class="badge badge-critical">✕ Skip</span>`
               : `<span class="draft-pill">DRAFT</span>`;
+        const hasItems = Array.isArray(b.items) && b.items.length > 0;
+        const isLongNote = String(b.notes || "").length > 135 || hasItems;
+        const skuHtml = hasItems
+          ? `<div class="booth-sku-list">${b.items
+              .map(
+                (it) =>
+                  `<div class="booth-sku-item"><span><strong>[${escapeHtml(it.grade)}]</strong> ${escapeHtml(it.name_en)}</span><span class="mono">${formatJpy(it.price_jpy)}</span></div>`
+              )
+              .join("")}</div>`
+          : "";
+        const noteBlock = isLongNote
+          ? `
+            <p class="notes-text notes-clamped">${escapeHtml(b.notes)}</p>
+            <details class="booth-note-details">
+              <summary>${hasItems ? `▾ ดู Multi-SKU (${b.items.length} รุ่น) & โน้ตเต็ม` : "▾ อ่านโน้ตเต็ม"}</summary>
+              <div class="booth-note-full">
+                <div>${escapeHtml(b.notes)}</div>
+                ${skuHtml}
+              </div>
+            </details>
+          `
+          : `<p class="notes-text">${escapeHtml(b.notes)}</p>`;
         return `
           <article class="card booth-card status-${escapeHtml(b.plan_status)}">
             <div class="booth-header">
@@ -797,7 +867,7 @@
               <span class="badge badge-neutral">${escapeHtml(b.category)}</span>
             </div>
 
-            <p class="notes-text">${escapeHtml(b.notes)}</p>
+            ${noteBlock}
 
             <div class="booth-footer">
               <div class="badge-row">${formatBoothPriceTag(b)}</div>
@@ -834,17 +904,17 @@
           b.plan_status === "confirmed" ? "✓ Include" : b.plan_status === "skip" ? "✕ Exclude" : "● Draft";
         return `
           <tr class="row-${escapeHtml(b.plan_status)}">
-            <td>
+            <td class="sticky-brand-col">
+              <strong>${escapeHtml(b.brand_en)}</strong>
+              <div class="small muted">${escapeHtml(b.brand_jp)}</div>
+            </td>
+            <td class="col-nowrap">
               <button type="button" class="status-toggle-btn ${escapeHtml(b.plan_status)}" data-cycle-status="${escapeHtml(b.id)}" data-current="${escapeHtml(b.plan_status)}">
                 ${statusText}
               </button>
             </td>
-            <td>
-              <strong>${escapeHtml(b.brand_en)}</strong>
-              <div class="small muted">${escapeHtml(b.brand_jp)}</div>
-            </td>
-            <td>${dayBadge(b.day)}</td>
-            <td><div class="badge-row">${gradeBadge(b.grade)} ${riskBadge(b.deadstock_risk)}</div></td>
+            <td class="col-nowrap">${dayBadge(b.day)}</td>
+            <td class="col-nowrap"><div class="badge-row">${gradeBadge(b.grade)} ${riskBadge(b.deadstock_risk)}</div></td>
             <td>
               <select class="inline-select" data-edit-hall="${escapeHtml(b.id)}">
                 ${HALL_OPTIONS.map((h) => `<option value="${h}" ${b.hall === h ? "selected" : ""}>${h}</option>`).join("")}
@@ -853,12 +923,12 @@
             <td>
               <input type="text" class="inline-input booth-input" data-edit-booth="${escapeHtml(b.id)}" value="${escapeHtml(b.booth_no)}" placeholder="เช่น 4-12-03" />
             </td>
-            <td>
-              <select class="inline-select" data-edit-method="${escapeHtml(b.id)}">
+            <td class="col-nowrap">
+              <select class="inline-select method-select" data-edit-method="${escapeHtml(b.id)}">
                 ${BUY_METHOD_OPTIONS.map((m) => `<option value="${m}" ${b.buy_method === m ? "selected" : ""}>${m}</option>`).join("")}
               </select>
             </td>
-            <td class="mono">
+            <td class="mono col-price-right">
               ${
                 isPriceConfirmed(b)
                   ? `<strong style="color:#6ee7b7;">${formatJpy(b.price_jpy)}</strong><div class="small muted">ราคาจริง</div>`
@@ -899,7 +969,10 @@
   function computeFieldStats() {
     const planned = getIncludedBooths();
     let confirmedJpy = 0, tbdJpy = 0, confirmedCount = 0, tbdCount = 0;
-    let spentJpy = 0, totalMarginThb = 0, collectedMarginThb = 0, collectedCount = 0;
+    let confirmedSpentJpy = 0, tbdSpentJpy = 0;
+    let confirmedMarginTotalThb = 0, confirmedMarginCollectedThb = 0;
+    let tbdMarginTotalThb = 0, tbdMarginCollectedThb = 0;
+    let collectedCount = 0;
     const boxesCollected = { S: 0, M: 0, L: 0 };
     const boxesTotal = { S: 0, M: 0, L: 0 };
 
@@ -908,39 +981,49 @@
       const bud = boothEffectiveBudgetJpy(b);
       const mar = boothEffectiveMarginThb(b);
       const sz = ["S", "M", "L"].includes(b.box_size) ? b.box_size : "M";
+      const conf = isPriceConfirmed(b);
+      const col = isBoothCollected(b);
 
-      if (isPriceConfirmed(b)) {
+      if (conf) {
         confirmedJpy += bud;
         confirmedCount += 1;
+        confirmedMarginTotalThb += mar;
       } else {
         tbdJpy += bud;
         tbdCount += 1;
+        tbdMarginTotalThb += mar;
       }
 
-      totalMarginThb += mar;
       boxesTotal[sz] += q;
-      if (isBoothCollected(b)) {
+      if (col) {
         collectedCount += 1;
-        spentJpy += bud;
-        collectedMarginThb += mar;
+        if (conf) {
+          confirmedSpentJpy += bud;
+          confirmedMarginCollectedThb += mar;
+        } else {
+          tbdSpentJpy += bud;
+          tbdMarginCollectedThb += mar;
+        }
         boxesCollected[sz] += q;
       }
     });
 
-    const totalJpy = confirmedJpy + tbdJpy;
     return {
       planned,
       collectedCount,
       totalCount: planned.length,
       confirmedJpy,
       confirmedCount,
+      confirmedSpentJpy,
+      confirmedRemainingJpy: Math.max(0, confirmedJpy - confirmedSpentJpy),
+      confirmedMarginTotalThb,
+      confirmedMarginCollectedThb,
       tbdJpy,
       tbdCount,
-      totalJpy,
-      spentJpy,
-      remainingJpy: Math.max(0, totalJpy - spentJpy),
-      totalMarginThb,
-      collectedMarginThb,
+      tbdSpentJpy,
+      tbdRemainingJpy: Math.max(0, tbdJpy - tbdSpentJpy),
+      tbdMarginTotalThb,
+      tbdMarginCollectedThb,
       boxesCollected,
       boxesTotal,
     };
@@ -950,6 +1033,23 @@
     const stats = computeFieldStats();
     const mult = getTeamMultiplier();
     const pct = stats.totalCount > 0 ? Math.round((stats.collectedCount / stats.totalCount) * 100) : 0;
+
+    const fieldTitle = document.getElementById("field-event-title");
+    if (fieldTitle && state.currentEvent) {
+      fieldTitle.textContent = `📱 หน้างาน — ${state.currentEvent.short_name}`;
+    }
+    const fieldTabBadge = document.getElementById("zone-count-field-booths");
+    if (fieldTabBadge) {
+      fieldTabBadge.textContent = `${stats.collectedCount}/${stats.totalCount}`;
+    }
+
+    // Mobile compact 1-2 line KPI summary strip
+    const mobProg = document.getElementById("mobile-kpi-progress");
+    const mobConf = document.getElementById("mobile-kpi-confirmed");
+    const mobTbd = document.getElementById("mobile-kpi-tbd");
+    if (mobProg) mobProg.textContent = `เก็บ ${stats.collectedCount}/${stats.totalCount}`;
+    if (mobConf) mobConf.textContent = `จริง ${formatJpy(stats.confirmedJpy)} (เหลือ ${formatJpy(stats.confirmedRemainingJpy)})`;
+    if (mobTbd) mobTbd.textContent = `สำรอง ~${formatJpy(stats.tbdJpy)}`;
 
     document.getElementById("kpi-collected-ratio").textContent = `${stats.collectedCount} / ${stats.totalCount}`;
     document.getElementById("kpi-progress-bar").style.width = `${pct}%`;
@@ -963,15 +1063,22 @@
     document.getElementById("kpi-tbd-jpy").textContent = `~${formatJpy(stats.tbdJpy)}`;
     document.getElementById("kpi-tbd-meta").textContent = `${formatThb(stats.tbdJpy)} • ${stats.tbdCount} บูธ`;
 
-    document.getElementById("kpi-spent-jpy").textContent = formatJpy(stats.spentJpy);
-    document.getElementById("kpi-spent-thb").textContent = `คงเหลือรวม: ${formatJpy(stats.remainingJpy)}`;
+    // Strict Data Hygiene: KPI #4 separates Confirmed remaining from Est. TBD (never summed!)
+    document.getElementById("kpi-spent-jpy").textContent = formatJpy(stats.confirmedSpentJpy);
+    document.getElementById("kpi-spent-thb").textContent =
+      stats.tbdSpentJpy > 0
+        ? `เหลืองบจริง: ${formatJpy(stats.confirmedRemainingJpy)} • สำรองใช้ไป ~${formatJpy(stats.tbdSpentJpy)}`
+        : `เหลืองบจริง: ${formatJpy(stats.confirmedRemainingJpy)}`;
 
-    document.getElementById("kpi-margin-collected").textContent = `+${formatThbDirect(stats.collectedMarginThb)}`;
-    document.getElementById("kpi-margin-total").textContent = `รวมในแผน: +${formatThbDirect(stats.totalMarginThb)}`;
+    // Strict Data Hygiene: KPI #5 main headline = Confirmed booths ONLY; TBD shown separately in muted sub-text
+    document.getElementById("kpi-margin-collected").textContent = `+${formatThbDirect(stats.confirmedMarginTotalThb)}`;
+    document.getElementById("kpi-margin-total").textContent =
+      `เก็บแล้ว +${formatThbDirect(stats.confirmedMarginCollectedThb)} • TBD ~+${formatThbDirect(stats.tbdMarginTotalThb)}`;
+
     document.getElementById("kpi-luggage-summary").textContent =
       `S:${stats.boxesCollected.S} M:${stats.boxesCollected.M} L:${stats.boxesCollected.L}`;
     document.getElementById("kpi-luggage-total").textContent =
-      `รวมในแผน: S:${stats.boxesTotal.S} M:${stats.boxesTotal.M} L:${stats.boxesTotal.L}`;
+      `ในแผน: S:${stats.boxesTotal.S} M:${stats.boxesTotal.M} L:${stats.boxesTotal.L}`;
 
     const satBooths = stats.planned.filter((b) => b.day === "SAT" || b.day === "BOTH");
     const sunBooths = stats.planned
@@ -1065,14 +1172,19 @@
   function buildDayPrintPage({ dayLabel, daySubtitle, booths }) {
     const ev = state.currentEvent;
     const mult = getTeamMultiplier();
-    let sumConfirmed = 0, sumTbd = 0, sumMargin = 0;
+    let sumConfirmed = 0, sumTbd = 0, sumMarginConfirmed = 0, sumMarginTbd = 0;
     const boxes = { S: 0, M: 0, L: 0 };
     booths.forEach((b) => {
       const q = boothEffectiveQty(b);
       const bud = boothEffectiveBudgetJpy(b);
-      if (isPriceConfirmed(b)) sumConfirmed += bud;
-      else sumTbd += bud;
-      sumMargin += boothEffectiveMarginThb(b);
+      const mar = boothEffectiveMarginThb(b);
+      if (isPriceConfirmed(b)) {
+        sumConfirmed += bud;
+        sumMarginConfirmed += mar;
+      } else {
+        sumTbd += bud;
+        sumMarginTbd += mar;
+      }
       const sz = ["S", "M", "L"].includes(b.box_size) ? b.box_size : "M";
       boxes[sz] += q;
     });
@@ -1125,7 +1237,7 @@
           <span><strong>บูธ:</strong> ${booths.length}</span>
           <span><strong>งบยืนยันแล้ว:</strong> ${formatJpy(sumConfirmed)}</span>
           <span><strong>งบสำรอง (TBD):</strong> ~${formatJpy(sumTbd)}</span>
-          <span><strong>กำไรคาดการณ์:</strong> ~+${formatThbDirect(sumMargin)}</span>
+          <span><strong>กำไร (Confirmed):</strong> +${formatThbDirect(sumMarginConfirmed)} <span style="font-size:7.5pt;">(TBD ~+${formatThbDirect(sumMarginTbd)})</span></span>
           <span><strong>กล่อง:</strong> S=${boxes.S}, M=${boxes.M}, L=${boxes.L}</span>
         </div>
 
@@ -1210,12 +1322,11 @@
       `📊 สรุปสถานะหน้างาน — ${ev?.name || "Reseller Mission Control"} (ทีม ${mult} คน)`,
       `อัปเดต: ${formatBangkokTime(new Date().toISOString())}`,
       ``,
-      `💰 งบประมาณ & กำไร (เรท ${state.fxRate} THB/JPY):`,
+      `💰 งบประมาณ & กำไร (เรท ${state.fxRate} THB/JPY • แยก Confirmed / TBD):`,
       `- เก็บแล้ว: ${stats.collectedCount}/${stats.totalCount} บูธในแผน`,
-      `- งบยืนยันแล้ว (Confirmed): ${formatJpy(stats.confirmedJpy)} (${formatThb(stats.confirmedJpy)} • ${stats.confirmedCount} บูธ)`,
-      `- งบสำรองประมาณการ (Est. TBD): ~${formatJpy(stats.tbdJpy)} (${formatThb(stats.tbdJpy)} • ${stats.tbdCount} บูธ)`,
-      `- ใช้ไปแล้ว: ${formatJpy(stats.spentJpy)} | คงเหลือรวม: ${formatJpy(stats.remainingJpy)}`,
-      `- กำไรคาดการณ์ที่ได้แล้ว: +${formatThbDirect(stats.collectedMarginThb)} (รวมในแผน ~+${formatThbDirect(stats.totalMarginThb)})`,
+      `- งบยืนยันแล้ว (Confirmed): ${formatJpy(stats.confirmedJpy)} (${formatThb(stats.confirmedJpy)} • ${stats.confirmedCount} บูธ) | ใช้ไป: ${formatJpy(stats.confirmedSpentJpy)} | เหลืองบจริง: ${formatJpy(stats.confirmedRemainingJpy)}`,
+      `- งบสำรองประมาณการ (Est. TBD): ~${formatJpy(stats.tbdJpy)} (${formatThb(stats.tbdJpy)} • ${stats.tbdCount} บูธ) | สำรองใช้ไป: ~${formatJpy(stats.tbdSpentJpy)}`,
+      `- กำไรคาดการณ์ (Confirmed): +${formatThbDirect(stats.confirmedMarginTotalThb)} (เก็บแล้ว +${formatThbDirect(stats.confirmedMarginCollectedThb)}) | ประมาณการ TBD: ~+${formatThbDirect(stats.tbdMarginTotalThb)}`,
       `- กล่องในกระเป๋า (เก็บแล้ว): S=${stats.boxesCollected.S}, M=${stats.boxesCollected.M}, L=${stats.boxesCollected.L}`,
       ``,
       `✅ เก็บครบแล้ว (${collected.length}):`,
@@ -1300,6 +1411,7 @@
     renderEventBar();
     renderPhase1TicketsAndMilestones();
     renderPhase1Watchlist();
+    renderPlannerFeedTab();
     renderPhase2Table();
     renderPhase3();
     renderPrintSheets();
@@ -1349,10 +1461,35 @@
     document.querySelectorAll(".phase-btn").forEach((b) =>
       b.addEventListener("click", () => switchPhase(b.dataset.phase))
     );
+    document.getElementById("dash-go-feed-btn")?.addEventListener("click", () => {
+      switchZone("event-planner");
+      switchPhase("feed");
+    });
     document.getElementById("dash-go-planner-btn")?.addEventListener("click", () => {
       switchZone("event-planner");
       switchPhase("phase1");
     });
+
+    // Event Feed Sub-Tab Filters
+    document.getElementById("feed-search")?.addEventListener("input", (e) => {
+      state.feedFilters.query = e.target.value;
+      renderPlannerFeedTab();
+    });
+    bindChipGroup("feed-scope-filter", (v) => {
+      state.feedFilters.scope = v;
+      renderPlannerFeedTab();
+    });
+
+    // Keep Field KPI drawer open on Desktop (>740px), collapsed by default on Mobile (<=740px)
+    const desktopMq = window.matchMedia("(min-width: 741px)");
+    const syncFieldKpiDrawer = () => {
+      const drawer = document.getElementById("field-kpi-drawer");
+      if (!drawer) return;
+      drawer.open = desktopMq.matches;
+    };
+    syncFieldKpiDrawer();
+    if (desktopMq.addEventListener) desktopMq.addEventListener("change", syncFieldKpiDrawer);
+    else if (desktopMq.addListener) desktopMq.addListener(syncFieldKpiDrawer);
 
     document.getElementById("event-selector")?.addEventListener("change", (e) => loadEventData(e.target.value));
     document.getElementById("refresh-btn")?.addEventListener("click", () => loadAllData().then(() => showToast("↻ โหลดข้อมูลล่าสุดเรียบร้อย")));

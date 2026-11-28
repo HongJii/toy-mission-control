@@ -31,7 +31,7 @@
             <h1>Mission Control</h1>
             <span class="net-pill online mobile-only" id="network-status-pill-mobile">●</span>
           </div>
-          <p class="subtitle desktop-only">รวมแจ้งเตือนสำคัญ • เฝ้า Brand Lotto ตลอดปี • วางแผนงานตามเฟสพร้อมปริ้น A4</p>
+          <p class="subtitle desktop-only">รวมแจ้งเตือนสำคัญ • เฝ้า Brand Lotto ตลอดปี • วางแผนงาน • ลุยหน้างานพร้อม A4</p>
         </div>
 
         <div class="topbar-actions">
@@ -47,13 +47,13 @@
         </div>
       </div>
 
-      <!-- Desktop Primary Navigation (Mobile uses bottom nav bar) -->
+      <!-- Desktop Primary Navigation: 4 Main Menus -->
       <nav class="primary-nav" aria-label="เมนูหลัก">
         <button class="zone-btn active" data-zone="dashboard" type="button">
           <span class="zone-icon">📊</span>
           <span class="zone-text">
-            <strong>ภาพรวม (Dashboard)</strong>
-            <small>สถานะระบบ • รายการด่วน • Next Up</small>
+            <strong>ภาพรวม</strong>
+            <small>สถานะระบบ • ด่วน • Next Up</small>
           </span>
           <span class="tab-count" id="zone-count-alerts">0</span>
         </button>
@@ -61,8 +61,8 @@
         <button class="zone-btn" data-zone="brand-lotto" type="button">
           <span class="zone-icon">🎯</span>
           <span class="zone-text">
-            <strong>Brand Lotto (ตลอดปี)</strong>
-            <small>เฝ้าแบรนด์ถาวร แยกขาดจากอีเวนต์</small>
+            <strong>Brand Lotto</strong>
+            <small>เฝ้าแบรนด์ถาวรตลอดปี</small>
           </span>
           <span class="tab-count" id="zone-count-brands">0</span>
         </button>
@@ -71,9 +71,18 @@
           <span class="zone-icon">🗓️</span>
           <span class="zone-text">
             <strong>Event Planner</strong>
-            <small>วางแผน 3 เฟส • ปริ้น A4 • เช็กลิสต์</small>
+            <small>Watchlist • ฟีดข่าว • Phase 2</small>
           </span>
           <span class="tab-count" id="zone-count-event-booths">0</span>
+        </button>
+
+        <button class="zone-btn" data-zone="field-ops" type="button">
+          <span class="zone-icon">📱</span>
+          <span class="zone-text">
+            <strong>หน้างาน (A4)</strong>
+            <small>เช็กลิสต์ • งบจริง/TBD • ปริ้น</small>
+          </span>
+          <span class="tab-count" id="zone-count-field-booths">0/0</span>
         </button>
       </nav>
     </header>
@@ -83,7 +92,7 @@
       <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
       <!-- ========================================================= -->
-      <!-- TAB 0 (DEFAULT): OVERVIEW DASHBOARD                       -->
+      <!-- TAB 1 (DEFAULT): OVERVIEW DASHBOARD                       -->
       <!-- ========================================================= -->
       <section class="zone-panel active" id="zone-dashboard" aria-label="ภาพรวม Dashboard">
         <div id="dash-health-box"></div>
@@ -92,27 +101,28 @@
           <div class="section-header">
             <div>
               <h2>🔔 ความเคลื่อนไหว &amp; ข่าวใหม่ (48 ชม.)</h2>
-              <p class="muted small">รายการที่สถานะ ≠ Watching และ Diff ใหม่จากบอท</p>
+              <p class="muted small">รายการที่สถานะ ≠ Watching และ Diff ใหม่จาก Bot #1</p>
             </div>
             <span class="badge badge-neutral" id="dash-activity-count">0</span>
           </div>
           <div id="dash-activity-content"></div>
         </section>
 
-        <!-- Box 2.5: Event Feed Bot #2 Summary (7-Day WF2027 News) -->
+        <!-- Compact Event Feed Bot #2 Summary Card (Full feed lives in Event Planner) -->
         <section class="card dash-card" id="dash-feed-card">
           <div class="section-header">
             <div>
-              <h2>📰 ข่าวสินค้า WF2027 จากสื่อญี่ปุ่น (Event Feed Bot #2)</h2>
-              <p class="muted small" id="dash-feed-meta">กวาดวันละ 2 รอบ (09:00 / 21:00 JST) จาก 5 RSS หลัก • กรองเฉพาะข่าว WF2027</p>
+              <h2>📰 สรุปฟีดข่าวงาน (Event Feed Bot #2)</h2>
+              <p class="muted small" id="dash-feed-meta">กวาดวันละ 2 รอบ (09:00 / 21:00 JST) จาก RSS/Atom ฟีดหลัก • กรองเฉพาะข่าว WF2027</p>
             </div>
-            <span class="badge badge-medium" id="dash-feed-badge">0 ชิ้น</span>
+            <span class="badge badge-medium" id="dash-feed-badge">+0 ชิ้น (7 วัน)</span>
           </div>
-          <div id="dash-feed-summary" class="feed-summary-box">กำลังโหลด Event Feed...</div>
-          <details class="feed-drawer" id="dash-feed-drawer">
-            <summary id="dash-feed-drawer-summary">ดูรายการข่าวที่กวาดได้ทั้งหมด (0)</summary>
-            <div class="feed-items-list" id="dash-feed-list"></div>
-          </details>
+          <div class="dash-feed-compact-row">
+            <div id="dash-feed-summary" class="feed-summary-box">กำลังโหลด Event Feed...</div>
+            <button class="primary-btn small-action-btn" id="dash-go-feed-btn" type="button">
+              เปิดดูฟีดข่าวทั้งหมด →
+            </button>
+          </div>
         </section>
 
         <section class="card dash-card">
@@ -130,13 +140,13 @@
       </section>
 
       <!-- ========================================================= -->
-      <!-- ZONE 1: BRAND LOTTO (YEAR-ROUND)                          -->
+      <!-- TAB 2: BRAND LOTTO (YEAR-ROUND PERMANENT)                 -->
       <!-- ========================================================= -->
       <section class="zone-panel" id="zone-brand-lotto" aria-label="Brand Lotto ตลอดปี">
         <div class="section-header">
           <div>
             <h2>🎯 Brand Lotto (ตลอดปี)</h2>
-            <p class="muted small">เฝ้าถาวรแยกจากอีเวนต์ • แจ้งเตือนทุกโพสต์ใหม่พร้อม Diff</p>
+            <p class="muted small">เฝ้าถาวรแยกขาดจากอีเวนต์ • แจ้งเตือนทุกโพสต์ใหม่พร้อม Diff</p>
           </div>
           <button class="ghost-btn" id="reset-brand-lotto-btn" type="button">รีเซ็ต</button>
         </div>
@@ -145,7 +155,7 @@
       </section>
 
       <!-- ========================================================= -->
-      <!-- ZONE 2: EVENT PLANNER (COMPACT BAR + 3 HORIZONTAL PHASES) -->
+      <!-- TAB 3: EVENT PLANNER (PREP: PHASE 1 + FEED + PHASE 2)     -->
       <!-- ========================================================= -->
       <section class="zone-panel" id="zone-event-planner" aria-label="Event Planner">
         <!-- Compact Single-Row Event Switcher Bar -->
@@ -157,12 +167,18 @@
           <p class="muted small" id="event-meta-line">กำลังโหลดข้อมูลงาน...</p>
         </section>
 
-        <!-- ALWAYS-HORIZONTAL 3-PHASE SEGMENTED STEPPER (Works cleanly on 390px mobile!) -->
-        <nav class="phase-tabs" aria-label="เฟสการวางแผนงาน 3 เฟส">
+        <!-- ALWAYS-HORIZONTAL 3-TAB PLANNER STEPPER -->
+        <nav class="phase-tabs" aria-label="ขั้นตอนเตรียมงานอีเวนต์">
           <button class="phase-btn active" data-phase="phase1" type="button">
             <span class="phase-step-badge">Phase 1</span>
             <strong>ตั๋ว &amp; Watchlist</strong>
             <small class="desktop-only">Active ตอนนี้ (Draft)</small>
+          </button>
+
+          <button class="phase-btn" data-phase="feed" type="button">
+            <span class="phase-step-badge" id="phase-feed-badge">Bot #2</span>
+            <strong>📰 ฟีดข่าวงาน</strong>
+            <small class="desktop-only">10 แหล่ง RSS/Atom (WF2027)</small>
           </button>
 
           <button class="phase-btn" data-phase="phase2" type="button">
@@ -170,23 +186,17 @@
             <strong>ผังจริง &amp; คัดของ</strong>
             <small class="desktop-only">ม.ค. 2027 (Hall/Booth)</small>
           </button>
-
-          <button class="phase-btn" data-phase="phase3" type="button">
-            <span class="phase-step-badge">Phase 3</span>
-            <strong>ปริ้น A4 &amp; หน้างาน</strong>
-            <small class="desktop-only">ก.พ. 2027 (SAT/SUN)</small>
-          </button>
         </nav>
 
-        <!-- ==================== PHASE 1 ==================== -->
+        <!-- ==================== PHASE 1: TICKETS & WATCHLIST ==================== -->
         <div class="phase-panel active" id="phase-phase1">
-          <!-- Collapsible Tickets & Milestones (Clean on Mobile, Spacious on Desktop) -->
+          <!-- Compact Collapsible Tickets & Milestones -->
           <div class="planner-accordions">
             <details class="card accordion-card" id="tickets-accordion">
               <summary class="accordion-summary">
                 <div class="acc-title-group">
                   <strong>🎟️ ตั๋วเข้างาน (4 รายการ)</strong>
-                  <span class="muted small">Overseas 1DAY กลุ่ม A เปิด 18 ธ.ค. 10:00 น.</span>
+                  <span class="muted small">Overseas Cat A เปิด 18 ธ.ค. 10:00 น.</span>
                 </div>
                 <span class="acc-chevron">▾</span>
               </summary>
@@ -201,8 +211,8 @@
             <details class="card accordion-card" id="milestones-accordion">
               <summary class="accordion-summary">
                 <div class="acc-title-group">
-                  <strong>⏰ Milestones กันลืม (<span id="milestones-count-badge">0</span>)</strong>
-                  <span class="muted small">เตือน 15 ธ.ค. / 17 ธ.ค. / 18 ธ.ค. / 10 ม.ค.</span>
+                  <strong>⏰ Milestones (<span id="milestones-count-badge">0</span>)</strong>
+                  <span class="muted small">15 ธ.ค. / 17 ธ.ค. / 18 ธ.ค. / 10 ม.ค.</span>
                 </div>
                 <span class="acc-chevron">▾</span>
               </summary>
@@ -219,10 +229,10 @@
                 <span class="draft-pill">DRAFT • รอผังจริง</span>
                 <strong>Watchlist (<span id="watchlist-count-badge">0</span> บูธ)</strong>
               </div>
-              <span class="muted small" id="dealer-stats-line">คัดจาก PDF ทางการ — รอเลขบูธจริง ม.ค. 2027</span>
+              <span class="muted small desktop-only" id="dealer-stats-line">คัดจาก PDF ทางการ — รอเลขบูธจริง ม.ค. 2027</span>
             </div>
 
-            <!-- Compact Search + Quick Day Chips + Collapsible Advanced Filters -->
+            <!-- Compact Search + Quick Day/Grade Chips + Collapsible Advanced Filters -->
             <section class="card filter-panel">
               <div class="search-box">
                 <span class="search-icon" aria-hidden="true">🔍</span>
@@ -283,13 +293,47 @@
           </section>
         </div>
 
-        <!-- ==================== PHASE 2 ==================== -->
+        <!-- ==================== SUB-TAB: EVENT FEED (BOT #2) ==================== -->
+        <div class="phase-panel" id="phase-feed">
+          <section class="card">
+            <div class="section-header" style="margin-bottom:8px;">
+              <div>
+                <h2>📰 ฟีดข่าวสินค้าจากสื่อ &amp; ค่ายญี่ปุ่น (Bot #2)</h2>
+                <p class="muted small" id="planner-feed-meta">กวาดอัตโนมัติวันละ 2 รอบ (09:00 / 21:00 JST) • บังคับกรองเฉพาะข่าวที่มีคำ WF2027</p>
+              </div>
+              <span class="badge badge-medium" id="planner-feed-count-badge">0 รายการ</span>
+            </div>
+
+            <div class="feed-filter-bar">
+              <div class="search-box" style="flex:1; min-width:200px;">
+                <span class="search-icon" aria-hidden="true">🔍</span>
+                <input
+                  type="search"
+                  id="feed-search"
+                  placeholder="ค้นหาชื่อสินค้า, แบรนด์, หรือแหล่งข่าว..."
+                  autocomplete="off"
+                />
+              </div>
+              <div class="chip-row" id="feed-scope-filter">
+                <button class="chip active" data-value="ALL" type="button">ทั้งหมด</button>
+                <button class="chip" data-value="WATCHLIST" type="button">⭐ ตรง Watchlist</button>
+                <button class="chip" data-value="DEALER" type="button">🏷️ ตรงดีลเลอร์</button>
+              </div>
+            </div>
+
+            <div class="feed-sources-chips" id="planner-feed-sources"></div>
+          </section>
+
+          <div class="feed-items-list feed-items-full" id="planner-feed-list"></div>
+        </div>
+
+        <!-- ==================== PHASE 2: ROUTE & RE-GRADING EDITOR ==================== -->
         <div class="phase-panel" id="phase-phase2">
           <section class="card phase2-header-card">
             <div class="section-header" style="margin-bottom:0;">
               <div>
                 <h2>📐 Phase 2: ผังจริง &amp; คัดของ (ม.ค. 2027)</h2>
-                <p class="muted small">กรอก <code>Hall 1–8</code>, <code>Booth No.</code>, <code>วิธีซื้อจริง</code> และสลับ Include/Exclude (เลื่อนซ้าย-ขวาได้บนมือถือ)</p>
+                <p class="muted small">กรอก <code>Hall 1–8</code>, <code>Booth No.</code>, <code>วิธีซื้อจริง</code> และสลับ Include/Exclude (ล็อกคอลัมน์ชื่อแบรนด์เวลาเลื่อนขวาบนมือถือ)</p>
               </div>
               <div class="toolbar-btn-pair">
                 <button class="primary-btn copy-btn" id="copy-booths-json-btn" type="button">📋 Copy JSON</button>
@@ -319,14 +363,14 @@
               <table class="editor-table">
                 <thead>
                   <tr>
+                    <th class="sticky-brand-col">ชื่อแบรนด์ (EN / JP)</th>
                     <th>เข้าแผน</th>
-                    <th>ชื่อแบรนด์ (EN / JP)</th>
-                    <th>วัน</th>
+                    <th class="col-nowrap">วัน</th>
                     <th>เกรด/ติดมือ</th>
                     <th>Hall</th>
                     <th>Booth No.</th>
-                    <th>วิธีซื้อจริง</th>
-                    <th>งบ/ตัว</th>
+                    <th class="col-nowrap">วิธีซื้อจริง</th>
+                    <th class="col-price-right">งบ/ตัว</th>
                   </tr>
                 </thead>
                 <tbody id="phase2-table-body"></tbody>
@@ -334,136 +378,149 @@
             </div>
           </section>
         </div>
+      </section>
 
-        <!-- ==================== PHASE 3 ==================== -->
-        <div class="phase-panel" id="phase-phase3">
-          <section class="card phase3-hero">
-            <div class="section-header" style="margin-bottom:0;">
-              <div>
-                <h2>🖨️ Phase 3: แผนเดิน &amp; ปริ้น A4</h2>
-                <p class="muted small">แยกหน้า SAT / SUN สำหรับปริ้นกระดาษ A4 + มือถือสำรองหน้างาน</p>
-              </div>
-              <div class="toolbar-btn-pair">
-                <button class="primary-btn print-btn" id="open-print-btn-phase3" type="button">🖨️ ปริ้นแผน A4</button>
-                <button class="primary-btn copy-btn" id="copy-summary-btn" type="button">📋 Copy สรุปส่ง AI</button>
-              </div>
+      <!-- ========================================================= -->
+      <!-- TAB 4: FIELD OPS (MOBILE-FIRST CHECKLIST & A4 PRINT)      -->
+      <!-- ========================================================= -->
+      <section class="zone-panel" id="zone-field-ops" aria-label="หน้างานและปริ้น A4">
+        <!-- Compact Field Top Hero -->
+        <section class="card field-hero">
+          <div class="field-hero-row">
+            <div>
+              <h2 id="field-event-title">📱 หน้างาน &amp; ปริ้น A4</h2>
+              <p class="muted small desktop-only" id="field-event-subtitle">เช็กลิสต์หน้างาน + แยกหน้า SAT / SUN สำหรับปริ้นกระดาษ A4</p>
             </div>
-          </section>
-
-          <!-- Compact 2x3 Mobile KPI Grid (Confirmed vs Est. TBD Budget Split) -->
-          <section class="budget-summary-grid">
-            <div class="card kpi-card">
-              <div class="kpi-top">
-                <span class="kpi-label">ความคืบหน้า</span>
-                <strong class="kpi-value" id="kpi-collected-ratio">0 / 0</strong>
-              </div>
-              <div class="progress-track">
-                <div class="progress-fill" id="kpi-progress-bar" style="width: 0%"></div>
-              </div>
-              <p class="muted small" id="kpi-progress-pct">0%</p>
+            <div class="toolbar-btn-pair">
+              <button class="primary-btn print-btn field-action-btn" id="open-print-btn-phase3" type="button">🖨️ ปริ้น A4</button>
+              <button class="primary-btn copy-btn field-action-btn" id="copy-summary-btn" type="button">📋 ส่ง AI</button>
             </div>
-
-            <div class="card kpi-card kpi-confirmed">
-              <span class="kpi-label" id="kpi-confirmed-title">งบยืนยันแล้ว (Confirmed ×2)</span>
-              <strong class="kpi-value mono" id="kpi-confirmed-jpy">¥0</strong>
-              <span class="muted small" id="kpi-confirmed-meta">≈ ฿0 • 0 บูธ</span>
-            </div>
-
-            <div class="card kpi-card kpi-tbd">
-              <span class="kpi-label" id="kpi-tbd-title">งบสำรองประมาณการ (Est. TBD ×2)</span>
-              <strong class="kpi-value mono" id="kpi-tbd-jpy">~¥0</strong>
-              <span class="muted small" id="kpi-tbd-meta">≈ ฿0 • 0 บูธ</span>
-            </div>
-
-            <div class="card kpi-card kpi-spent">
-              <span class="kpi-label">เก็บของแล้ว (ใช้ไป)</span>
-              <strong class="kpi-value mono" id="kpi-spent-jpy">¥0</strong>
-              <span class="muted small" id="kpi-spent-thb">คงเหลือรวม: ¥0</span>
-            </div>
-
-            <div class="card kpi-card kpi-margin">
-              <span class="kpi-label">กำไรคาดการณ์ (Est.)</span>
-              <strong class="kpi-value mono" id="kpi-margin-collected">+฿0</strong>
-              <span class="muted small" id="kpi-margin-total">รวมในแผน: +฿0</span>
-            </div>
-
-            <div class="card kpi-card">
-              <span class="kpi-label">กระเป๋า (S/M/L)</span>
-              <strong class="kpi-value mono" id="kpi-luggage-summary">S:0 M:0 L:0</strong>
-              <span class="muted small" id="kpi-luggage-total">รวมในแผน: S:0 M:0 L:0</span>
-            </div>
-          </section>
-
-          <!-- Collapsible SAT/SUN Preview Summary -->
-          <div class="sat-sun-summary-grid">
-            <details class="card accordion-card">
-              <summary class="accordion-summary">
-                <div class="acc-title-group">
-                  <strong>📅 สรุปวันเสาร์ (SAT • แผ่น A4 #1)</strong>
-                  <span class="muted small" id="sat-summary-meta">0 บูธ</span>
-                </div>
-                <span class="acc-chevron">▾</span>
-              </summary>
-              <div class="accordion-body">
-                <div class="mini-plan-list" id="phase3-sat-list"></div>
-              </div>
-            </details>
-
-            <details class="card accordion-card">
-              <summary class="accordion-summary">
-                <div class="acc-title-group">
-                  <strong>📅 สรุปวันอาทิตย์ (SUN • แผ่น A4 #2)</strong>
-                  <span class="muted small" id="sun-summary-meta">0 บูธ</span>
-                </div>
-                <span class="acc-chevron">▾</span>
-              </summary>
-              <div class="accordion-body">
-                <div class="mini-plan-list" id="phase3-sun-list"></div>
-              </div>
-            </details>
           </div>
+        </section>
 
-          <!-- Mobile Backup Field Checklist -->
-          <section class="section-block">
-            <div class="section-header">
-              <h2>📱 เช็กลิสต์หน้างาน (Field Checklist)</h2>
+        <!-- Collapsible KPI Wrapper: Slim 1-2 line strip on Mobile (collapsed by default), Full 6-col/3x2 grid on Desktop -->
+        <details class="field-kpi-drawer" id="field-kpi-drawer">
+          <summary class="card field-kpi-mobile-summary">
+            <div class="field-mini-stats">
+              <span class="field-mini-pill" id="mobile-kpi-progress">เก็บ 0/0</span>
+              <span class="field-mini-confirmed mono" id="mobile-kpi-confirmed">จริง ¥0</span>
+              <span class="field-mini-tbd mono" id="mobile-kpi-tbd">สำรอง ~¥0</span>
             </div>
+            <span class="field-mini-toggle">สรุปงบ ▾</span>
+          </summary>
 
-            <section class="card checklist-toolbar">
-              <div class="toolbar-row">
-                <div class="chip-row" id="checklist-day-filter">
-                  <button class="chip active" data-value="ALL" type="button">ทุกวัน</button>
-                  <button class="chip" data-value="SUN" type="button">SUN ONLY</button>
-                  <button class="chip" data-value="BOTH" type="button">BOTH</button>
+          <div class="field-kpi-body">
+            <!-- 6 KPI Grid (6 cols on wide desktop, 3x2 on tablet, 2x3 on mobile) — Strict Data Hygiene -->
+            <section class="budget-summary-grid">
+              <div class="card kpi-card">
+                <div class="kpi-top">
+                  <span class="kpi-label">ความคืบหน้า</span>
+                  <strong class="kpi-value" id="kpi-collected-ratio">0 / 0</strong>
                 </div>
-                <div class="fx-control">
-                  <label for="fx-rate-input">เรท:</label>
-                  <input type="number" id="fx-rate-input" step="0.01" min="0.05" max="1" value="0.22" />
+                <div class="progress-track">
+                  <div class="progress-fill" id="kpi-progress-bar" style="width: 0%"></div>
                 </div>
+                <p class="muted small" id="kpi-progress-pct">0%</p>
               </div>
 
-              <div class="toolbar-row">
-                <div class="toggle-group">
-                  <label class="toggle-label">
-                    <input type="checkbox" id="team-x2-toggle" checked />
-                    <span>ทีม 2 คน (×2)</span>
-                  </label>
-                  <label class="toggle-label">
-                    <input type="checkbox" id="hide-collected-toggle" />
-                    <span>ซ่อนที่เก็บแล้ว</span>
-                  </label>
-                </div>
-                <button class="ghost-btn danger" id="reset-checklist-btn" type="button">ล้างติ๊ก</button>
+              <div class="card kpi-card kpi-confirmed">
+                <span class="kpi-label" id="kpi-confirmed-title">งบยืนยันแล้ว (Confirmed ×2)</span>
+                <strong class="kpi-value mono" id="kpi-confirmed-jpy">¥0</strong>
+                <span class="muted small" id="kpi-confirmed-meta">≈ ฿0 • 0 บูธ</span>
+              </div>
+
+              <div class="card kpi-card kpi-tbd">
+                <span class="kpi-label" id="kpi-tbd-title">งบสำรองประมาณการ (Est. TBD ×2)</span>
+                <strong class="kpi-value mono" id="kpi-tbd-jpy">~¥0</strong>
+                <span class="muted small" id="kpi-tbd-meta">≈ ฿0 • 0 บูธ</span>
+              </div>
+
+              <div class="card kpi-card kpi-spent">
+                <span class="kpi-label">ใช้ไป / คงเหลือ (งบจริง)</span>
+                <strong class="kpi-value mono" id="kpi-spent-jpy">¥0</strong>
+                <span class="muted small" id="kpi-spent-thb">เหลืองบจริง: ¥0</span>
+              </div>
+
+              <div class="card kpi-card kpi-margin">
+                <span class="kpi-label">กำไรคาดการณ์ (Confirmed)</span>
+                <strong class="kpi-value mono" id="kpi-margin-collected">+฿0</strong>
+                <span class="muted small" id="kpi-margin-total">เก็บแล้ว +฿0 • TBD ~+฿0</span>
+              </div>
+
+              <div class="card kpi-card">
+                <span class="kpi-label">กระเป๋า (S/M/L)</span>
+                <strong class="kpi-value mono" id="kpi-luggage-summary">S:0 M:0 L:0</strong>
+                <span class="muted small" id="kpi-luggage-total">ในแผน: S:0 M:0 L:0</span>
               </div>
             </section>
 
-            <div class="checklist-list" id="checklist-items"></div>
+            <!-- Collapsible SAT/SUN Preview Summary -->
+            <div class="sat-sun-summary-grid">
+              <details class="card accordion-card">
+                <summary class="accordion-summary">
+                  <div class="acc-title-group">
+                    <strong>📅 สรุปวันเสาร์ (SAT • แผ่น A4 #1)</strong>
+                    <span class="muted small" id="sat-summary-meta">0 บูธ</span>
+                  </div>
+                  <span class="acc-chevron">▾</span>
+                </summary>
+                <div class="accordion-body">
+                  <div class="mini-plan-list" id="phase3-sat-list"></div>
+                </div>
+              </details>
+
+              <details class="card accordion-card">
+                <summary class="accordion-summary">
+                  <div class="acc-title-group">
+                    <strong>📅 สรุปวันอาทิตย์ (SUN • แผ่น A4 #2)</strong>
+                    <span class="muted small" id="sun-summary-meta">0 บูธ</span>
+                  </div>
+                  <span class="acc-chevron">▾</span>
+                </summary>
+                <div class="accordion-body">
+                  <div class="mini-plan-list" id="phase3-sun-list"></div>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+
+        <!-- Mobile-First Field Checklist (Visible immediately on first mobile screen!) -->
+        <section class="section-block">
+          <section class="card checklist-toolbar">
+            <div class="toolbar-row">
+              <div class="chip-row" id="checklist-day-filter">
+                <button class="chip active" data-value="ALL" type="button">ทุกวัน</button>
+                <button class="chip" data-value="SUN" type="button">SUN ONLY</button>
+                <button class="chip" data-value="BOTH" type="button">BOTH</button>
+              </div>
+              <div class="fx-control">
+                <label for="fx-rate-input">เรท:</label>
+                <input type="number" id="fx-rate-input" step="0.01" min="0.05" max="1" value="0.22" />
+              </div>
+            </div>
+
+            <div class="toolbar-row">
+              <div class="toggle-group">
+                <label class="toggle-label">
+                  <input type="checkbox" id="team-x2-toggle" checked />
+                  <span>ทีม 2 คน (×2)</span>
+                </label>
+                <label class="toggle-label">
+                  <input type="checkbox" id="hide-collected-toggle" />
+                  <span>ซ่อนที่เก็บแล้ว</span>
+                </label>
+              </div>
+              <button class="ghost-btn danger" id="reset-checklist-btn" type="button">ล้างติ๊ก</button>
+            </div>
           </section>
-        </div>
+
+          <div class="checklist-list" id="checklist-items"></div>
+        </section>
       </section>
     </main>
 
-    <!-- Mobile Bottom Navigation -->
+    <!-- Mobile Bottom Navigation: 4 Balanced Tabs -->
     <nav class="mobile-bottom-nav" aria-label="เมนูมือถือ">
       <button class="mobile-nav-btn active" data-zone="dashboard" type="button">
         <span class="nav-icon">📊</span>
@@ -471,11 +528,15 @@
       </button>
       <button class="mobile-nav-btn" data-zone="brand-lotto" type="button">
         <span class="nav-icon">🎯</span>
-        <span class="nav-label">Brand Lotto</span>
+        <span class="nav-label">Lotto</span>
       </button>
       <button class="mobile-nav-btn" data-zone="event-planner" type="button">
         <span class="nav-icon">🗓️</span>
-        <span class="nav-label">Event Plan</span>
+        <span class="nav-label">วางแผน</span>
+      </button>
+      <button class="mobile-nav-btn" data-zone="field-ops" type="button">
+        <span class="nav-icon">📱</span>
+        <span class="nav-label">หน้างาน</span>
       </button>
     </nav>
   </div>
