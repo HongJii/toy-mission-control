@@ -1,0 +1,71 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "event_id": "wf2027-winter",
+    "event_name": "Wonder Festival 2027 [Winter]",
+    "last_collected_at": "2026-11-28T15:10:31Z",
+    "total_items": 0,
+    "total_watchlist_items": 0,
+    "recent_7d_count": 0,
+    "recent_7d_watchlist_count": 0,
+    "new_added_last_run": 0,
+    "sources": [
+      {
+        "id": "sofvi-tokyo",
+        "name": "Sofvi.tokyo",
+        "url": "https://sofvi.tokyo/feed/",
+        "status": "OK",
+        "http_status": 200,
+        "scanned": 10,
+        "matched": 0,
+        "new_added": 0,
+        "checked_at": "2026-11-28T15:10:31Z"
+      },
+      {
+        "id": "hakaba-no-garou",
+        "name": "Hakaba no Garou (墓場の画廊)",
+        "url": "https://hakabanogarou.jp/feed",
+        "status": "OK",
+        "http_status": 200,
+        "scanned": 10,
+        "matched": 0,
+        "new_added": 0,
+        "checked_at": "2026-11-28T15:10:31Z"
+      },
+      {
+        "id": "dengeki-hobby",
+        "name": "Dengeki Hobby Web",
+        "url": "https://hobby.dengeki.com/feed/",
+        "status": "OK",
+        "http_status": 200,
+        "scanned": 10,
+        "matched": 0,
+        "new_added": 0,
+        "checked_at": "2026-11-28T15:10:31Z"
+      },
+      {
+        "id": "hobby-watch",
+        "name": "Hobby Watch (Impress)",
+        "url": "https://hobby.watch.impress.co.jp/data/rss/1.0/hbw/feed.rdf",
+        "status": "OK",
+        "http_status": 200,
+        "scanned": 20,
+        "matched": 0,
+        "new_added": 0,
+        "checked_at": "2026-11-28T15:10:31Z"
+      },
+      {
+        "id": "medicos-official",
+        "name": "Medicos Entertainment",
+        "url": "https://www.medicos-e.net/feed/",
+        "status": "OK",
+        "http_status": 200,
+        "scanned": 10,
+        "matched": 0,
+        "new_added": 0,
+        "checked_at": "2026-11-28T15:10:31Z"
+      }
+    ]
+  },
+  "items": []
+}

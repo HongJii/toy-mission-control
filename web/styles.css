@@ -209,6 +209,57 @@ code { font-family: "JetBrains Mono", monospace; font-size: 0.85em; background: 
   background: linear-gradient(135deg, #0284c7, #2563eb);
 }
 
+/* Event Feed Bot #2 Summary Card */
+.feed-summary-box {
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  border-radius: var(--radius-sm);
+  padding: 11px 13px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #e0f2fe;
+}
+
+.feed-drawer {
+  margin-top: 10px;
+}
+.feed-drawer summary {
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--accent-cyan);
+  user-select: none;
+}
+
+.feed-items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 10px;
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+.feed-item-row {
+  background: rgba(11, 15, 25, 0.58);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.feed-item-row.watchlist-hit {
+  border-left: 3px solid var(--accent-amber);
+  background: rgba(245, 158, 11, 0.06);
+}
+.feed-item-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.35;
+}
+
 .zone-btn {
   display: flex;
   align-items: center;

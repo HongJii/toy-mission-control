@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "event_id": "wf2027-winter",
+    "event_name": "Wonder Festival 2027 [Winter]",
+    "updated_at": "2026-11-28",
+    "description": "แหล่ง RSS/Feed สำหรับ Bot #2 (Event Data Feed Collector) — บังคับกรองเฉพาะบทความที่มีคำเกี่ยวกับ WF2027 เพื่อกันข่าวสินค้าทั่วไป"
+  },
+  "required_event_keywords": [
+    "WF2027",
+    "WF2027W",
+    "WF2027冬",
+    "ワンフェス2027",
+    "ワンフェス 2027",
+    "ワンダーフェスティバル2027",
+    "ワンダーフェスティバル 2027",
+    "Wonder Festival 2027",
+    "2027冬",
+    "2027[冬]",
+    "2027［冬］"
+  ],
+  "sources": [
+    {
+      "id": "sofvi-tokyo",
+      "name": "Sofvi.tokyo",
+      "category": "Sofubi Hub",
+      "url": "https://sofvi.tokyo/feed/",
+      "enabled": true
+    },
+    {
+      "id": "hakaba-no-garou",
+      "name": "Hakaba no Garou (墓場の画廊)",
+      "category": "Sofubi / Kaiju",
+      "url": "https://hakabanogarou.jp/feed",
+      "enabled": true
+    },
+    {
+      "id": "dengeki-hobby",
+      "name": "Dengeki Hobby Web",
+      "category": "Corporate / Hobby",
+      "url": "https://hobby.dengeki.com/feed/",
+      "enabled": true
+    },
+    {
+      "id": "hobby-watch",
+      "name": "Hobby Watch (Impress)",
+      "category": "Corporate / Hobby",
+      "url": "https://hobby.watch.impress.co.jp/data/rss/1.0/hbw/feed.rdf",
+      "enabled": true
+    },
+    {
+      "id": "medicos-official",
+      "name": "Medicos Entertainment",
+      "category": "Corporate Official",
+      "url": "https://www.medicos-e.net/feed/",
+      "enabled": true
+    }
+  ]
+}

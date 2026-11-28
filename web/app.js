@@ -28,6 +28,7 @@
     boothsData: null,
     milestonesData: null,
     rawDealersMeta: null,
+    eventFeedData: null,
     brandLottoOverrides: loadStorage(STORAGE_KEYS.BRAND_LOTTO, {}),
     eventTicketOverrides: {},
     boothEdits: {},
@@ -221,13 +222,16 @@
   async function fetchDataFile(relPath, { optional = false } = {}) {
     const bust = `t=${Date.now()}`;
     const urls = [];
-    // When running live on GitHub Pages, read bot_status.json directly from GitHub main raw URL
-    // so every 30-min bot check timestamp appears immediately without waiting for Pages redeploy!
-    if (relPath === "bot_status.json" && location.hostname.endsWith(".github.io")) {
+    // When running live on GitHub Pages, read bot_status.json & event_feed.json directly from GitHub main raw URL
+    // so live bot runs appear immediately without waiting for Pages redeploy!
+    if (
+      (relPath === "bot_status.json" || relPath.endsWith("/event_feed.json")) &&
+      location.hostname.endsWith(".github.io")
+    ) {
       const repoMatch = location.pathname.split("/").filter(Boolean)[0];
       const owner = location.hostname.split(".")[0];
       if (owner && repoMatch) {
-        urls.push(`https://raw.githubusercontent.com/${owner}/${repoMatch}/main/data/bot_status.json?${bust}`);
+        urls.push(`https://raw.githubusercontent.com/${owner}/${repoMatch}/main/data/${relPath}?${bust}`);
       }
     }
     urls.push(`./data/${relPath}?${bust}`, `../data/${relPath}?${bust}`);
@@ -387,6 +391,9 @@
       }
     }
 
+    // Box 2.5: Event Feed Bot #2 Summary (7-Day WF2027 News)
+    renderDashboardEventFeed();
+
     // Box 3: Next Up Milestones (Nearest 2 items only)
     const todayYmd = todayBangkokYmd();
     const upcoming = (state.milestonesData?.milestones || [])
@@ -424,6 +431,68 @@
           .join("");
       }
     }
+  }
+
+  function renderDashboardEventFeed() {
+    const feed = state.eventFeedData;
+    const metaEl = document.getElementById("dash-feed-meta");
+    const badgeEl = document.getElementById("dash-feed-badge");
+    const sumEl = document.getElementById("dash-feed-summary");
+    const drawerSumEl = document.getElementById("dash-feed-drawer-summary");
+    const listEl = document.getElementById("dash-feed-list");
+    if (!sumEl || !listEl) return;
+
+    const items = feed?.items || [];
+    const lastCol = feed?.meta?.last_collected_at;
+    const sevenDaysMs = 7 * 24 * 60 * 60 * 1000;
+    const nowMs = Date.now();
+    const recent7d = items.filter((it) => {
+      const t = new Date(it.published_at || it.discovered_at).getTime();
+      return !Number.isNaN(t) && nowMs - t <= sevenDaysMs;
+    });
+    const recent7dWl = recent7d.filter((it) => (it.matched_watchlist || []).length > 0);
+    const totalWl = items.filter((it) => (it.matched_watchlist || []).length > 0).length;
+
+    if (metaEl) {
+      metaEl.textContent = lastCol
+        ? `กวาดล่าสุด ${formatBangkokTime(lastCol, true)} • สะสมทั้งหมด ${items.length} ชิ้น (ตรง Watchlist ${totalWl} ชิ้น)`
+        : "กวาดวันละ 2 รอบ (09:00 / 21:00 JST) จาก 5 RSS หลัก • กรองเฉพาะข่าว WF2027";
+    }
+    if (badgeEl) {
+      badgeEl.textContent = `+${recent7d.length} ชิ้น (7 วัน)`;
+    }
+    sumEl.innerHTML = `ช่วง 7 วันล่าสุด พบข่าวสินค้า ${escapeHtml(state.currentEvent?.short_name || "WF2027")} ใหม่ <strong>+${recent7d.length} ชิ้น</strong> (ตรง Watchlist <strong>${recent7dWl.length} ชิ้น</strong>)`;
+    if (drawerSumEl) {
+      drawerSumEl.textContent = `ดูรายการข่าวที่กวาดได้ทั้งหมด (${items.length} รายการ)`;
+    }
+
+    if (items.length === 0) {
+      listEl.innerHTML = `<p class="small muted" style="margin-top:6px;">ยังไม่มีบทความ WF2027 ในฟีดล่าสุด (บอทจะสะสมให้อัตโนมัติทุกวันเวลา 09:00 และ 21:00 JST)</p>`;
+      return;
+    }
+
+    listEl.innerHTML = items
+      .slice(0, 30)
+      .map((it) => {
+        const wl = it.matched_watchlist || [];
+        const dl = it.matched_dealers || [];
+        return `
+          <article class="feed-item-row ${wl.length > 0 ? "watchlist-hit" : ""}">
+            <div class="badge-row">
+              <span class="badge badge-medium">${escapeHtml(it.source_name)}</span>
+              <span class="small muted">${escapeHtml(formatBangkokTime(it.published_at, true))}</span>
+              ${wl.map((w) => `<span class="badge badge-high">⭐ Watchlist: ${escapeHtml(w.brand_en)} [${escapeHtml(w.grade)}]</span>`).join("")}
+              ${wl.length === 0 && dl.length > 0 ? `<span class="badge badge-neutral">🏷️ ${escapeHtml(dl.slice(0, 2).join(", "))}</span>` : ""}
+            </div>
+            <div class="feed-item-title">${escapeHtml(it.title)}</div>
+            ${it.summary ? `<p class="small muted">${escapeHtml(it.summary.slice(0, 140))}${it.summary.length > 140 ? "..." : ""}</p>` : ""}
+            <div class="small">
+              <a href="${escapeHtml(it.url)}" target="_blank" rel="noopener noreferrer">เปิดอ่านข่าวต้นทาง ↗</a>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
   }
 
   /* ===========================================================
@@ -1152,17 +1221,19 @@
     state.collectedMap = loadStorage(STORAGE_KEYS.CHECKLIST_PREFIX + ev.id, {});
 
     const dir = ev.data_dir;
-    const [ticketsData, boothsData, milestonesData, rawDealers] = await Promise.all([
+    const [ticketsData, boothsData, milestonesData, rawDealers, eventFeedData] = await Promise.all([
       fetchDataFile(`${dir}/lotto_tracker.json`),
       fetchDataFile(`${dir}/booths.json`),
       fetchDataFile(`${dir}/milestones.json`, { optional: true }),
       fetchDataFile(`${dir}/raw_dealers.json`, { optional: true }),
+      fetchDataFile(`${dir}/event_feed.json`, { optional: true }),
     ]);
 
     state.eventTicketsData = ticketsData;
     state.boothsData = boothsData;
     state.milestonesData = milestonesData || { milestones: [] };
     state.rawDealersMeta = rawDealers?.meta || null;
+    state.eventFeedData = eventFeedData || { meta: {}, items: [] };
 
     renderDashboardTab();
     renderEventBar();
