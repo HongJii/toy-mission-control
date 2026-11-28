@@ -394,6 +394,7 @@
               <select id="field-event-selector" class="field-event-select" aria-label="สลับงานหน้างาน"></select>
             </div>
             <div class="toolbar-btn-pair">
+              <button class="primary-btn sync-btn field-action-btn" id="open-sync-modal-btn" type="button">🔄 ซิงก์ 2 เครื่อง</button>
               <button class="primary-btn print-btn field-action-btn" id="open-print-btn-phase3" type="button">🖨️ ปริ้น A4</button>
               <button class="primary-btn copy-btn field-action-btn" id="copy-summary-btn" type="button">📋 ส่ง AI</button>
             </div>
@@ -592,6 +593,123 @@
       </div>
       <div class="print-preview-scroll">
         <div id="print-preview-canvas"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: MOBILE QUICK EDIT BOOTH -->
+  <div class="modal-backdrop hidden" id="quick-edit-modal" role="dialog" aria-modal="true" aria-labelledby="qe-modal-title">
+    <div class="modal-dialog quick-edit-dialog">
+      <div class="modal-header">
+        <div>
+          <h2 id="qe-modal-title">✏️ แก้ไขบูธด่วน</h2>
+          <p class="muted small" id="qe-modal-sub">--</p>
+        </div>
+        <button class="ghost-btn" id="close-qe-modal-btn" type="button">✕ ปิด</button>
+      </div>
+      <form class="modal-body qe-form" id="quick-edit-form">
+        <input type="hidden" id="qe-booth-id" />
+
+        <div class="qe-field">
+          <label class="qe-label">สถานะราคา (Data Hygiene)</label>
+          <div class="qe-segmented" id="qe-price-status-group">
+            <button type="button" class="qe-seg-btn" data-price-status="tbd">🟡 TBD (ประมาณการ)</button>
+            <button type="button" class="qe-seg-btn" data-price-status="confirmed">🟢 Confirmed (ราคาจริง)</button>
+          </div>
+        </div>
+
+        <div class="qe-row-2">
+          <div class="qe-field">
+            <label class="qe-label" for="qe-price-input" id="qe-price-label">ราคาต่อตัว (USD)</label>
+            <input type="number" id="qe-price-input" class="qe-input mono" inputmode="decimal" min="0" step="any" placeholder="เช่น 320" required />
+            <span class="small muted" id="qe-price-preview">≈ ฿0</span>
+          </div>
+
+          <div class="qe-field">
+            <label class="qe-label" for="qe-qty-input">โควต้า / คน</label>
+            <div class="qe-stepper">
+              <button type="button" class="qe-step-btn" id="qe-qty-minus">−</button>
+              <input type="number" id="qe-qty-input" class="qe-input mono" inputmode="numeric" min="1" max="20" step="1" value="1" required />
+              <button type="button" class="qe-step-btn" id="qe-qty-plus">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="qe-row-2">
+          <div class="qe-field">
+            <label class="qe-label" for="qe-hall-select">Hall / โซน</label>
+            <select id="qe-hall-select" class="qe-input"></select>
+          </div>
+
+          <div class="qe-field">
+            <label class="qe-label" for="qe-booth-input">เลขบูธ (Booth No.)</label>
+            <input type="text" id="qe-booth-input" class="qe-input mono" placeholder="เช่น A-05 หรือ TBD" />
+          </div>
+        </div>
+
+        <div class="qe-row-2">
+          <div class="qe-field">
+            <label class="qe-label" for="qe-method-select">วิธีซื้อจริง</label>
+            <select id="qe-method-select" class="qe-input"></select>
+          </div>
+
+          <div class="qe-field">
+            <label class="qe-label" for="qe-cutoff-input">เวลา Lotto Cutoff</label>
+            <input type="text" id="qe-cutoff-input" class="qe-input mono" placeholder="เช่น 11:30 หรือ TBD" />
+          </div>
+        </div>
+
+        <div class="qe-footer">
+          <button type="button" class="ghost-btn danger" id="qe-reset-single-btn">↩ คืนค่าบูธนี้</button>
+          <button type="submit" class="primary-btn copy-btn" id="qe-save-btn">💾 บันทึกลงเครื่อง</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 4: 2-PHONE PLAN SYNC (EXPORT / IMPORT DIFF ONLY) -->
+  <div class="modal-backdrop hidden" id="sync-modal" role="dialog" aria-modal="true" aria-labelledby="sync-modal-title">
+    <div class="modal-dialog quick-edit-dialog">
+      <div class="modal-header">
+        <div>
+          <h2 id="sync-modal-title">🔄 ซิงก์แผนระหว่างมือถือ 2 เครื่อง</h2>
+          <p class="muted small" id="sync-modal-sub">ซิงก์เฉพาะข้อมูลแผน (ราคา/Confirmed/วิธีซื้อ/Cutoff/เลขบูธ/เรท FX) • ไม่ทับติ๊กเก็บของ</p>
+        </div>
+        <button class="ghost-btn" id="close-sync-modal-btn" type="button">✕ ปิด</button>
+      </div>
+      <div class="modal-body">
+        <section class="sync-box">
+          <div class="sync-box-head">
+            <strong>📤 ส่งโค้ดซิงก์ให้เครื่องแฟน (Export Diff)</strong>
+            <span class="badge badge-medium" id="sync-export-count">0 บูธที่แก้</span>
+          </div>
+          <p class="small muted" id="sync-export-meta">โค้ดสั้นแบบ TMC1:... ส่งผ่าน LINE/Messenger ได้ทันที</p>
+          <textarea id="sync-export-code" class="sync-textarea mono" rows="2" readonly aria-label="โค้ดซิงก์สำหรับคัดลอก"></textarea>
+          <button type="button" class="primary-btn sync-btn" id="sync-copy-code-btn" style="width:100%;">📤 คัดลอกโค้ดซิงก์ (TMC1:...)</button>
+        </section>
+
+        <section class="sync-box">
+          <div class="sync-box-head">
+            <strong>📥 นำเข้าโค้ดซิงก์จากแชท (Import Diff)</strong>
+            <span class="badge badge-ok">🔒 ไม่ทับติ๊กเก็บของ</span>
+          </div>
+          <textarea id="sync-import-input" class="sync-textarea mono" rows="3" placeholder="วางโค้ด TMC1:... ที่ก๊อปมาจากแชทที่นี่"></textarea>
+          <button type="button" class="primary-btn copy-btn" id="sync-preview-import-btn" style="width:100%;">📥 ตรวจสอบโค้ดซิงก์</button>
+
+          <div class="sync-confirm-box hidden" id="sync-confirm-box">
+            <div class="small" id="sync-confirm-summary"></div>
+            <div class="toolbar-btn-pair" style="margin-top:8px;">
+              <button type="button" class="primary-btn copy-btn" id="sync-apply-import-btn">✓ ยืนยันอัปเดตแผน</button>
+              <button type="button" class="ghost-btn" id="sync-cancel-import-btn">ยกเลิก</button>
+            </div>
+          </div>
+          <div class="sync-error-box hidden" id="sync-import-error" role="alert"></div>
+        </section>
+
+        <div class="sync-danger-footer">
+          <span class="small muted">กรอกราคา/กติกาพลาด? ล้างเฉพาะค่าที่แก้เองของงานนี้ได้ (ไม่ล้างติ๊กเก็บของ)</span>
+          <button type="button" class="ghost-btn danger" id="sync-reset-event-edits-btn">↩ รีเซ็ตค่าที่แก้เอง</button>
+        </div>
       </div>
     </div>
   </div>

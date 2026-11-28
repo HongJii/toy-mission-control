@@ -1,4 +1,4 @@
-const CACHE_VERSION = "reseller-mc-v10";
+const CACHE_VERSION = "reseller-mc-v11";
 const APP_SHELL = [
   "./",
   "./index.html",

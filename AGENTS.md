@@ -16,7 +16,7 @@
 ## 2. Technical, Security & Multi-Event Rules
 - **Tech Stack:** **Zero-Dependency Node.js ล้วน** (ห้ามลง npm packages / Python / CLI เพิ่มลง Drive C โดยไม่ขออนุญาตก่อน; Windows PowerShell 5.1 ใช้ `;` แทน `&&`)
 - **Security (Public Repo):** **0 Secret Leak** เด็ดขาด — Discord Webhook URLs (`DISCORD_WEBHOOK_URL`, `DISCORD_EVENT_WEBHOOK_URL`) เก็บใน GitHub Repository Secrets เท่านั้น ห้ามลงไฟล์หรือ commit
-- **PWA Cache Busting:** ทุกครั้งที่แก้ `web/` (`index.html`, `styles.css`, `app.js`) ต้อง bump `CACHE_VERSION` ใน `web/sw.js` (ปัจจุบัน: `reseller-mc-v10` — **UI & Features Frozen จนกว่าจะจบทริป 12 ธ.ค.**)
+- **PWA Cache Busting:** ทุกครั้งที่แก้ `web/` (`index.html`, `styles.css`, `app.js`) ต้อง bump `CACHE_VERSION` ใน `web/sw.js` (ปัจจุบัน: `reseller-mc-v11` — **UI & Features Re-Frozen จนกว่าจะจบทริป 12 ธ.ค.**)
 - **Multi-Event Modularity:** แยกข้อมูลแต่ละงานไว้ใน `data/events/<event-id>/` และลงทะเบียนใน `data/events.json` — **ห้าม Hardcode ชื่อหรือกติกาของ WF2027 ลงใน Core Engine** เพื่อให้เพิ่มงานใหม่ (เช่น **ทริปเวียดนาม 10 ธ.ค. 2026**) ได้โดยไม่กระทบ WF2027
 
 ---
@@ -43,11 +43,11 @@
 ---
 
 ## 5. Current Status & Upcoming Milestones
-- **System Status:** **UI & Features Frozen at `v10`** (`commit e1a1ccf`, `web/sw.js` `reseller-mc-v10`, Multi-Currency + Wristband Playbook + `lotto_cutoff`, CI/CD 2-Job Pages Deploy ผ่าน 100%)
+- **System Status:** **UI & Features Re-Frozen at `v11`** (`web/sw.js` `reseller-mc-v11`, Multi-Currency + Wristband Playbook + `lotto_cutoff` + Mobile Quick Edit Modal + 2-Phone Plan Sync `TMC1:`, CI/CD 2-Job Pages Deploy ผ่าน 100%)
   - `wf2027-winter`: **Phase 1 Frozen** (`86b037b` / ข้อมูลไม่ถูกแตะต้อง)
-  - `vietsofvi-2026`: **COMMITTED** (`data/events/vietsofvi-2026/` Manual JSON 15 บูธ — ระหว่างนี้อัปเดตเฉพาะข้อมูลราคา/กติกาลง `booths.json` เท่านั้น)
+  - `vietsofvi-2026`: **COMMITTED** (`data/events/vietsofvi-2026/` Manual JSON 15 บูธ — ระหว่างนี้อัปเดตเฉพาะข้อมูลราคา/กติกาลง `booths.json` หรือแก้ด่วนบนมือถือ + ซิงก์ `TMC1:` เท่านั้น)
 - **Upcoming Timeline:**
-  1. **10–12 ธ.ค. 2026:** บินและลุยหน้างานจริง **VIETSOFVI FESTIVAL 2026** (ทดสอบ `v10` หน้างานจริง + ทำ Post-Mortem หลังจบทริป)
+  1. **10–12 ธ.ค. 2026:** บินและลุยหน้างานจริง **VIETSOFVI FESTIVAL 2026** (ทดสอบ `v11` หน้างานจริง + ทำ Post-Mortem หลังจบทริป)
   2. **15 ธ.ค. 2026:** เตรียมบัตร/เงินเยนสำหรับกดตั๋ว WF2027
   3. **18 ธ.ค. 2026 (10:00 น. ไทย):** D-Day กดตั๋ว Overseas 1DAY Category A
   4. **กลางเดือน ม.ค. 2027:** เปิด **WF2027 Phase 2** เมื่อผังฮอลล์ (Halls 1–8) และไลน์อัพสินค้าจริงออก

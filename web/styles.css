@@ -613,6 +613,122 @@ details[open] > .accordion-summary .acc-chevron { transform: rotate(180deg); }
 .primary-btn:hover { filter: brightness(1.08); text-decoration: none; }
 .primary-btn.print-btn { background: linear-gradient(135deg, #0284c7, #2563eb); }
 .primary-btn.copy-btn { background: linear-gradient(135deg, #10b981, #059669); }
+.primary-btn.sync-btn { background: linear-gradient(135deg, #8b5cf6, #6366f1); }
+
+/* Quick Edit Button on Checklist & Phase 2 */
+.quick-edit-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 5px 9px;
+  border-radius: 8px;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  background: rgba(56, 189, 248, 0.12);
+  color: #bae6fd;
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.quick-edit-btn:hover { background: rgba(56, 189, 248, 0.24); border-color: var(--accent-cyan); color: #fff; }
+.checklist-right-col { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; flex-shrink: 0; }
+
+/* Quick Edit & 2-Phone Sync Modals (Mobile-First 390px) */
+.quick-edit-dialog { max-width: 520px; }
+.qe-form { gap: 12px; }
+.qe-field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.qe-label { font-size: 0.76rem; font-weight: 700; color: var(--text-muted); }
+.qe-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.qe-input {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 11px;
+  border-radius: 9px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.92rem;
+}
+.qe-input:focus { outline: none; border-color: var(--accent-cyan); }
+.qe-segmented { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.qe-seg-btn {
+  min-height: 42px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card);
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.qe-seg-btn.active[data-price-status="tbd"] { background: rgba(245, 158, 11, 0.2); border-color: rgba(245, 158, 11, 0.65); color: #fde68a; }
+.qe-seg-btn.active[data-price-status="confirmed"] { background: rgba(16, 185, 129, 0.22); border-color: rgba(16, 185, 129, 0.7); color: #6ee7b7; }
+.qe-stepper { display: grid; grid-template-columns: 40px 1fr 40px; gap: 6px; }
+.qe-step-btn {
+  min-height: 42px;
+  border-radius: 9px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card);
+  color: var(--text);
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.qe-step-btn:hover { border-color: var(--accent-cyan); }
+.qe-stepper input { text-align: center; }
+.qe-footer { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-top: 8px; border-top: 1px solid var(--border); }
+
+.sync-box {
+  background: rgba(11, 15, 25, 0.55);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sync-box-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 0.88rem; }
+.sync-textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: #e2e8f0;
+  font-size: 0.76rem;
+  resize: vertical;
+  word-break: break-all;
+}
+.sync-confirm-box {
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.45);
+  border-radius: 8px;
+  padding: 10px 11px;
+  color: #d1fae5;
+}
+.sync-error-box {
+  background: rgba(244, 63, 94, 0.15);
+  border: 1px solid rgba(244, 63, 94, 0.5);
+  border-radius: 8px;
+  padding: 9px 11px;
+  color: #fecdd3;
+  font-size: 0.82rem;
+}
+.sync-danger-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
 
 .ghost-btn { background: transparent; color: var(--text-muted); border: 1px solid var(--border); border-radius: 8px; padding: 6px 11px; font-family: inherit; font-size: 0.78rem; cursor: pointer; }
 .ghost-btn:hover { color: var(--text); border-color: var(--border-strong); }

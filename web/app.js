@@ -206,6 +206,11 @@
   function getMergedBooths() {
     return (state.boothsData?.booths || []).map((b) => {
       const ed = state.boothEdits[b.id] || {};
+      const mergedStatus = ed.price_status ?? b.price_status ?? "tbd";
+      const mergedQty =
+        ed.qty_limit_per_person !== undefined && Number(ed.qty_limit_per_person) > 0
+          ? Number(ed.qty_limit_per_person)
+          : Number(b.qty_limit_per_person) || 1;
       return {
         ...b,
         hall: ed.hall ?? b.hall ?? "TBD",
@@ -213,6 +218,12 @@
         buy_method: ed.buy_method ?? b.buy_method ?? "TBD",
         lotto_cutoff: ed.lotto_cutoff ?? b.lotto_cutoff ?? "",
         plan_status: ed.plan_status ?? b.plan_status ?? "draft",
+        price_status: mergedStatus,
+        price_amount: ed.price_amount !== undefined ? ed.price_amount : (b.price_amount ?? null),
+        price_jpy: ed.price_jpy !== undefined ? ed.price_jpy : (b.price_jpy ?? null),
+        est_budget_amount: ed.est_budget_amount !== undefined ? ed.est_budget_amount : (b.est_budget_amount ?? null),
+        est_budget_jpy: ed.est_budget_jpy !== undefined ? ed.est_budget_jpy : (b.est_budget_jpy ?? null),
+        qty_limit_per_person: mergedQty,
       };
     });
   }
@@ -221,6 +232,7 @@
     state.boothEdits[boothId] = { ...(state.boothEdits[boothId] || {}), ...patch };
     saveStorage(STORAGE_KEYS.BOOTH_EDITS_PREFIX + state.currentEvent.id, state.boothEdits);
     renderPhase1Watchlist();
+    renderPhase2Table();
     renderPhase3();
     renderPrintSheets();
     updateCounters();
@@ -1023,23 +1035,34 @@
               <input type="text" class="inline-input cutoff-input" data-edit-cutoff="${escapeHtml(b.id)}" value="${escapeHtml(b.lotto_cutoff || "")}" placeholder="เช่น 11:30" />
             </td>
             <td class="mono col-price-right">
-              ${
-                isPriceConfirmed(b)
-                  ? `<strong style="color:#6ee7b7;">${formatEventMoney(unitAmt)}</strong><div class="small muted">ราคาจริง</div>`
-                  : `<span class="badge badge-tbd">TBD</span><div class="small muted">~${formatEventMoney(unitAmt)}</div>`
-              }
+              <div style="display:flex; align-items:center; justify-content:flex-end; gap:8px;">
+                <div>
+                  ${
+                    isPriceConfirmed(b)
+                      ? `<strong style="color:#6ee7b7;">${formatEventMoney(unitAmt)}</strong><div class="small muted">ราคาจริง (×${b.qty_limit_per_person})</div>`
+                      : `<span class="badge badge-tbd">TBD</span><div class="small muted">~${formatEventMoney(unitAmt)} (×${b.qty_limit_per_person})</div>`
+                  }
+                </div>
+                <button type="button" class="quick-edit-btn" data-open-qe="${escapeHtml(b.id)}" title="แก้ไขราคา / Confirmed / กติกา">✏️</button>
+              </div>
             </td>
           </tr>
         `;
       })
       .join("");
 
+    tbody.querySelectorAll("[data-open-qe]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openQuickEditModal(btn.dataset.openQe);
+      });
+    });
+
     tbody.querySelectorAll("[data-cycle-status]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const cur = btn.dataset.current;
         const next = cur === "draft" ? "confirmed" : cur === "confirmed" ? "skip" : "draft";
         updateBoothEdit(btn.dataset.cycleStatus, { plan_status: next });
-        renderPhase2Table();
       });
     });
 
@@ -1264,23 +1287,39 @@
                 <span class="badge badge-neutral">×${qty} • Box ${escapeHtml(b.box_size)} • ${escapeHtml(b.buy_method)}</span>
               </div>
             </div>
-            <div class="checklist-price">
-              ${
-                isPriceConfirmed(b)
-                  ? `<div class="jpy">${formatEventMoney(bud)}</div>`
-                  : `<div class="jpy" style="color:#fcd34d;">TBD</div><div class="small muted mono">~${formatEventMoney(bud)}${altBud ? ` (${altBud})` : ""}</div>`
-              }
-              <div class="margin">~+${formatThbDirect(boothEffectiveMarginThb(b))}</div>
+            <div class="checklist-right-col">
+              <div class="checklist-price">
+                ${
+                  isPriceConfirmed(b)
+                    ? `<div class="jpy" style="color:#6ee7b7;">${formatEventMoney(bud)}</div>`
+                    : `<div class="jpy" style="color:#fcd34d;">TBD</div><div class="small muted mono">~${formatEventMoney(bud)}${altBud ? ` (${altBud})` : ""}</div>`
+                }
+                <div class="margin">~+${formatThbDirect(boothEffectiveMarginThb(b))}</div>
+              </div>
+              <button type="button" class="quick-edit-btn" data-open-qe="${escapeHtml(b.id)}" aria-label="แก้ด่วน ${escapeHtml(b.brand_en)}">✏️ แก้ด่วน</button>
             </div>
           </div>
         `;
       })
       .join("");
 
+    listEl.querySelectorAll("[data-open-qe]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openQuickEditModal(btn.dataset.openQe);
+      });
+    });
+
     listEl.querySelectorAll("[data-check-booth]").forEach((row) => {
       const h = () => toggleBoothCollected(row.dataset.checkBooth, row.dataset.collected === "true");
-      row.addEventListener("click", h);
-      row.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); h(); } });
+      row.addEventListener("click", (e) => {
+        if (e.target.closest("[data-open-qe]")) return;
+        h();
+      });
+      row.addEventListener("keydown", (e) => {
+        if (e.target.closest("[data-open-qe]")) return;
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); h(); }
+      });
     });
   }
 
@@ -1473,6 +1512,275 @@
       booths: getMergedBooths(),
     };
     copyToClipboard(JSON.stringify(payload, null, 2), "📋 คัดลอก booths.json ที่อัปเดตแล้วลง Clipboard!");
+  }
+
+  /* ===========================================================
+   * MOBILE QUICK EDIT MODAL (v11 — Mobile-Only After Departure)
+   * =========================================================== */
+  let qeActivePriceStatus = "tbd";
+
+  function setQePriceStatus(status) {
+    qeActivePriceStatus = status === "confirmed" ? "confirmed" : "tbd";
+    document.querySelectorAll("#qe-price-status-group .qe-seg-btn").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.priceStatus === qeActivePriceStatus);
+    });
+    const lbl = document.getElementById("qe-price-label");
+    if (lbl) {
+      const cur = getEventCurrency();
+      lbl.textContent = qeActivePriceStatus === "confirmed" ? `ราคาจริง / ตัว (${cur})` : `งบประมาณการ / ตัว (${cur})`;
+    }
+    updateQePricePreview();
+  }
+
+  function updateQePricePreview() {
+    const inp = document.getElementById("qe-price-input");
+    const qtyInp = document.getElementById("qe-qty-input");
+    const prev = document.getElementById("qe-price-preview");
+    if (!inp || !prev) return;
+    const unit = Number(inp.value) || 0;
+    const qty = Math.max(1, Number(qtyInp?.value) || 1) * getTeamMultiplier();
+    const total = unit * qty;
+    const alt = formatAltMoney(total);
+    prev.textContent = `×${qty} รวม ${formatEventMoney(total)} (${formatThb(total)}${alt ? ` / ${alt}` : ""})`;
+  }
+
+  function openQuickEditModal(boothId) {
+    const b = getMergedBooths().find((x) => x.id === boothId);
+    if (!b) return;
+    document.getElementById("qe-booth-id").value = b.id;
+    document.getElementById("qe-modal-title").textContent = `✏️ ${b.brand_en}`;
+    document.getElementById("qe-modal-sub").textContent = `${state.currentEvent?.short_name || ""} • Grade ${b.grade} • บันทึกลงเครื่องทันที`;
+
+    const hallSel = document.getElementById("qe-hall-select");
+    if (hallSel) {
+      const halls = HALL_OPTIONS.includes(b.hall) ? HALL_OPTIONS : [...HALL_OPTIONS, b.hall];
+      hallSel.innerHTML = halls.map((h) => `<option value="${escapeHtml(h)}" ${b.hall === h ? "selected" : ""}>${escapeHtml(h)}</option>`).join("");
+    }
+    const methodSel = document.getElementById("qe-method-select");
+    if (methodSel) {
+      const methods = getEventBuyMethods();
+      const choices = methods.includes(b.buy_method) ? methods : [...methods, b.buy_method];
+      methodSel.innerHTML = choices.map((m) => `<option value="${escapeHtml(m)}" ${b.buy_method === m ? "selected" : ""}>${escapeHtml(m)}</option>`).join("");
+    }
+
+    document.getElementById("qe-price-input").value = String(boothUnitJpy(b) || "");
+    document.getElementById("qe-qty-input").value = String(b.qty_limit_per_person || 1);
+    document.getElementById("qe-booth-input").value = b.booth_no || "TBD";
+    document.getElementById("qe-cutoff-input").value = b.lotto_cutoff || "";
+
+    setQePriceStatus(isPriceConfirmed(b) ? "confirmed" : "tbd");
+    openModal("quick-edit-modal");
+  }
+
+  function handleQuickEditSubmit(e) {
+    e.preventDefault();
+    const boothId = document.getElementById("qe-booth-id").value;
+    if (!boothId) return;
+    const rawVal = Number(document.getElementById("qe-price-input").value);
+    const val = Number.isFinite(rawVal) && rawVal >= 0 ? rawVal : 0;
+    const qty = Math.max(1, Math.round(Number(document.getElementById("qe-qty-input").value) || 1));
+    const hall = document.getElementById("qe-hall-select").value || "TBD";
+    const boothNo = document.getElementById("qe-booth-input").value.trim() || "TBD";
+    const buyMethod = document.getElementById("qe-method-select").value || "TBD";
+    const lottoCutoff = document.getElementById("qe-cutoff-input").value.trim();
+
+    if (qeActivePriceStatus === "confirmed" && val <= 0) {
+      showToast("⚠️ กรุณากรอกราคาจริงมากกว่า 0 ก่อนตั้งเป็น Confirmed");
+      return;
+    }
+
+    const isJpy = getEventCurrency() === "JPY";
+    const patch = {
+      hall,
+      booth_no: boothNo,
+      buy_method: buyMethod,
+      lotto_cutoff: lottoCutoff,
+      qty_limit_per_person: qty,
+      price_status: qeActivePriceStatus,
+    };
+
+    if (qeActivePriceStatus === "confirmed") {
+      patch.price_amount = val;
+      patch.price_jpy = isJpy ? val : null;
+      patch.est_budget_amount = null;
+      patch.est_budget_jpy = null;
+    } else {
+      patch.price_amount = null;
+      patch.price_jpy = null;
+      patch.est_budget_amount = val;
+      patch.est_budget_jpy = isJpy ? val : null;
+    }
+
+    updateBoothEdit(boothId, patch);
+    closeModal("quick-edit-modal");
+    showToast("💾 บันทึกการแก้ไขลงเครื่องเรียบร้อย!");
+  }
+
+  function resetSingleBoothEdit() {
+    const boothId = document.getElementById("qe-booth-id").value;
+    if (!boothId) return;
+    delete state.boothEdits[boothId];
+    saveStorage(STORAGE_KEYS.BOOTH_EDITS_PREFIX + state.currentEvent.id, state.boothEdits);
+    renderPhase1Watchlist();
+    renderPhase2Table();
+    renderPhase3();
+    renderPrintSheets();
+    updateCounters();
+    closeModal("quick-edit-modal");
+    showToast("↩ คืนค่าบูธนี้กลับเป็นค่าเริ่มต้นแล้ว");
+  }
+
+  /* ===========================================================
+   * 2-PHONE PLAN SYNC (TMC1: Diff Only — NEVER touches collectedMap)
+   * =========================================================== */
+  let pendingSyncPayload = null;
+
+  function encodeUtf8Base64(str) {
+    const bytes = new TextEncoder().encode(str);
+    let bin = "";
+    bytes.forEach((b) => { bin += String.fromCharCode(b); });
+    return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+
+  function decodeUtf8Base64(b64url) {
+    const pad = b64url.length % 4 ? "=".repeat(4 - (b64url.length % 4)) : "";
+    const bin = atob(b64url.replace(/-/g, "+").replace(/_/g, "/") + pad);
+    const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+    return new TextDecoder().decode(bytes);
+  }
+
+  function buildPlanSyncCode() {
+    const evId = state.currentEvent?.id || "";
+    const cur = getEventCurrency();
+    // STRICT RULE: Export ONLY Plan Data (boothEdits + fxRate) — NEVER export collectedMap!
+    const cleanEdits = {};
+    for (const [id, ed] of Object.entries(state.boothEdits || {})) {
+      if (ed && Object.keys(ed).length > 0) cleanEdits[id] = ed;
+    }
+    const payload = {
+      v: 1,
+      ev: evId,
+      cur,
+      fx: Number(state.fxRate) || getCurrencyMeta(cur).defaultFx,
+      edits: cleanEdits,
+    };
+    return "TMC1:" + encodeUtf8Base64(JSON.stringify(payload));
+  }
+
+  function parsePlanSyncCode(rawInput) {
+    const trimmed = String(rawInput || "").trim().replace(/\s+/g, "");
+    if (!trimmed.startsWith("TMC1:")) {
+      throw new Error("รูปแบบโค้ดไม่ถูกต้อง (ต้องขึ้นต้นด้วย TMC1:)");
+    }
+    let parsed;
+    try {
+      parsed = JSON.parse(decodeUtf8Base64(trimmed.slice(5)));
+    } catch {
+      throw new Error("ถอดรหัสโค้ดซิงก์ไม่สำเร็จ — กรุณาก๊อปโค้ดให้ครบทั้งข้อความ");
+    }
+    if (!parsed || parsed.v !== 1 || typeof parsed.ev !== "string" || typeof parsed.edits !== "object" || Array.isArray(parsed.edits)) {
+      throw new Error("โครงสร้างข้อมูลซิงก์ไม่ถูกต้อง");
+    }
+    return parsed;
+  }
+
+  function openSyncModal() {
+    pendingSyncPayload = null;
+    const ev = state.currentEvent;
+    const code = buildPlanSyncCode();
+    const editCount = Object.keys(state.boothEdits || {}).length;
+    const cur = getEventCurrency();
+
+    document.getElementById("sync-modal-sub").textContent =
+      `งาน: ${ev?.short_name || "-"} • ซิงก์เฉพาะแผน (ราคา/Confirmed/วิธีซื้อ/Cutoff/เลขบูธ/เรท FX) • ไม่ทับติ๊กเก็บของ`;
+    document.getElementById("sync-export-count").textContent = `${editCount} บูธที่แก้`;
+    document.getElementById("sync-export-meta").textContent =
+      `เรท ${state.fxRate} ฿/${cur} • ความยาวโค้ด ${code.length} ตัวอักษร (ส่งผ่าน LINE/Messenger ได้เลย)`;
+    document.getElementById("sync-export-code").value = code;
+
+    document.getElementById("sync-import-input").value = "";
+    document.getElementById("sync-confirm-box").classList.add("hidden");
+    document.getElementById("sync-import-error").classList.add("hidden");
+    openModal("sync-modal");
+  }
+
+  function handleSyncPreviewImport() {
+    const errBox = document.getElementById("sync-import-error");
+    const confirmBox = document.getElementById("sync-confirm-box");
+    const summaryEl = document.getElementById("sync-confirm-summary");
+    errBox.classList.add("hidden");
+    confirmBox.classList.add("hidden");
+    pendingSyncPayload = null;
+
+    try {
+      const payload = parsePlanSyncCode(document.getElementById("sync-import-input").value);
+      const curEv = state.currentEvent?.id;
+      if (payload.ev !== curEv) {
+        throw new Error(
+          `รหัสงานไม่ตรงกัน! โค้ดนี้เป็นของ "${payload.ev}" แต่คุณกำลังเปิดงาน "${curEv}" อยู่ — กรุณาสลับงานก่อนนำเข้า`
+        );
+      }
+      const boothMap = new Map((state.boothsData?.booths || []).map((b) => [b.id, b.brand_en]));
+      const editIds = Object.keys(payload.edits || {}).filter((id) => boothMap.has(id));
+      const names = editIds.slice(0, 6).map((id) => boothMap.get(id)).join(", ");
+      const more = editIds.length > 6 ? ` และอีก ${editIds.length - 6} บูธ` : "";
+      pendingSyncPayload = { ...payload, validEditIds: editIds };
+
+      summaryEl.innerHTML =
+        `<strong>พร้อมอัปเดตแผนงาน ${escapeHtml(state.currentEvent?.short_name || "")}:</strong><br/>` +
+        `• บูธที่จะอัปเดต: <strong>${editIds.length} บูธ</strong>${names ? ` (${escapeHtml(names)}${escapeHtml(more)})` : ""}<br/>` +
+        `• เรทอัตราแลกเปลี่ยน: <strong>${escapeHtml(payload.fx)} ฿/${escapeHtml(payload.cur || getEventCurrency())}</strong><br/>` +
+        `• 🔒 <strong>สถานะติ๊กเก็บของในเครื่องนี้จะไม่ถูกเขียนทับ</strong>`;
+      confirmBox.classList.remove("hidden");
+    } catch (err) {
+      errBox.textContent = `⚠️ ${err.message}`;
+      errBox.classList.remove("hidden");
+    }
+  }
+
+  function handleSyncApplyImport() {
+    if (!pendingSyncPayload || pendingSyncPayload.ev !== state.currentEvent?.id) return;
+    // Merge ONLY Plan Data (boothEdits + fxRate) — NEVER modify state.collectedMap!
+    const nextEdits = { ...state.boothEdits };
+    for (const id of pendingSyncPayload.validEditIds) {
+      const src = pendingSyncPayload.edits[id];
+      if (!src || typeof src !== "object") continue;
+      // Strip any accidental 'collected' field defensively
+      const { collected: _ignored, ...safePlanPatch } = src;
+      nextEdits[id] = { ...(nextEdits[id] || {}), ...safePlanPatch };
+    }
+    state.boothEdits = nextEdits;
+    saveStorage(STORAGE_KEYS.BOOTH_EDITS_PREFIX + state.currentEvent.id, state.boothEdits);
+
+    if (Number(pendingSyncPayload.fx) > 0) {
+      state.fxRate = Number(pendingSyncPayload.fx);
+      saveStorage(fxStorageKeyForCurrency(getEventCurrency()), state.fxRate);
+      const fxInput = document.getElementById("fx-rate-input");
+      if (fxInput) fxInput.value = String(state.fxRate);
+    }
+
+    const updatedCount = pendingSyncPayload.validEditIds.length;
+    pendingSyncPayload = null;
+    renderPhase1Watchlist();
+    renderPhase2Table();
+    renderPhase3();
+    renderPrintSheets();
+    updateCounters();
+    closeModal("sync-modal");
+    showToast(`✅ ซิงก์แผนสำเร็จ ${updatedCount} บูธ (ไม่ทับติ๊กเก็บของ)`);
+  }
+
+  function handleSyncResetEventEdits() {
+    if (!confirm(`ล้างค่าที่แก้เองทั้งหมดของงาน "${state.currentEvent?.short_name}" ใช่ไหม? (ไม่ล้างติ๊กเก็บของ)`)) return;
+    state.boothEdits = {};
+    saveStorage(STORAGE_KEYS.BOOTH_EDITS_PREFIX + state.currentEvent.id, {});
+    renderPhase1Watchlist();
+    renderPhase2Table();
+    renderPhase3();
+    renderPrintSheets();
+    updateCounters();
+    openSyncModal();
+    showToast("↩ รีเซ็ตค่าที่แก้เองของงานนี้เรียบร้อย");
   }
 
   /* ===========================================================
@@ -1720,7 +2028,51 @@
     document.getElementById("close-print-modal-btn")?.addEventListener("click", () => closeModal("print-modal"));
     document.getElementById("print-modal")?.addEventListener("click", (e) => { if (e.target.id === "print-modal") closeModal("print-modal"); });
     document.getElementById("trigger-window-print-btn")?.addEventListener("click", () => { renderPrintSheets(); window.print(); });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeModal("bot-modal"); closeModal("print-modal"); } });
+    // Quick Edit Modal (v11)
+    document.getElementById("close-qe-modal-btn")?.addEventListener("click", () => closeModal("quick-edit-modal"));
+    document.getElementById("quick-edit-modal")?.addEventListener("click", (e) => { if (e.target.id === "quick-edit-modal") closeModal("quick-edit-modal"); });
+    document.querySelectorAll("#qe-price-status-group .qe-seg-btn").forEach((btn) => {
+      btn.addEventListener("click", () => setQePriceStatus(btn.dataset.priceStatus));
+    });
+    document.getElementById("qe-price-input")?.addEventListener("input", updateQePricePreview);
+    document.getElementById("qe-qty-input")?.addEventListener("input", updateQePricePreview);
+    document.getElementById("qe-qty-minus")?.addEventListener("click", () => {
+      const inp = document.getElementById("qe-qty-input");
+      inp.value = String(Math.max(1, (Number(inp.value) || 1) - 1));
+      updateQePricePreview();
+    });
+    document.getElementById("qe-qty-plus")?.addEventListener("click", () => {
+      const inp = document.getElementById("qe-qty-input");
+      inp.value = String(Math.min(20, (Number(inp.value) || 1) + 1));
+      updateQePricePreview();
+    });
+    document.getElementById("quick-edit-form")?.addEventListener("submit", handleQuickEditSubmit);
+    document.getElementById("qe-reset-single-btn")?.addEventListener("click", resetSingleBoothEdit);
+
+    // 2-Phone Plan Sync Modal (v11)
+    document.getElementById("open-sync-modal-btn")?.addEventListener("click", openSyncModal);
+    document.getElementById("close-sync-modal-btn")?.addEventListener("click", () => closeModal("sync-modal"));
+    document.getElementById("sync-modal")?.addEventListener("click", (e) => { if (e.target.id === "sync-modal") closeModal("sync-modal"); });
+    document.getElementById("sync-copy-code-btn")?.addEventListener("click", () => {
+      const code = document.getElementById("sync-export-code")?.value || buildPlanSyncCode();
+      copyToClipboard(code, "📤 คัดลอกโค้ดซิงก์ TMC1 เรียบร้อย! ส่งให้แฟนวางได้เลย");
+    });
+    document.getElementById("sync-preview-import-btn")?.addEventListener("click", handleSyncPreviewImport);
+    document.getElementById("sync-apply-import-btn")?.addEventListener("click", handleSyncApplyImport);
+    document.getElementById("sync-cancel-import-btn")?.addEventListener("click", () => {
+      pendingSyncPayload = null;
+      document.getElementById("sync-confirm-box")?.classList.add("hidden");
+    });
+    document.getElementById("sync-reset-event-edits-btn")?.addEventListener("click", handleSyncResetEventEdits);
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeModal("bot-modal");
+        closeModal("print-modal");
+        closeModal("quick-edit-modal");
+        closeModal("sync-modal");
+      }
+    });
 
     // Phase 1 Filters
     document.getElementById("booth-search")?.addEventListener("input", (e) => { state.boothFilters.query = e.target.value; renderPhase1Watchlist(); });
