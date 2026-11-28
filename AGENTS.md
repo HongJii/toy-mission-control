@@ -15,7 +15,7 @@
 ## 2. Technical, Security & Multi-Event Rules
 - **Tech Stack:** **Zero-Dependency Node.js ล้วน** (ห้ามลง npm packages / Python / CLI เพิ่มลง Drive C โดยไม่ขออนุญาตก่อน; Windows PowerShell 5.1 ใช้ `;` แทน `&&`)
 - **Security (Public Repo):** **0 Secret Leak** เด็ดขาด — Discord Webhook URLs (`DISCORD_WEBHOOK_URL`, `DISCORD_EVENT_WEBHOOK_URL`) เก็บใน GitHub Repository Secrets เท่านั้น ห้ามลงไฟล์หรือ commit
-- **PWA Cache Busting:** ทุกครั้งที่แก้ `web/` (`index.html`, `styles.css`, `app.js`) ต้อง bump `CACHE_VERSION` ใน `web/sw.js` (ปัจจุบัน: `reseller-mc-v9`)
+- **PWA Cache Busting:** ทุกครั้งที่แก้ `web/` (`index.html`, `styles.css`, `app.js`) ต้อง bump `CACHE_VERSION` ใน `web/sw.js` (ปัจจุบัน: `reseller-mc-v10` — **UI & Features Frozen จนกว่าจะจบทริป 12 ธ.ค.**)
 - **Multi-Event Modularity:** แยกข้อมูลแต่ละงานไว้ใน `data/events/<event-id>/` และลงทะเบียนใน `data/events.json` — **ห้าม Hardcode ชื่อหรือกติกาของ WF2027 ลงใน Core Engine** เพื่อให้เพิ่มงานใหม่ (เช่น **ทริปเวียดนาม 10 ธ.ค. 2026**) ได้โดยไม่กระทบ WF2027
 
 ---
@@ -42,9 +42,11 @@
 ---
 
 ## 5. Current Status & Upcoming Milestones
-- **WF2027 Status:** **Phase 1 Frozen** (`commit 86b037b`, 4-menu UI, `web/sw.js` `reseller-mc-v9`, CI/CD 2-Job Pages Deploy ผ่าน 100%)
+- **System Status:** **UI & Features Frozen at `v10`** (`commit e1a1ccf`, `web/sw.js` `reseller-mc-v10`, Multi-Currency + Wristband Playbook + `lotto_cutoff`, CI/CD 2-Job Pages Deploy ผ่าน 100%)
+  - `wf2027-winter`: **Phase 1 Frozen** (`86b037b` / ข้อมูลไม่ถูกแตะต้อง)
+  - `vietsofvi-2026`: **COMMITTED** (`data/events/vietsofvi-2026/` Manual JSON 15 บูธ — ระหว่างนี้อัปเดตเฉพาะข้อมูลราคา/กติกาลง `booths.json` เท่านั้น)
 - **Upcoming Timeline:**
-  1. **10 ธ.ค. 2026:** บินไปงานที่เวียดนาม *(เตรียมเพิ่มเป็น Event Module ใหม่ใน `data/events/`)*
+  1. **10–12 ธ.ค. 2026:** บินและลุยหน้างานจริง **VIETSOFVI FESTIVAL 2026** (ทดสอบ `v10` หน้างานจริง + ทำ Post-Mortem หลังจบทริป)
   2. **15 ธ.ค. 2026:** เตรียมบัตร/เงินเยนสำหรับกดตั๋ว WF2027
   3. **18 ธ.ค. 2026 (10:00 น. ไทย):** D-Day กดตั๋ว Overseas 1DAY Category A
   4. **กลางเดือน ม.ค. 2027:** เปิด **WF2027 Phase 2** เมื่อผังฮอลล์ (Halls 1–8) และไลน์อัพสินค้าจริงออก
@@ -58,3 +60,19 @@
 2. **บังคับกรองวัน `SAT / SUN` ในเมนู `📱 หน้างาน`:**
    - ปัจจุบันหน้า `📱 หน้างาน` แสดงบูธ `SUN ONLY` (`HxS`, `Ankoku`, `PassionTank`) ขึ้นเป็น 3 อันดับแรกในโหมด `ทุกวัน`
    - ใน Phase 2 ต้องมีปุ่มสลับ **วันเสาร์ (13 ก.พ.) / วันอาทิตย์ (14 ก.พ.)** ชัดเจนด้านบนสุด โดยโหมดวันเสาร์ต้อง **ซ่อนบูธ `SUN ONLY` อัตโนมัติ** เพื่อป้องกันความสับสนตอนวิ่งหน้างาน
+
+---
+
+## 7. Brand-First Expansion, Event Lifecycle & Discovery Trigger
+- **หลักคิดหลัก (Brand-First, Event-Second):** แบรนด์เป้าหมาย (**Master Anchor Brands**) คือตัวกำหนดการตัดสินใจ ไม่ใช่ตัวงาน — งานที่บินไปคืองานที่มี Anchor Brand ไปออก ส่วนบูธเกรด A/B อื่น ๆ ในงานคือ **"ของแถม (Trip ROI Multiplier)"** ที่เก็บพ่วงเพื่อเพิ่มกำไรรวมของทริป
+- **เงื่อนไขเพิ่มแบรนด์เข้า Master Anchor List / Bot #1 (`watch_targets.json`):**
+  - รองรับทั้ง **การประกาศออกงาน** และ **Online Direct Drop / Global Lotto ที่ค่ายส่งตรงมาไทย** *(ข้อยกเว้นของกฎห้ามใช้ Proxy: ห้ามใช้ Proxy เฉพาะของ Corporate Mass Product กำไรต่ำ แต่ **สนับสนุน Direct Online Shipping จากค่าย Indie/Sofubi กำไรสูง** เพราะไม่มีต้นทุนค่าบิน)*
+  - เกณฑ์คัดเข้า: กำไรสุทธิหลังหักค่าส่งคุ้มค่า (`≥ ฿3,000–5,000+/ตัว`), สภาพคล่องสูงในไทย, มีหน้าเว็บสาธารณะที่สแกนได้โดยไม่ติด Login, และคุมเพดานไม่เกิน **8–10 แบรนด์** เพื่อกัน Alert Fatigue
+- **Discovery Trigger (Relation: `Anchor Brands ∩ Global News Hubs` — Backlog หลังกลับจากเวียดนาม 12 ธ.ค.):**
+  - ระบบต้องไม่รอผู้ใช้ป้อนชื่องานเองฝ่ายเดียว — หลังจบทริปเวียดนามให้เพิ่มกลไก **Global Discovery Radar** โดยนำฟีดเว็บข่าวกลางสาย Sofubi/Art Toy (เช่น `Sofvi.tokyo`, `Hakaba no Garou` และสื่อกลางสากลที่มี RSS) มาจับคู่กับ **Master Anchor List (5–10 ค่ายท็อปเท่านั้น — ห้ามจับคู่กับ 2,422 ดีลเลอร์)**
+  - หากพบข่าวที่กล่าวถึง Anchor Brand (ไม่ว่าจะงานใหม่ที่ไม่เคยรู้จัก, Pop-up, หรือ Online Drop) → ยิง Discord แจ้งเตือนทันที เพื่อให้ผู้ใช้ตัดสินใจว่าจะลงสุ่มออนไลน์ หรือยกระดับงานนั้นเข้าสู่ระบบ
+- **Event Lifecycle (`RADAR` vs `COMMITTED`):**
+  - **`RADAR` (เล็งไว้):** งานที่รู้ข่าวจาก Discovery Trigger หรือรอดู Lineup ว่าจะมี Anchor Brand ไปหรือไม่ — **ห้ามสร้างโมดูล `booths.json` เต็มรูปแบบและห้ามสร้างบอท**
+  - **`COMMITTED` (ตั้งใจไปจริง):** เปลี่ยนสถานะเมื่อ Anchor Brand ยืนยันไปออกงานและผู้ใช้ตัดสินใจไป/จองตั๋วแล้ว → อนุมัติให้สร้าง `data/events/<event-id>/` เต็มรูปแบบเพื่อวางแผนเก็บ Anchor + ของแถม (Tier A/B)
+  - **Bot #2 Gate:** สร้าง `feed_sources.json` เฉพาะงานสถานะ `COMMITTED` ที่เหลือเวลา **> 45 วัน** และมีฟีด RSS/Atom รองรับ หากเป็นงานอินดี้หรือเหลือเวลา **< 30 วัน** ให้ใช้ Manual JSON ล้วน
+- **Pain-Driven Feature Freeze:** **ห้ามเพิ่มฟีเจอร์ใหม่หรือรื้อ UI** จนกว่าจะได้นำ `v10` ไปทดสอบจริงหน้างาน **VIETSOFVI 2026 (12 ธ.ค.)** และทำ Post-Mortem สรุปปัญหาจริงก่อน *(Backlog หลังทริป: Discovery Trigger + Post-Trip Ledger)*
