@@ -37,11 +37,10 @@ jobs:
         run: |
           if [ "${{ inputs.dry_run }}" = "true" ]; then
             node watcher/check_updates.mjs --dry-run
-          elif [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            node watcher/check_updates.mjs --force-save
           else
-            # อัปเดตทันทีเมื่อเว็บเปลี่ยน/ถึงวัน Milestone และบังคับ Heartbeat อย่างน้อยทุก 7 วัน (168 ชม.) กัน GitHub ปิด Cron หลัง 60 วัน
-            node watcher/check_updates.mjs --heartbeat-hours 168
+            # บันทึกเวลาเช็กล่าสุดลง bot_status.json ทุกรอบ (แต่ส่ง Discord/Telegram เฉพาะเมื่อมี Text Diff จริงเท่านั้น!)
+            # และช่วยกัน GitHub ปิด Cron หลัง 60 วันไปในตัว
+            node watcher/check_updates.mjs --force-save
           fi
 
       - name: Auto-commit updated data/bot_status.json
@@ -54,5 +53,6 @@ jobs:
           else
             git add data/bot_status.json
             git commit -m "chore(bot): update bot_status.json [skip ci]"
+            git pull --rebase origin main
             git push
           fi

@@ -286,83 +286,146 @@ code { font-family: "JetBrains Mono", monospace; font-size: 0.85em; background: 
 .section-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
 .section-header h2 { font-size: 1.06rem; font-weight: 700; }
 
-/* Event Bar + 3 Timeline Phase Sub-Tabs */
+.mobile-only { display: none; }
+.mobile-title-row { display: flex; align-items: center; gap: 8px; }
+
+/* Event Bar + ALWAYS-HORIZONTAL 3-Phase Stepper */
 .event-bar {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px;
   background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), var(--bg-card) 55%);
   border-color: rgba(56, 189, 248, 0.35);
 }
-.event-bar-left { display: flex; flex-direction: column; gap: 5px; }
-.event-select-label { font-size: 0.72rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
-.event-bar-left select {
+.event-bar-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.event-bar-row select {
+  flex: 1;
+  min-width: 0;
   background: var(--bg-elev);
   color: var(--text);
   border: 1px solid var(--border-strong);
   border-radius: 10px;
-  padding: 8px 14px;
+  padding: 7px 10px;
   font-family: inherit;
-  font-size: 0.94rem;
+  font-size: 0.88rem;
   font-weight: 700;
   cursor: pointer;
-  min-width: 260px;
 }
-.event-bar-right { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 
 .countdown-chip {
   font-family: "JetBrains Mono", "Noto Sans Thai", monospace;
-  font-size: 0.8rem;
+  font-size: 0.76rem;
   font-weight: 700;
   color: #bae6fd;
   background: rgba(56, 189, 248, 0.14);
   border: 1px solid rgba(56, 189, 248, 0.35);
-  padding: 6px 12px;
+  padding: 5px 10px;
   border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .phase-tabs {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
+  gap: 8px;
 }
 
 .phase-btn {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 3px;
-  padding: 12px 14px;
-  border-radius: 12px;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 10px 6px;
+  border-radius: 11px;
   border: 1px solid var(--border);
   background: var(--bg-elev);
   color: var(--text-muted);
   font-family: inherit;
-  text-align: left;
+  text-align: center;
   cursor: pointer;
   transition: all 0.15s ease;
 }
 .phase-btn:hover { border-color: var(--border-strong); color: var(--text); }
 .phase-btn.active {
-  background: linear-gradient(155deg, rgba(16, 185, 129, 0.16), var(--bg-card) 60%);
-  border-color: rgba(16, 185, 129, 0.58);
+  background: linear-gradient(155deg, rgba(16, 185, 129, 0.2), var(--bg-card) 65%);
+  border-color: rgba(16, 185, 129, 0.65);
   color: #fff;
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.14);
 }
-.phase-btn strong { font-size: 0.9rem; }
-.phase-btn small { font-size: 0.74rem; color: var(--text-muted); }
-.phase-btn.active small { color: #cbd5e1; }
-
-.phase-pill {
-  font-size: 0.67rem;
+.phase-step-badge {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 0.68rem;
   font-weight: 700;
-  padding: 2px 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 1px 7px;
   border-radius: 999px;
   background: rgba(148, 163, 184, 0.16);
   color: #cbd5e1;
 }
-.phase-pill.active-pill { background: rgba(16, 185, 129, 0.22); color: #6ee7b7; }
+.phase-btn.active .phase-step-badge { background: rgba(16, 185, 129, 0.28); color: #6ee7b7; }
+.phase-btn strong { font-size: 0.84rem; line-height: 1.2; }
+.phase-btn small { font-size: 0.72rem; color: var(--text-muted); }
+
+/* Clean Collapsible Accordions */
+.planner-accordions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.accordion-card { padding: 0; overflow: hidden; }
+.accordion-summary {
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  cursor: pointer;
+  user-select: none;
+}
+.accordion-summary::-webkit-details-marker { display: none; }
+.acc-title-group { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.acc-title-group strong { font-size: 0.92rem; }
+.acc-chevron { color: var(--text-muted); font-size: 1rem; transition: transform 0.15s; flex-shrink: 0; }
+details[open] > .accordion-summary .acc-chevron { transform: rotate(180deg); }
+.accordion-body { padding: 0 14px 14px; border-top: 1px solid var(--border); padding-top: 12px; }
+
+.quick-filter-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.more-filters-details {
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
+}
+.more-filters-details summary {
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.more-filters-body {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.draft-banner-main { display: flex; align-items: center; gap: 8px; }
 
 .phase-panel { display: none; flex-direction: column; gap: 16px; }
 .phase-panel.active { display: flex; }
@@ -658,17 +721,40 @@ code { font-family: "JetBrains Mono", monospace; font-size: 0.85em; background: 
 .a4-footer { margin-top: 8px; font-size: 7.2pt; color: #444; display: flex; justify-content: space-between; }
 
 @media (max-width: 860px) {
-  .planner-two-col, .sat-sun-summary-grid { grid-template-columns: 1fr; }
-  .phase-tabs { grid-template-columns: 1fr; }
+  .planner-accordions, .sat-sun-summary-grid { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 740px) {
+  .desktop-only { display: none !important; }
+  .mobile-only { display: inline-flex; }
   .primary-nav { display: none; }
   .mobile-bottom-nav { display: flex; }
-  .topbar-inner { padding: 12px 14px; }
-  .brand-block h1 { font-size: 1.16rem; }
-  .container { padding: 14px 12px 96px; }
-  .event-bar-left select { min-width: 0; width: 100%; }
+
+  .topbar-inner { padding: 10px 12px; align-items: center; }
+  .brand-block h1 { font-size: 1.05rem; }
+  .bot-pill-btn { padding: 5px 9px; font-size: 0.73rem; gap: 5px; }
+  .bot-time { padding-left: 5px; font-size: 0.69rem; }
+  .icon-btn { padding: 5px 9px; font-size: 0.85rem; }
+
+  .container { padding: 12px 12px 92px; }
+  .zone-panel, .phase-panel { gap: 12px; }
+  .card { padding: 12px; }
+
+  /* Keep 3-Phase Stepper HORIZONTAL & crisp on mobile! */
+  .phase-tabs { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .phase-btn { padding: 8px 4px; border-radius: 10px; }
+  .phase-btn strong { font-size: 0.76rem; }
+  .phase-step-badge { font-size: 0.63rem; padding: 1px 6px; }
+
+  /* Compact 2-column KPI grid on mobile */
+  .budget-summary-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .kpi-value { font-size: 1.05rem; }
+
+  .booths-grid { grid-template-columns: 1fr; gap: 10px; }
+  .booth-card { padding: 12px; gap: 8px; }
+  .booth-title { font-size: 0.96rem; }
+
+  .countdown-chip { font-size: 0.72rem; padding: 4px 8px; }
 }
 
 @media print {

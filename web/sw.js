@@ -1,4 +1,4 @@
-const CACHE_VERSION = "reseller-mc-v5";
+const CACHE_VERSION = "reseller-mc-v6";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -28,8 +28,7 @@ self.addEventListener("activate", (event) => {
   );
 });
 
-// Network-First for ALL same-origin files (HTML/CSS/JS/JSON) with Cache Fallback when offline.
-// Guarantees fresh UI/data whenever online while remaining 100% usable offline in Makuhari Messe.
+// Network-First for all same-origin files with Cache Fallback when offline
 self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;

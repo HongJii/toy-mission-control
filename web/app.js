@@ -220,7 +220,18 @@
 
   async function fetchDataFile(relPath, { optional = false } = {}) {
     const bust = `t=${Date.now()}`;
-    const urls = [`./data/${relPath}?${bust}`, `../data/${relPath}?${bust}`];
+    const urls = [];
+    // When running live on GitHub Pages, read bot_status.json directly from GitHub main raw URL
+    // so every 30-min bot check timestamp appears immediately without waiting for Pages redeploy!
+    if (relPath === "bot_status.json" && location.hostname.endsWith(".github.io")) {
+      const repoMatch = location.pathname.split("/").filter(Boolean)[0];
+      const owner = location.hostname.split(".")[0];
+      if (owner && repoMatch) {
+        urls.push(`https://raw.githubusercontent.com/${owner}/${repoMatch}/main/data/bot_status.json?${bust}`);
+      }
+    }
+    urls.push(`./data/${relPath}?${bust}`, `../data/${relPath}?${bust}`);
+
     let lastErr = null;
     for (const u of urls) {
       try {
@@ -236,14 +247,14 @@
   }
 
   function updateNetworkPill() {
-    const el = document.getElementById("network-status-pill");
-    if (!el) return;
+    const desktopEl = document.getElementById("network-status-pill");
+    const mobileEl = document.getElementById("network-status-pill-mobile");
     if (navigator.onLine) {
-      el.textContent = "● Online";
-      el.className = "net-pill online";
+      if (desktopEl) { desktopEl.textContent = "● Online"; desktopEl.className = "net-pill online"; }
+      if (mobileEl) { mobileEl.textContent = "●"; mobileEl.className = "net-pill online mobile-only"; }
     } else {
-      el.textContent = "✈ Offline (PWA)";
-      el.className = "net-pill offline";
+      if (desktopEl) { desktopEl.textContent = "✈ Offline (PWA)"; desktopEl.className = "net-pill offline"; }
+      if (mobileEl) { mobileEl.textContent = "✈"; mobileEl.className = "net-pill offline mobile-only"; }
     }
   }
 
@@ -569,7 +580,7 @@
       if (!ev.start_iso) cdEl.textContent = ev.dates || "TBD";
       else {
         const diff = new Date(ev.start_iso).getTime() - Date.now();
-        cdEl.textContent = diff <= 0 ? `🔥 ${ev.short_name} LIVE!` : `อีก ${Math.ceil(diff / 86400000)} วันถึง ${ev.short_name}`;
+        cdEl.textContent = diff <= 0 ? `🔥 LIVE!` : `อีก ${Math.ceil(diff / 86400000)} วัน`;
       }
     }
   }
@@ -614,7 +625,7 @@
 
     const milestones = state.milestonesData?.milestones || [];
     const sentMap = state.botStatus?.sent_milestones || {};
-    document.getElementById("milestones-count-badge").textContent = `${milestones.length} รายการ`;
+    document.getElementById("milestones-count-badge").textContent = String(milestones.length);
     const msEl = document.getElementById("milestones-list");
     if (msEl) {
       msEl.innerHTML =
@@ -642,7 +653,7 @@
 
   function renderPhase1Watchlist() {
     const all = getMergedBooths();
-    document.getElementById("watchlist-count-badge").textContent = `${all.length} บูธ`;
+    document.getElementById("watchlist-count-badge").textContent = String(all.length);
     const dealerLine = document.getElementById("dealer-stats-line");
     if (dealerLine && state.rawDealersMeta?.counts) {
       const c = state.rawDealersMeta.counts;
