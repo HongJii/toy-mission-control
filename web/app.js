@@ -180,8 +180,26 @@
     return (Number(b.qty_limit_per_person) || 1) * getTeamMultiplier();
   }
 
+  function isPriceConfirmed(b) {
+    return b.price_status === "confirmed" && b.price_jpy !== null && b.price_jpy !== undefined && Number(b.price_jpy) > 0;
+  }
+
+  function boothUnitJpy(b) {
+    if (isPriceConfirmed(b)) return Number(b.price_jpy) || 0;
+    return Number(b.est_budget_jpy ?? b.budget_jpy ?? 0) || 0;
+  }
+
   function boothEffectiveBudgetJpy(b) {
-    return (Number(b.budget_jpy) || 0) * boothEffectiveQty(b);
+    return boothUnitJpy(b) * boothEffectiveQty(b);
+  }
+
+  function formatBoothPriceTag(b, { showMulti = false } = {}) {
+    const qty = showMulti ? boothEffectiveQty(b) : 1;
+    const amt = boothUnitJpy(b) * qty;
+    if (isPriceConfirmed(b)) {
+      return `<span class="badge badge-ok mono">${formatJpy(amt)} ✓ ราคาจริง</span>`;
+    }
+    return `<span class="badge badge-tbd">TBD</span> <span class="small muted mono">(สำรอง ~${formatJpy(amt)})</span>`;
   }
 
   function boothEffectiveMarginThb(b) {
@@ -782,7 +800,7 @@
             <p class="notes-text">${escapeHtml(b.notes)}</p>
 
             <div class="booth-footer">
-              <span class="small mono muted">${formatJpy(b.budget_jpy)} • กำไร ~+${formatThbDirect(b.est_margin_thb)}</span>
+              <div class="badge-row">${formatBoothPriceTag(b)}</div>
               ${statusLabel}
             </div>
           </article>
@@ -840,7 +858,13 @@
                 ${BUY_METHOD_OPTIONS.map((m) => `<option value="${m}" ${b.buy_method === m ? "selected" : ""}>${m}</option>`).join("")}
               </select>
             </td>
-            <td class="mono">${formatJpy(b.budget_jpy)}</td>
+            <td class="mono">
+              ${
+                isPriceConfirmed(b)
+                  ? `<strong style="color:#6ee7b7;">${formatJpy(b.price_jpy)}</strong><div class="small muted">ราคาจริง</div>`
+                  : `<span class="badge badge-tbd">TBD</span><div class="small muted">~${formatJpy(b.est_budget_jpy)}</div>`
+              }
+            </td>
           </tr>
         `;
       })
@@ -874,7 +898,8 @@
 
   function computeFieldStats() {
     const planned = getIncludedBooths();
-    let totalJpy = 0, spentJpy = 0, totalMarginThb = 0, collectedMarginThb = 0, collectedCount = 0;
+    let confirmedJpy = 0, tbdJpy = 0, confirmedCount = 0, tbdCount = 0;
+    let spentJpy = 0, totalMarginThb = 0, collectedMarginThb = 0, collectedCount = 0;
     const boxesCollected = { S: 0, M: 0, L: 0 };
     const boxesTotal = { S: 0, M: 0, L: 0 };
 
@@ -883,7 +908,15 @@
       const bud = boothEffectiveBudgetJpy(b);
       const mar = boothEffectiveMarginThb(b);
       const sz = ["S", "M", "L"].includes(b.box_size) ? b.box_size : "M";
-      totalJpy += bud;
+
+      if (isPriceConfirmed(b)) {
+        confirmedJpy += bud;
+        confirmedCount += 1;
+      } else {
+        tbdJpy += bud;
+        tbdCount += 1;
+      }
+
       totalMarginThb += mar;
       boxesTotal[sz] += q;
       if (isBoothCollected(b)) {
@@ -894,10 +927,15 @@
       }
     });
 
+    const totalJpy = confirmedJpy + tbdJpy;
     return {
       planned,
       collectedCount,
       totalCount: planned.length,
+      confirmedJpy,
+      confirmedCount,
+      tbdJpy,
+      tbdCount,
       totalJpy,
       spentJpy,
       remainingJpy: Math.max(0, totalJpy - spentJpy),
@@ -913,17 +951,21 @@
     const mult = getTeamMultiplier();
     const pct = stats.totalCount > 0 ? Math.round((stats.collectedCount / stats.totalCount) * 100) : 0;
 
-    document.getElementById("kpi-budget-title").textContent = `งบรวมในแผน (×${mult} คน)`;
     document.getElementById("kpi-collected-ratio").textContent = `${stats.collectedCount} / ${stats.totalCount}`;
     document.getElementById("kpi-progress-bar").style.width = `${pct}%`;
     document.getElementById("kpi-progress-pct").textContent = `${pct}% เสร็จสิ้น`;
 
-    document.getElementById("kpi-total-jpy").textContent = formatJpy(stats.totalJpy);
-    document.getElementById("kpi-total-thb").textContent = formatThb(stats.totalJpy);
+    document.getElementById("kpi-confirmed-title").textContent = `งบยืนยันแล้ว (Confirmed ×${mult})`;
+    document.getElementById("kpi-confirmed-jpy").textContent = formatJpy(stats.confirmedJpy);
+    document.getElementById("kpi-confirmed-meta").textContent = `${formatThb(stats.confirmedJpy)} • ${stats.confirmedCount} บูธ`;
+
+    document.getElementById("kpi-tbd-title").textContent = `งบสำรองประมาณการ (Est. TBD ×${mult})`;
+    document.getElementById("kpi-tbd-jpy").textContent = `~${formatJpy(stats.tbdJpy)}`;
+    document.getElementById("kpi-tbd-meta").textContent = `${formatThb(stats.tbdJpy)} • ${stats.tbdCount} บูธ`;
+
     document.getElementById("kpi-spent-jpy").textContent = formatJpy(stats.spentJpy);
-    document.getElementById("kpi-spent-thb").textContent = formatThb(stats.spentJpy);
-    document.getElementById("kpi-remaining-jpy").textContent = formatJpy(stats.remainingJpy);
-    document.getElementById("kpi-remaining-thb").textContent = formatThb(stats.remainingJpy);
+    document.getElementById("kpi-spent-thb").textContent = `คงเหลือรวม: ${formatJpy(stats.remainingJpy)}`;
+
     document.getElementById("kpi-margin-collected").textContent = `+${formatThbDirect(stats.collectedMarginThb)}`;
     document.getElementById("kpi-margin-total").textContent = `รวมในแผน: +${formatThbDirect(stats.totalMarginThb)}`;
     document.getElementById("kpi-luggage-summary").textContent =
@@ -936,9 +978,10 @@
       .filter((b) => b.day === "SUN" || b.day === "BOTH")
       .sort((a, b) => (a.day === "SUN" && b.day !== "SUN" ? -1 : b.day === "SUN" && a.day !== "SUN" ? 1 : (GRADE_ORDER[a.grade] ?? 9) - (GRADE_ORDER[b.grade] ?? 9)));
 
-    const satSum = satBooths.reduce((s, b) => s + boothEffectiveBudgetJpy(b), 0);
+    const satConfirmed = satBooths.filter(isPriceConfirmed).reduce((s, b) => s + boothEffectiveBudgetJpy(b), 0);
+    const satTbd = satBooths.filter((b) => !isPriceConfirmed(b)).reduce((s, b) => s + boothEffectiveBudgetJpy(b), 0);
     const sunOnlyCount = sunBooths.filter((b) => b.day === "SUN").length;
-    document.getElementById("sat-summary-meta").textContent = `${satBooths.length} บูธ • งบรวม ×${mult}: ${formatJpy(satSum)}`;
+    document.getElementById("sat-summary-meta").textContent = `${satBooths.length} บูธ • ยืนยัน ${formatJpy(satConfirmed)} + สำรอง ~${formatJpy(satTbd)}`;
     document.getElementById("sun-summary-meta").textContent = `${sunBooths.length} บูธ (เฉพาะวันอาทิตย์ ${sunOnlyCount} บูธ อยู่ด้านบนสุด)`;
 
     const renderMini = (arr) =>
@@ -953,7 +996,11 @@
                 <div class="small muted">${b.day === "SUN" ? "★ เฉพาะวันอาทิตย์ • " : ""}${escapeHtml(b.hall)} / ${escapeHtml(b.booth_no)} • ${escapeHtml(b.buy_method)}</div>
               </div>
               <div style="text-align:right;" class="mono small">
-                <div><strong>${formatJpy(boothEffectiveBudgetJpy(b))}</strong></div>
+                ${
+                  isPriceConfirmed(b)
+                    ? `<div style="color:#6ee7b7;"><strong>${formatJpy(boothEffectiveBudgetJpy(b))} ✓</strong></div>`
+                    : `<div><span class="badge badge-tbd">TBD</span></div><div class="muted">~${formatJpy(boothEffectiveBudgetJpy(b))}</div>`
+                }
                 <div class="muted">Box ${escapeHtml(b.box_size)}</div>
               </div>
             </div>
@@ -982,6 +1029,7 @@
       .map((b) => {
         const col = isBoothCollected(b);
         const qty = boothEffectiveQty(b);
+        const bud = boothEffectiveBudgetJpy(b);
         return `
           <div class="checklist-item ${col ? "collected" : ""}" role="checkbox" aria-checked="${col}" tabindex="0" data-check-booth="${escapeHtml(b.id)}" data-collected="${col}">
             <div class="check-circle">${col ? "✓" : ""}</div>
@@ -990,12 +1038,17 @@
               <div class="badge-row" style="margin-top:4px;">
                 ${gradeBadge(b.grade)}
                 ${dayBadge(b.day)}
-                <span class="badge badge-neutral">×${qty} • Box ${escapeHtml(b.box_size)} • ${escapeHtml(b.buy_method)} • ${escapeHtml(b.hall)}/${escapeHtml(b.booth_no)}</span>
+                ${isPriceConfirmed(b) ? `<span class="badge badge-ok">ราคาจริง</span>` : `<span class="badge badge-tbd">TBD</span>`}
+                <span class="badge badge-neutral">×${qty} • Box ${escapeHtml(b.box_size)} • ${escapeHtml(b.buy_method)}</span>
               </div>
             </div>
             <div class="checklist-price">
-              <div class="jpy">${formatJpy(boothEffectiveBudgetJpy(b))}</div>
-              <div class="margin">+${formatThbDirect(boothEffectiveMarginThb(b))}</div>
+              ${
+                isPriceConfirmed(b)
+                  ? `<div class="jpy">${formatJpy(bud)}</div>`
+                  : `<div class="jpy" style="color:#fcd34d;">TBD</div><div class="small muted mono">~${formatJpy(bud)}</div>`
+              }
+              <div class="margin">~+${formatThbDirect(boothEffectiveMarginThb(b))}</div>
             </div>
           </div>
         `;
@@ -1012,11 +1065,13 @@
   function buildDayPrintPage({ dayLabel, daySubtitle, booths }) {
     const ev = state.currentEvent;
     const mult = getTeamMultiplier();
-    let sumJpy = 0, sumMargin = 0;
+    let sumConfirmed = 0, sumTbd = 0, sumMargin = 0;
     const boxes = { S: 0, M: 0, L: 0 };
     booths.forEach((b) => {
       const q = boothEffectiveQty(b);
-      sumJpy += boothEffectiveBudgetJpy(b);
+      const bud = boothEffectiveBudgetJpy(b);
+      if (isPriceConfirmed(b)) sumConfirmed += bud;
+      else sumTbd += bud;
       sumMargin += boothEffectiveMarginThb(b);
       const sz = ["S", "M", "L"].includes(b.box_size) ? b.box_size : "M";
       boxes[sz] += q;
@@ -1029,8 +1084,12 @@
             .map((b) => {
               const qty = boothEffectiveQty(b);
               const budget = boothEffectiveBudgetJpy(b);
+              const unit = boothUnitJpy(b);
               const dayMark = b.day === "SUN" ? "★ เฉพาะวันอาทิตย์" : b.day === "SAT" ? "★ เฉพาะวันเสาร์" : "ทั้ง 2 วัน";
               const riskText = b.deadstock_risk === "Low" ? "ติดมือต่ำ" : b.deadstock_risk === "High" ? "ติดมือสูง" : "ติดมือกลาง";
+              const priceCell = isPriceConfirmed(b)
+                ? `<strong>${formatJpy(budget)} ✓</strong><br/><span style="font-size:7.2pt;">(${formatJpy(unit)}/ตัว จริง)</span>`
+                : `<strong>TBD</strong><br/><span style="font-size:7.2pt;">(สำรอง ~${formatJpy(budget)})</span>`;
               return `
                 <tr>
                   <td class="a4-check-cell">☐</td>
@@ -1041,7 +1100,7 @@
                   </td>
                   <td class="a4-center">${escapeHtml(b.hall)}<br/><strong>${escapeHtml(b.booth_no)}</strong></td>
                   <td class="a4-center">${escapeHtml(b.buy_method)}<br/><span style="font-size:7.5pt;">×${qty} ตัว</span></td>
-                  <td class="a4-num"><strong>${formatJpy(budget)}</strong><br/><span style="font-size:7.2pt;">(${formatJpy(b.budget_jpy)}/ตัว)</span></td>
+                  <td class="a4-num">${priceCell}</td>
                   <td class="a4-center"><strong>${escapeHtml(b.box_size || "M")}</strong></td>
                   <td class="a4-notes-col"></td>
                 </tr>
@@ -1063,10 +1122,11 @@
         </div>
 
         <div class="a4-summary-bar">
-          <span><strong>จำนวนบูธ:</strong> ${booths.length} บูธ</span>
-          <span><strong>งบเยนรวม (×${mult}):</strong> ${formatJpy(sumJpy)} (${formatThb(sumJpy)})</span>
-          <span><strong>กำไรคาดการณ์:</strong> +${formatThbDirect(sumMargin)}</span>
-          <span><strong>กล่อง (กระเป๋า):</strong> S=${boxes.S}, M=${boxes.M}, L=${boxes.L}</span>
+          <span><strong>บูธ:</strong> ${booths.length}</span>
+          <span><strong>งบยืนยันแล้ว:</strong> ${formatJpy(sumConfirmed)}</span>
+          <span><strong>งบสำรอง (TBD):</strong> ~${formatJpy(sumTbd)}</span>
+          <span><strong>กำไรคาดการณ์:</strong> ~+${formatThbDirect(sumMargin)}</span>
+          <span><strong>กล่อง:</strong> S=${boxes.S}, M=${boxes.M}, L=${boxes.L}</span>
         </div>
 
         <table class="a4-table">
@@ -1152,16 +1212,17 @@
       ``,
       `💰 งบประมาณ & กำไร (เรท ${state.fxRate} THB/JPY):`,
       `- เก็บแล้ว: ${stats.collectedCount}/${stats.totalCount} บูธในแผน`,
-      `- ใช้ไป: ${formatJpy(stats.spentJpy)} (${formatThb(stats.spentJpy)})`,
-      `- งบคงเหลือ: ${formatJpy(stats.remainingJpy)} (${formatThb(stats.remainingJpy)})`,
-      `- กำไรคาดการณ์ที่ได้แล้ว: +${formatThbDirect(stats.collectedMarginThb)} (รวมในแผน +${formatThbDirect(stats.totalMarginThb)})`,
+      `- งบยืนยันแล้ว (Confirmed): ${formatJpy(stats.confirmedJpy)} (${formatThb(stats.confirmedJpy)} • ${stats.confirmedCount} บูธ)`,
+      `- งบสำรองประมาณการ (Est. TBD): ~${formatJpy(stats.tbdJpy)} (${formatThb(stats.tbdJpy)} • ${stats.tbdCount} บูธ)`,
+      `- ใช้ไปแล้ว: ${formatJpy(stats.spentJpy)} | คงเหลือรวม: ${formatJpy(stats.remainingJpy)}`,
+      `- กำไรคาดการณ์ที่ได้แล้ว: +${formatThbDirect(stats.collectedMarginThb)} (รวมในแผน ~+${formatThbDirect(stats.totalMarginThb)})`,
       `- กล่องในกระเป๋า (เก็บแล้ว): S=${stats.boxesCollected.S}, M=${stats.boxesCollected.M}, L=${stats.boxesCollected.L}`,
       ``,
       `✅ เก็บครบแล้ว (${collected.length}):`,
-      ...(collected.length ? collected.map((b) => `  - [${b.grade}] ${b.brand_en} (×${boothEffectiveQty(b)}, Box ${b.box_size}, ${formatJpy(boothEffectiveBudgetJpy(b))})`) : [`  - ยังไม่ได้เก็บ`]),
+      ...(collected.length ? collected.map((b) => `  - [${b.grade}] ${b.brand_en} (×${boothEffectiveQty(b)}, Box ${b.box_size}, ${isPriceConfirmed(b) ? formatJpy(boothEffectiveBudgetJpy(b)) : `TBD ~${formatJpy(boothEffectiveBudgetJpy(b))}`})`) : [`  - ยังไม่ได้เก็บ`]),
       ``,
       `🎯 ยังเหลือในแผน (${remaining.length}):`,
-      ...(remaining.length ? remaining.map((b) => `  - [${b.grade} | ${b.day}] ${b.brand_en} (${b.hall}/${b.booth_no}, ${b.buy_method}, ${formatJpy(boothEffectiveBudgetJpy(b))})`) : [`  - เก็บครบทุกบูธแล้ว!`]),
+      ...(remaining.length ? remaining.map((b) => `  - [${b.grade} | ${b.day}] ${b.brand_en} (${b.hall}/${b.booth_no}, ${b.buy_method}, ${isPriceConfirmed(b) ? formatJpy(boothEffectiveBudgetJpy(b)) + " จริง" : `TBD ~${formatJpy(boothEffectiveBudgetJpy(b))}`})`) : [`  - เก็บครบทุกบูธแล้ว!`]),
     ];
     copyToClipboard(lines.join("\n"), "📋 คัดลอกสรุปสถานะส่ง AI เรียบร้อย!");
   }

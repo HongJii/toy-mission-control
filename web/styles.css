@@ -685,9 +685,18 @@ details[open] > .accordion-summary .acc-chevron { transform: rotate(180deg); }
 .kpi-top { display: flex; justify-content: space-between; align-items: baseline; }
 .kpi-label { font-size: 0.75rem; color: var(--text-muted); }
 .kpi-value { font-size: 1.2rem; font-weight: 700; }
+.kpi-confirmed .kpi-value { color: #38bdf8; }
+.kpi-tbd .kpi-value { color: #fcd34d; }
 .kpi-spent .kpi-value { color: #6ee7b7; }
 .kpi-remaining .kpi-value { color: #fcd34d; }
 .kpi-margin .kpi-value { color: #34d399; }
+
+.badge-tbd {
+  background: rgba(245, 158, 11, 0.16);
+  color: #fde68a;
+  border-color: rgba(245, 158, 11, 0.45);
+  font-family: "JetBrains Mono", "Noto Sans Thai", monospace;
+}
 .progress-track { width: 100%; height: 9px; border-radius: 999px; background: rgba(148, 163, 184, 0.16); overflow: hidden; margin: 4px 0; }
 .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent-cyan), var(--accent-emerald)); border-radius: 999px; }
 

@@ -350,7 +350,7 @@
             </div>
           </section>
 
-          <!-- Compact 2x3 Mobile KPI Grid -->
+          <!-- Compact 2x3 Mobile KPI Grid (Confirmed vs Est. TBD Budget Split) -->
           <section class="budget-summary-grid">
             <div class="card kpi-card">
               <div class="kpi-top">
@@ -363,26 +363,26 @@
               <p class="muted small" id="kpi-progress-pct">0%</p>
             </div>
 
-            <div class="card kpi-card">
-              <span class="kpi-label" id="kpi-budget-title">งบรวม (×2)</span>
-              <strong class="kpi-value mono" id="kpi-total-jpy">¥0</strong>
-              <span class="muted small" id="kpi-total-thb">≈ ฿0</span>
+            <div class="card kpi-card kpi-confirmed">
+              <span class="kpi-label" id="kpi-confirmed-title">งบยืนยันแล้ว (Confirmed ×2)</span>
+              <strong class="kpi-value mono" id="kpi-confirmed-jpy">¥0</strong>
+              <span class="muted small" id="kpi-confirmed-meta">≈ ฿0 • 0 บูธ</span>
+            </div>
+
+            <div class="card kpi-card kpi-tbd">
+              <span class="kpi-label" id="kpi-tbd-title">งบสำรองประมาณการ (Est. TBD ×2)</span>
+              <strong class="kpi-value mono" id="kpi-tbd-jpy">~¥0</strong>
+              <span class="muted small" id="kpi-tbd-meta">≈ ฿0 • 0 บูธ</span>
             </div>
 
             <div class="card kpi-card kpi-spent">
-              <span class="kpi-label">ใช้ไปแล้ว</span>
+              <span class="kpi-label">เก็บของแล้ว (ใช้ไป)</span>
               <strong class="kpi-value mono" id="kpi-spent-jpy">¥0</strong>
-              <span class="muted small" id="kpi-spent-thb">≈ ฿0</span>
-            </div>
-
-            <div class="card kpi-card kpi-remaining">
-              <span class="kpi-label">งบคงเหลือ</span>
-              <strong class="kpi-value mono" id="kpi-remaining-jpy">¥0</strong>
-              <span class="muted small" id="kpi-remaining-thb">≈ ฿0</span>
+              <span class="muted small" id="kpi-spent-thb">คงเหลือรวม: ¥0</span>
             </div>
 
             <div class="card kpi-card kpi-margin">
-              <span class="kpi-label">กำไรคาดการณ์</span>
+              <span class="kpi-label">กำไรคาดการณ์ (Est.)</span>
               <strong class="kpi-value mono" id="kpi-margin-collected">+฿0</strong>
               <span class="muted small" id="kpi-margin-total">รวมในแผน: +฿0</span>
             </div>
