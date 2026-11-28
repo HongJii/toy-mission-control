@@ -592,6 +592,8 @@ details[open] > .accordion-summary .acc-chevron { transform: rotate(180deg); }
 .milestone-item { background: rgba(11, 15, 25, 0.55); border: 1px solid var(--border); border-left: 3px solid var(--accent-amber); border-radius: var(--radius-sm); padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; }
 .milestone-item.critical { border-left-color: var(--accent-red); background: rgba(244, 63, 94, 0.07); }
 .milestone-item.sent { border-left-color: var(--accent-emerald); opacity: 0.78; }
+.milestone-item.clickable-nextup { cursor: pointer; transition: border-color 0.15s, background 0.15s; }
+.milestone-item.clickable-nextup:hover { border-color: rgba(56, 189, 248, 0.55); background: rgba(56, 189, 248, 0.08); }
 
 /* Buttons */
 .primary-btn {

@@ -11,6 +11,7 @@ on:
       - 'data/watch_targets.json'
       - 'data/events/**'
       - '!data/events/*/event_feed.json'
+      - 'watcher/verify_system.mjs'
       - '.github/workflows/deploy-web.yml'
   workflow_dispatch:
 
@@ -32,6 +33,9 @@ jobs:
         with:
           ref: main
 
+      - name: PDCA Automated Gate (verify_system.mjs)
+        run: node watcher/verify_system.mjs
+
       - name: Build static PWA bundle (_site)
         run: |
           rm -rf _site
@@ -48,6 +52,26 @@ jobs:
         with:
           path: '_site'
 
+      - name: Notify Discord on Build/Gate Failure
+        if: failure()
+        env:
+          WEBHOOK_URL: ${{ secrets.DISCORD_EVENT_WEBHOOK_URL || secrets.DISCORD_WEBHOOK_URL }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          SHORT_SHA: ${{ github.sha }}
+        run: |
+          if [ -n "$WEBHOOK_URL" ]; then
+            node -e '
+              const payload = {
+                content: `🚨 **[CI Gate / Build Failed]** Deploy WF2027 Dashboard (\`${process.env.SHORT_SHA.slice(0, 7)}\`) พังในขั้นตอน build/verify!\n🔗 ${process.env.RUN_URL}`
+              };
+              fetch(process.env.WEBHOOK_URL, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+              }).catch(() => {});
+            '
+          fi
+
   deploy:
     needs: build
     environment:
@@ -58,3 +82,23 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
+      - name: Notify Discord on Deploy Failure
+        if: failure()
+        env:
+          WEBHOOK_URL: ${{ secrets.DISCORD_EVENT_WEBHOOK_URL || secrets.DISCORD_WEBHOOK_URL }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          SHORT_SHA: ${{ github.sha }}
+        run: |
+          if [ -n "$WEBHOOK_URL" ]; then
+            node -e '
+              const payload = {
+                content: `🚨 **[Pages Deploy Failed]** Deploy WF2027 Dashboard (\`${process.env.SHORT_SHA.slice(0, 7)}\`) พังในขั้นตอน deploy-pages!\n🔗 ${process.env.RUN_URL}`
+              };
+              fetch(process.env.WEBHOOK_URL, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+              }).catch(() => {});
+            '
+          fi

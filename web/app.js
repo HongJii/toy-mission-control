@@ -26,6 +26,8 @@
   const state = {
     brandLottoData: null,
     eventsRegistry: null,
+    globalActiveEvents: [], // Global aggregation across ALL status==="ACTIVE" events for Dashboard
+    primaryFeedEventId: null,
     currentEvent: null,
     watchTargets: null,
     botStatus: null,
@@ -397,26 +399,39 @@
       }
     }
 
-    // Box 2: Active Items (State != Watching -> Open / Applied / Won) + Recent Bot Diff (48h)
+    // Box 2: Global Active Items across Brand Lotto + ALL ACTIVE Events (State != Watching) + Recent Bot Diff (48h)
     const activeBrandItems = (state.brandLottoData?.brands || [])
       .map((b) => ({
         source: "Brand Lotto (ตลอดปี)",
         zone: "brand-lotto",
+        eventId: null,
         title: `${b.brand_en} — ${b.product_en}`,
         stage: getStageStatus(state.brandLottoOverrides, b),
         url: b.url,
       }))
       .filter((x) => ACTIVE_ACTION_STAGES.has(x.stage));
 
-    const activeEventItems = (state.eventTicketsData?.items || [])
-      .map((t) => ({
-        source: state.currentEvent?.short_name || "Event",
-        zone: "event-planner",
-        title: t.brand_en,
-        stage: getStageStatus(state.eventTicketOverrides, t),
-        url: t.url,
-      }))
-      .filter((x) => ACTIVE_ACTION_STAGES.has(x.stage));
+    const activeEventItems = [];
+    for (const entry of state.globalActiveEvents || []) {
+      const ev = entry.event;
+      const overrides =
+        ev.id === state.currentEvent?.id
+          ? state.eventTicketOverrides
+          : loadStorage(STORAGE_KEYS.EVENT_TICKET_PREFIX + ev.id, {});
+      for (const t of entry.ticketsData?.items || []) {
+        const stage = getStageStatus(overrides, t);
+        if (ACTIVE_ACTION_STAGES.has(stage)) {
+          activeEventItems.push({
+            source: ev.short_name,
+            zone: "event-planner",
+            eventId: ev.id,
+            title: t.brand_en,
+            stage,
+            url: t.url,
+          });
+        }
+      }
+    }
 
     const activeItems = [...activeBrandItems, ...activeEventItems];
 
@@ -442,13 +457,13 @@
               <div>
                 <div class="badge-row" style="margin-bottom:4px;">
                   ${stageBadge(it.stage)}
-                  <span class="badge badge-neutral">${escapeHtml(it.source)}</span>
+                  <span class="badge badge-ok">${escapeHtml(it.source)}</span>
                 </div>
                 <strong>${escapeHtml(it.title)}</strong>
               </div>
               <div class="toolbar-btn-pair">
                 <a class="ghost-btn" href="${escapeHtml(it.url)}" target="_blank" rel="noopener noreferrer">เปิดเว็บ ↗</a>
-                <button class="ghost-btn" type="button" data-dash-jump="${it.zone}">จัดการ →</button>
+                <button class="ghost-btn" type="button" data-dash-jump="${it.zone}" data-event-id="${escapeHtml(it.eventId || "")}">จัดการ →</button>
               </div>
             </div>
           `
@@ -473,24 +488,44 @@
 
         actEl.innerHTML = `<div class="dash-activity-stack">${itemsHtml}${diffsHtml}</div>`;
         actEl.querySelectorAll("[data-dash-jump]").forEach((btn) => {
-          btn.addEventListener("click", () => switchZone(btn.dataset.dashJump));
+          btn.addEventListener("click", async () => {
+            const evId = btn.dataset.eventId;
+            if (evId && evId !== state.currentEvent?.id) await loadEventData(evId);
+            switchZone(btn.dataset.dashJump);
+            if (btn.dataset.dashJump === "event-planner") switchPhase("phase1");
+          });
         });
       }
     }
 
-    // Box 2.5: Event Feed Bot #2 Summary (7-Day WF2027 News)
+    // Box 2.5: Global Event Feed Bot #2 Summary (Across ALL ACTIVE events with has_event_feed !== false)
     renderDashboardEventFeed();
 
-    // Box 3: Next Up Milestones (Nearest 2 items only)
+    // Box 3: Global Next Up Milestones — Nearest 3 across ALL ACTIVE events (Auto-Expire past event_date < today)
     const todayYmd = todayBangkokYmd();
-    const upcoming = (state.milestonesData?.milestones || [])
-      .filter((m) => (m.event_date || m.alert_date) >= todayYmd)
-      .sort((a, b) => String(a.alert_date).localeCompare(String(b.alert_date)))
-      .slice(0, 2);
+    const allUpcoming = [];
+    for (const entry of state.globalActiveEvents || []) {
+      const ev = entry.event;
+      for (const m of entry.milestonesData?.milestones || []) {
+        const effectiveEnd = String(m.event_date || m.alert_date || "");
+        if (effectiveEnd >= todayYmd) {
+          allUpcoming.push({ ...m, _eventId: ev.id, _eventName: ev.short_name });
+        }
+      }
+    }
+    const upcoming = allUpcoming
+      .sort((a, b) => {
+        const cmpAlert = String(a.alert_date || "").localeCompare(String(b.alert_date || ""));
+        return cmpAlert !== 0 ? cmpAlert : String(a.event_date || "").localeCompare(String(b.event_date || ""));
+      })
+      .slice(0, 3);
 
     const nextSub = document.getElementById("dash-nextup-subtitle");
-    if (nextSub && state.currentEvent) {
-      nextSub.textContent = `กำหนดการใกล้ที่สุด 2 รายการแรกของ ${state.currentEvent.short_name}`;
+    if (nextSub) {
+      const activeNames = (state.globalActiveEvents || []).map((e) => e.event.short_name).join(" + ");
+      nextSub.textContent = activeNames
+        ? `กำหนดการใกล้ที่สุด 3 รายการแรกจากทุกงาน ACTIVE (${activeNames}) • ตัดงานที่เลยวันแล้วอัตโนมัติ`
+        : "กำหนดการสำคัญที่กำลังจะมาถึง";
     }
 
     const nextEl = document.getElementById("dash-nextup-list");
@@ -504,8 +539,9 @@
             const countdownTxt = dLeft === null ? "" : dLeft <= 0 ? "ถึงกำหนดแล้ว!" : `อีก ${dLeft} วัน`;
             const cls = ms.priority === "CRITICAL" ? "critical" : "";
             return `
-              <div class="milestone-item ${cls}">
+              <div class="milestone-item clickable-nextup ${cls}" role="button" tabindex="0" data-nextup-event="${escapeHtml(ms._eventId)}">
                 <div class="badge-row">
+                  <span class="badge badge-ok">${escapeHtml(ms._eventName)}</span>
                   <span class="badge ${priorityBadgeClass(ms.priority)}">เตือน ${escapeHtml(ms.alert_date)}</span>
                   ${countdownTxt ? `<span class="badge badge-medium">${escapeHtml(countdownTxt)}</span>` : ""}
                   <span class="badge badge-neutral">วันจริง ${escapeHtml(ms.event_date)}</span>
@@ -516,43 +552,84 @@
             `;
           })
           .join("");
+
+        nextEl.querySelectorAll("[data-nextup-event]").forEach((card) => {
+          const jump = async () => {
+            const evId = card.dataset.nextupEvent;
+            if (evId && evId !== state.currentEvent?.id) await loadEventData(evId);
+            switchZone("event-planner");
+            switchPhase("phase1");
+          };
+          card.addEventListener("click", jump);
+          card.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") { e.preventDefault(); jump(); }
+          });
+        });
       }
     }
   }
 
   function renderDashboardEventFeed() {
-    const feed = state.eventFeedData;
     const metaEl = document.getElementById("dash-feed-meta");
     const badgeEl = document.getElementById("dash-feed-badge");
     const sumEl = document.getElementById("dash-feed-summary");
     if (!sumEl) return;
 
-    const items = feed?.items || [];
-    const sourcesCount = (feed?.meta?.sources || []).length;
-    const lastCol = feed?.meta?.last_collected_at;
-    const isManualOnly = !lastCol && sourcesCount === 0 && items.length === 0;
+    // Global Aggregation: Show ONLY ACTIVE events with Bot #2 feed enabled (has_event_feed !== false)
+    const feedEntries = (state.globalActiveEvents || []).filter((e) => e.event.has_event_feed !== false);
+    state.primaryFeedEventId = feedEntries[0]?.event?.id || null;
+
+    if (feedEntries.length === 0) {
+      if (metaEl) metaEl.textContent = "ยังไม่มีงาน ACTIVE ที่เปิดใช้งาน Event Feed Bot #2";
+      if (badgeEl) badgeEl.textContent = "Manual JSON";
+      sumEl.innerHTML = "งานที่เปิดใช้งานอยู่ทั้งหมดใช้โหมด Manual JSON (ไม่มี Bot #2)";
+      return;
+    }
+
     const sevenDaysMs = 7 * 24 * 60 * 60 * 1000;
     const nowMs = Date.now();
-    const recent7d = items.filter((it) => {
-      const t = new Date(it.published_at || it.discovered_at).getTime();
-      return !Number.isNaN(t) && nowMs - t <= sevenDaysMs;
-    });
-    const recent7dWl = recent7d.filter((it) => (it.matched_watchlist || []).length > 0);
-    const totalWl = items.filter((it) => (it.matched_watchlist || []).length > 0).length;
+    let totalSources = 0;
+    let totalAccum = 0;
+    let totalWl = 0;
+    let totalRecent7d = 0;
+    let totalRecent7dWl = 0;
+    let latestCol = "";
+    const parts = [];
+
+    for (const entry of feedEntries) {
+      const feed = entry.eventFeedData || { meta: {}, items: [] };
+      const items = feed.items || [];
+      const srcCount = (feed.meta?.sources || []).length;
+      const lastCol = feed.meta?.last_collected_at || "";
+      if (lastCol && lastCol > latestCol) latestCol = lastCol;
+
+      const recent7d = items.filter((it) => {
+        const t = new Date(it.published_at || it.discovered_at).getTime();
+        return !Number.isNaN(t) && nowMs - t <= sevenDaysMs;
+      });
+      const recent7dWl = recent7d.filter((it) => (it.matched_watchlist || []).length > 0);
+      const wlCount = items.filter((it) => (it.matched_watchlist || []).length > 0).length;
+
+      totalSources += srcCount;
+      totalAccum += items.length;
+      totalWl += wlCount;
+      totalRecent7d += recent7d.length;
+      totalRecent7dWl += recent7dWl.length;
+      parts.push(
+        `<span class="badge badge-ok" style="margin-right:6px;">${escapeHtml(entry.event.short_name)}</span>` +
+        `7 วันล่าสุด <strong>+${recent7d.length} ชิ้น</strong> (ตรง Watchlist <strong>${recent7dWl.length} ชิ้น</strong>)`
+      );
+    }
 
     if (metaEl) {
-      metaEl.textContent = isManualOnly
-        ? `งาน ${state.currentEvent?.short_name || ""} ใช้โหมด Manual JSON ล้วน (ไม่มี Watcher Bot แยก — ติดตามประกาศตรงจาก IG ผู้จัด)`
-        : lastCol
-          ? `กวาดล่าสุด ${formatBangkokTime(lastCol, true)} • ${sourcesCount || 10} แหล่ง RSS/Atom • สะสม ${items.length} ชิ้น (ตรง Watchlist ${totalWl})`
-          : "กวาดวันละ 2 รอบ (09:00 / 21:00 JST) จาก RSS/Atom ฟีดหลัก • กรองเฉพาะข่าวงาน";
+      metaEl.textContent = latestCol
+        ? `กวาดล่าสุด ${formatBangkokTime(latestCol, true)} • ${totalSources || 10} แหล่ง RSS/Atom • สะสม ${totalAccum} ชิ้น (ตรง Watchlist ${totalWl})`
+        : "กวาดวันละ 2 รอบ (09:00 / 21:00 JST) จาก RSS/Atom ฟีดหลัก • กรองเฉพาะข่าวงาน";
     }
     if (badgeEl) {
-      badgeEl.textContent = isManualOnly ? "Manual JSON" : `+${recent7d.length} ชิ้น (7 วัน)`;
+      badgeEl.textContent = `+${totalRecent7d} ชิ้น (7 วัน)`;
     }
-    sumEl.innerHTML = isManualOnly
-      ? `<strong>${escapeHtml(state.currentEvent?.short_name || "Event")}</strong> ใช้โครงสร้าง Manual JSON (ไม่เปิด Bot #2) — เช็กอัปเดตราคา/ผังบูธจาก IG ผู้จัดแล้วอัปเดตตรงใน Event Planner`
-      : `ช่วง 7 วันล่าสุด พบข่าวสินค้า ${escapeHtml(state.currentEvent?.short_name || "WF2027")} ใหม่ <strong>+${recent7d.length} ชิ้น</strong> (ตรง Watchlist <strong>${recent7dWl.length} ชิ้น</strong>)`;
+    sumEl.innerHTML = parts.join("<br/>");
   }
 
   function renderPlannerFeedTab() {
@@ -1952,6 +2029,30 @@
       state.watchTargets = watchTargets;
       state.botStatus = botStatus;
 
+      // Global Dashboard Aggregation: Preload tickets, milestones, and feeds (guarded by has_event_feed !== false)
+      // for ALL status==="ACTIVE" events so Dashboard is strictly Global and never emits 404s for Manual JSON events.
+      const activeEvents = (eventsRegistry.events || []).filter(
+        (e) => String(e.status || "").toUpperCase() === "ACTIVE"
+      );
+      state.globalActiveEvents = await Promise.all(
+        activeEvents.map(async (ev) => {
+          const dir = ev.data_dir;
+          const [ticketsData, milestonesData, eventFeedData] = await Promise.all([
+            fetchDataFile(`${dir}/lotto_tracker.json`, { optional: true }),
+            fetchDataFile(`${dir}/milestones.json`, { optional: true }),
+            ev.has_event_feed !== false
+              ? fetchDataFile(`${dir}/event_feed.json`, { optional: true })
+              : Promise.resolve(null),
+          ]);
+          return {
+            event: ev,
+            ticketsData: ticketsData || { items: [] },
+            milestonesData: milestonesData || { milestones: [] },
+            eventFeedData: eventFeedData || null,
+          };
+        })
+      );
+
       renderBotHeaderAndModal();
       renderBrandLottoZone();
 
@@ -1981,7 +2082,10 @@
     document.querySelectorAll(".phase-btn").forEach((b) =>
       b.addEventListener("click", () => switchPhase(b.dataset.phase))
     );
-    document.getElementById("dash-go-feed-btn")?.addEventListener("click", () => {
+    document.getElementById("dash-go-feed-btn")?.addEventListener("click", async () => {
+      if (state.primaryFeedEventId && state.primaryFeedEventId !== state.currentEvent?.id) {
+        await loadEventData(state.primaryFeedEventId);
+      }
       switchZone("event-planner");
       switchPhase("feed");
     });
