@@ -742,8 +742,51 @@ details[open] > .accordion-summary .acc-chevron { transform: rotate(180deg); }
   font-size: 0.8rem;
   white-space: nowrap;
 }
-.inline-select.method-select { min-width: 104px; }
+.inline-select.method-select { min-width: 112px; }
 .inline-input.booth-input { width: 88px; font-family: "JetBrains Mono", monospace; }
+.inline-input.cutoff-input { width: 78px; font-family: "JetBrains Mono", monospace; }
+
+.field-hero-left { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; min-width: 0; }
+.field-event-select {
+  background: var(--bg-elev);
+  color: var(--text);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  border-radius: 9px;
+  padding: 5px 10px;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.wristband-bar {
+  background: rgba(244, 63, 94, 0.08);
+  border: 1px solid rgba(244, 63, 94, 0.32);
+  border-radius: 9px;
+  padding: 7px 9px;
+  gap: 8px;
+}
+.wristband-label { font-size: 0.76rem; font-weight: 700; color: #fda4af; white-space: nowrap; }
+.field-filter-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+
+.badge-cutoff {
+  background: rgba(244, 63, 94, 0.18);
+  color: #fda4af;
+  border-color: rgba(244, 63, 94, 0.48);
+  font-family: "JetBrains Mono", "Noto Sans Thai", monospace;
+}
+.badge-cutoff-tbd {
+  background: rgba(148, 163, 184, 0.14);
+  color: #cbd5e1;
+  border-color: rgba(148, 163, 184, 0.32);
+  font-family: "JetBrains Mono", "Noto Sans Thai", monospace;
+}
+.badge-tier {
+  background: rgba(139, 92, 246, 0.18);
+  color: #ddd6fe;
+  border-color: rgba(139, 92, 246, 0.45);
+  font-family: "JetBrains Mono", "Noto Sans Thai", monospace;
+}
 
 .status-toggle-btn {
   padding: 5px 10px;

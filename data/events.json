@@ -1,5 +1,5 @@
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "default_event": "wf2027-winter",
   "events": [
     {
@@ -11,9 +11,42 @@
       "venue": "Makuhari Messe (Halls 1–8)",
       "status": "ACTIVE",
       "currency": "JPY",
+      "fx_rate_thb": 0.22,
       "team_size": 2,
+      "single_day": false,
+      "has_wristband_tiers": false,
+      "buy_methods": ["Pre-Lotto", "Queue", "Walk-in"],
       "data_dir": "events/wf2027-winter",
-      "notes": "งานหลัก 2 วันเต็ม — โฟกัส Sofubi / Designer Toy / Corporate Exclusive สำหรับตลาดเมก้าสะพานเหล็ก + จีน/ไทย"
+      "notes": "งานหลัก 2 วันเต็ม — โฟกัส Sofubi / Designer Toy / Corporate Exclusive สำหรับตลาดเมก้าสะพานเหล็ก"
+    },
+    {
+      "id": "vietsofvi-2026",
+      "name": "VIETSOFVI FESTIVAL 2026 (VSF)",
+      "short_name": "VIETSOFVI 2026",
+      "dates": "เสาร์ 12 ธ.ค. 2026 (VIP 11:00–12:00 / General 12:00–18:00)",
+      "start_iso": "2026-12-12T11:00:00+07:00",
+      "venue": "S Cộng Studio (1 Truong Dinh Hoi, Xom Chieu, HCMC)",
+      "status": "ACTIVE",
+      "currency": "USD",
+      "fx_rate_thb": 34.5,
+      "alt_currency": {
+        "code": "VND",
+        "symbol": "₫",
+        "per_base": 25400
+      },
+      "team_size": 2,
+      "single_day": true,
+      "has_wristband_tiers": true,
+      "has_raw_dealers": false,
+      "has_event_feed": false,
+      "wristband_tiers": [
+        { "id": "T1", "label": "🔥 Tier 1 (#1–35)" },
+        { "id": "T2", "label": "⚡ Tier 2 (#36–100)" },
+        { "id": "T3", "label": "🎲 Tier 3 (#101–200)" }
+      ],
+      "buy_methods": ["FCFS", "On-site Lotto", "TBD"],
+      "data_dir": "events/vietsofvi-2026",
+      "notes": "งาน Sofubi อินดี้โฮจิมินห์ (Toyist Zone / @toyday.tz) • ทีม 2 คนถือ VIP ครบ จับฉลากคิว 1–200 หน้างาน • ใช้ Manual JSON ล้วนไม่เพิ่มบอท"
     },
     {
       "id": "wf2027-summer",
@@ -24,7 +57,11 @@
       "venue": "Makuhari Messe",
       "status": "PLANNED",
       "currency": "JPY",
+      "fx_rate_thb": 0.22,
       "team_size": 2,
+      "single_day": false,
+      "has_wristband_tiers": false,
+      "buy_methods": ["Pre-Lotto", "Queue", "Walk-in"],
       "data_dir": "events/wf2027-summer",
       "notes": "โครงสร้างเตรียมพร้อมสำหรับงานถัดไป — คัดลอกและอัปเดตไฟล์ใน data/events/wf2027-summer/ เมื่อมีประกาศทางการ"
     }

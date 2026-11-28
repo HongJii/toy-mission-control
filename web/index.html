@@ -178,13 +178,13 @@
           <button class="phase-btn" data-phase="feed" type="button">
             <span class="phase-step-badge" id="phase-feed-badge">Bot #2</span>
             <strong>📰 ฟีดข่าวงาน</strong>
-            <small class="desktop-only">10 แหล่ง RSS/Atom (WF2027)</small>
+            <small class="desktop-only">ฟีดข่าวสินค้า / Manual</small>
           </button>
 
           <button class="phase-btn" data-phase="phase2" type="button">
             <span class="phase-step-badge">Phase 2</span>
             <strong>ผังจริง &amp; คัดของ</strong>
-            <small class="desktop-only">ม.ค. 2027 (Hall/Booth)</small>
+            <small class="desktop-only">Hall • วิธีซื้อ • Cutoff</small>
           </button>
         </nav>
 
@@ -195,8 +195,8 @@
             <details class="card accordion-card" id="tickets-accordion">
               <summary class="accordion-summary">
                 <div class="acc-title-group">
-                  <strong>🎟️ ตั๋วเข้างาน (4 รายการ)</strong>
-                  <span class="muted small">Overseas Cat A เปิด 18 ธ.ค. 10:00 น.</span>
+                  <strong id="tickets-acc-title">🎟️ ตั๋วเข้างาน (0 รายการ)</strong>
+                  <span class="muted small" id="tickets-acc-sub">เช็กสถานะตั๋วและรอบเช็กอิน</span>
                 </div>
                 <span class="acc-chevron">▾</span>
               </summary>
@@ -212,7 +212,7 @@
               <summary class="accordion-summary">
                 <div class="acc-title-group">
                   <strong>⏰ Milestones (<span id="milestones-count-badge">0</span>)</strong>
-                  <span class="muted small">15 ธ.ค. / 17 ธ.ค. / 18 ธ.ค. / 10 ม.ค.</span>
+                  <span class="muted small" id="milestones-acc-sub">กำหนดการสำคัญของงานนี้</span>
                 </div>
                 <span class="acc-chevron">▾</span>
               </summary>
@@ -255,6 +255,7 @@
                   <button class="chip" data-value="S" type="button">S</button>
                   <button class="chip" data-value="A" type="button">A</button>
                   <button class="chip" data-value="B" type="button">B</button>
+                  <button class="chip" data-value="Skip" type="button">Skip</button>
                 </div>
               </div>
 
@@ -370,6 +371,7 @@
                     <th>Hall</th>
                     <th>Booth No.</th>
                     <th class="col-nowrap">วิธีซื้อจริง</th>
+                    <th class="col-nowrap">Lotto Cutoff</th>
                     <th class="col-price-right">งบ/ตัว</th>
                   </tr>
                 </thead>
@@ -384,18 +386,19 @@
       <!-- TAB 4: FIELD OPS (MOBILE-FIRST CHECKLIST & A4 PRINT)      -->
       <!-- ========================================================= -->
       <section class="zone-panel" id="zone-field-ops" aria-label="หน้างานและปริ้น A4">
-        <!-- Compact Field Top Hero -->
+        <!-- Compact Field Top Hero + Quick Event Switcher -->
         <section class="card field-hero">
           <div class="field-hero-row">
-            <div>
+            <div class="field-hero-left">
               <h2 id="field-event-title">📱 หน้างาน &amp; ปริ้น A4</h2>
-              <p class="muted small desktop-only" id="field-event-subtitle">เช็กลิสต์หน้างาน + แยกหน้า SAT / SUN สำหรับปริ้นกระดาษ A4</p>
+              <select id="field-event-selector" class="field-event-select" aria-label="สลับงานหน้างาน"></select>
             </div>
             <div class="toolbar-btn-pair">
               <button class="primary-btn print-btn field-action-btn" id="open-print-btn-phase3" type="button">🖨️ ปริ้น A4</button>
               <button class="primary-btn copy-btn field-action-btn" id="copy-summary-btn" type="button">📋 ส่ง AI</button>
             </div>
           </div>
+          <p class="muted small desktop-only" id="field-event-subtitle" style="margin-top:4px;">เช็กลิสต์หน้างาน + ปริ้นกระดาษ A4</p>
         </section>
 
         <!-- Collapsible KPI Wrapper: Slim 1-2 line strip on Mobile (collapsed by default), Full 6-col/3x2 grid on Desktop -->
@@ -454,8 +457,8 @@
               </div>
             </section>
 
-            <!-- Collapsible SAT/SUN Preview Summary -->
-            <div class="sat-sun-summary-grid">
+            <!-- Collapsible SAT/SUN Preview Summary (Hidden on single-day events) -->
+            <div class="sat-sun-summary-grid" id="sat-sun-summary-grid">
               <details class="card accordion-card">
                 <summary class="accordion-summary">
                   <div class="acc-title-group">
@@ -488,15 +491,24 @@
         <!-- Mobile-First Field Checklist (Visible immediately on first mobile screen!) -->
         <section class="section-block">
           <section class="card checklist-toolbar">
+            <!-- Wristband Playbook Filter (Shown dynamically for random-draw VIP events like VIETSOFVI 2026) -->
+            <div class="toolbar-row wristband-bar hidden" id="checklist-wristband-wrap">
+              <span class="wristband-label">🎟️ คิวข้อมือ:</span>
+              <div class="chip-row" id="checklist-wristband-filter"></div>
+            </div>
+
             <div class="toolbar-row">
-              <div class="chip-row" id="checklist-day-filter">
-                <button class="chip active" data-value="ALL" type="button">ทุกวัน</button>
-                <button class="chip" data-value="SUN" type="button">SUN ONLY</button>
-                <button class="chip" data-value="BOTH" type="button">BOTH</button>
+              <div class="field-filter-chips">
+                <div class="chip-row" id="checklist-day-filter">
+                  <button class="chip active" data-value="ALL" type="button">ทุกวัน</button>
+                  <button class="chip" data-value="SUN" type="button">SUN ONLY</button>
+                  <button class="chip" data-value="BOTH" type="button">BOTH</button>
+                </div>
+                <div class="chip-row" id="checklist-method-filter"></div>
               </div>
               <div class="fx-control">
-                <label for="fx-rate-input">เรท:</label>
-                <input type="number" id="fx-rate-input" step="0.01" min="0.05" max="1" value="0.22" />
+                <label for="fx-rate-input" id="fx-rate-label">เรท:</label>
+                <input type="number" id="fx-rate-input" step="0.01" min="0.05" max="60" value="0.22" />
               </div>
             </div>
 
@@ -509,6 +521,10 @@
                 <label class="toggle-label">
                   <input type="checkbox" id="hide-collected-toggle" />
                   <span>ซ่อนที่เก็บแล้ว</span>
+                </label>
+                <label class="toggle-label hidden" id="alt-currency-toggle-wrap">
+                  <input type="checkbox" id="show-alt-currency-toggle" checked />
+                  <span id="alt-currency-toggle-label">แสดง VND</span>
                 </label>
               </div>
               <button class="ghost-btn danger" id="reset-checklist-btn" type="button">ล้างติ๊ก</button>

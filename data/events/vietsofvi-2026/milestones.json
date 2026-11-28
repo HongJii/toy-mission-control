@@ -1,0 +1,60 @@
+{
+  "meta": {
+    "event_id": "vietsofvi-2026",
+    "event_name": "VIETSOFVI FESTIVAL 2026 (VSF)",
+    "updated_at": "2026-11-29",
+    "source_url": "https://www.instagram.com/toyday.tz/"
+  },
+  "milestones": [
+    {
+      "id": "vsf2026-prearrival-ig-dec07",
+      "title": "VIETSOFVI: กรอก Pre-Arrival เวียดนาม (ก่อนบิน 72 ชม.) + เช็กเวลาจับฉลาก VIP & ผังบูธ @toyday.tz",
+      "event_date": "2026-12-10",
+      "alert_date": "2026-12-07",
+      "priority": "CRITICAL",
+      "category": "Travel & Intel",
+      "url": "https://prearrival.immigration.gov.vn/",
+      "notes": "คนไทยฟรีวีซ่า แต่โพสต์ผู้จัดย้ำให้เช็ก/กรอก Pre-Arrival ล่วงหน้า 72 ชม. ก่อนบิน (10 ธ.ค.) พร้อมไล่เช็กโพสต์ IG @toyday.tz เรื่องเวลาเปิดเช็กอินจับฉลาก VIP 1–200, ผังบูธ (Floor Map), และราคาสินค้าจริง"
+    },
+    {
+      "id": "vsf2026-cash-5050-dec08",
+      "title": "VIETSOFVI: เตรียมเงินสดแยกซอง 50/50 (USD แบงก์ใหม่ + เงินด่อง VND)",
+      "event_date": "2026-12-12",
+      "alert_date": "2026-12-08",
+      "priority": "CRITICAL",
+      "category": "Cash & Budget",
+      "url": "https://www.instagram.com/toyday.tz/",
+      "notes": "แยกซองเงินสด 2 สกุลแบบ 50/50: (1) USD แบงก์ $100/$50/$20 สภาพใหม่ไร้รอยพับสำหรับค่ายญี่ปุ่น/ต่างชาติ (IZUMONSTER, HEADLOCK, PUNK DRUNKERS, BLACKPEARLS) และ (2) เงินด่อง VND สดสำหรับหน้างานและร้านท้องถิ่น พร้อมเช็กว่าบูธไหนรับ PayPal (+5%) หรือเงินสดเท่านั้น"
+    },
+    {
+      "id": "vsf2026-fly-hcmc-dec10",
+      "title": "VIETSOFVI: วันบินไปโฮจิมินห์ (10 ธ.ค.) — เช็กอีเมล VIP ทั้ง 2 ใบ & จุด GrabCar สนามบิน",
+      "event_date": "2026-12-10",
+      "alert_date": "2026-12-10",
+      "priority": "HIGH",
+      "category": "Field Prep",
+      "url": "https://www.instagram.com/toyday.tz/",
+      "notes": "เซฟแคปอีเมลยืนยันการชำระเงิน VIP ทั้ง 2 ใบแบบออฟไลน์ในมือถือ • จุดเรียกรถ GrabCar สนามบินเตินเซินเญิ้ตคือ Numbered Area 6–7 • อัปเดตวิธีขาย (FCFS / On-site Lotto) และเวลา Lotto Cutoff ล่าสุดลงแอป"
+    },
+    {
+      "id": "vsf2026-final-lock-dec11",
+      "title": "VIETSOFVI คืนก่อนงาน: ล็อกแผน Wristband 3-Tier (#1–35 / #36–100 / #101–200) & Lotto Cutoff",
+      "event_date": "2026-12-12",
+      "alert_date": "2026-12-11",
+      "priority": "CRITICAL",
+      "category": "Final Lock",
+      "url": "https://www.instagram.com/toyday.tz/",
+      "notes": "ตรวจเช็กเวลาเปิดเช็กอินจับฉลาก VIP, ผังบูธ S Cộng Studio, ราคาจริงที่ประกาศ, และเวลาปิดหย่อนฉลาก (lotto_cutoff) ของ IZUMONSTER / HEADLOCK STUDIO / PUNK DRUNKERS / BLACKPEARLS ก่อนพิมพ์ A4 หรือเปิดโหมด 📱 หน้างาน"
+    },
+    {
+      "id": "vsf2026-dday-dec12",
+      "title": "D-DAY! VIETSOFVI FESTIVAL 2026 @ S Cộng Studio (VIP 11:00–12:00)",
+      "event_date": "2026-12-12",
+      "alert_date": "2026-12-12",
+      "priority": "CRITICAL",
+      "category": "Event Day",
+      "url": "https://www.instagram.com/toyday.tz/",
+      "notes": "สถานที่: S Cộng Studio (1 Truong Dinh Hoi, Xom Chieu, HCMC) • ไปถึงก่อนเวลาเปิดจับฉลาก VIP (1–200) • จับได้เลขข้อมือแล้วเปิดเมนู 📱 หน้างาน → กดกรอง Tier 1/2/3 และวิธีขาย FCFS / On-site Lotto ได้ทันที!"
+    }
+  ]
+}

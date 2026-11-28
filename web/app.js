@@ -12,8 +12,13 @@
   const LOTTO_STAGES = ["Watching", "Open", "Applied", "Won", "Claimed"];
   const ACTIVE_ACTION_STAGES = new Set(["Open", "Applied", "Won"]);
   const GRADE_ORDER = { S: 0, A: 1, B: 2, Skip: 3 };
-  const HALL_OPTIONS = ["TBD", "Hall 1", "Hall 2", "Hall 3", "Hall 4", "Hall 5", "Hall 6", "Hall 7", "Hall 8"];
-  const BUY_METHOD_OPTIONS = ["Pre-Lotto", "Queue", "Walk-in"];
+  const HALL_OPTIONS = ["TBD", "Main Hall", "Hall 1", "Hall 2", "Hall 3", "Hall 4", "Hall 5", "Hall 6", "Hall 7", "Hall 8"];
+  const DEFAULT_BUY_METHODS = ["Pre-Lotto", "Queue", "Walk-in", "FCFS", "On-site Lotto", "TBD"];
+  const CURRENCY_META = {
+    JPY: { symbol: "¥", defaultFx: 0.22, step: "0.01", min: "0.05", max: "5" },
+    USD: { symbol: "$", defaultFx: 34.5, step: "0.1", min: "10", max: "60" },
+    VND: { symbol: "₫", defaultFx: 0.00135, step: "0.0001", min: "0.0005", max: "0.01" },
+  };
   const HOURS_48_MS = 48 * 60 * 60 * 1000;
 
   try { localStorage.removeItem(STORAGE_KEYS.LEGACY_V1); } catch {}
@@ -34,13 +39,14 @@
     boothEdits: {},
     collectedMap: {},
     fxRate: loadStorage(STORAGE_KEYS.FX_RATE, 0.22),
+    showAltCurrency: true,
     teamX2: loadStorage(STORAGE_KEYS.TEAM_X2, true),
     activeZone: "dashboard", // Default tab = ภาพรวม (Dashboard)
     activePhase: "phase1",
     boothFilters: { query: "", day: "ALL", grade: "ALL", risk: "ALL", category: "ALL" },
     feedFilters: { query: "", scope: "ALL" },
     phase2Filters: { day: "ALL", status: "ALL" },
-    checklistFilter: { day: "ALL", hideCollected: false },
+    checklistFilter: { day: "ALL", method: "ALL", wristband: "ALL", hideCollected: false },
   };
 
   function loadStorage(key, fallback) {
@@ -65,12 +71,47 @@
       .replace(/'/g, "&#39;");
   }
 
+  function getEventCurrency() {
+    return String(state.currentEvent?.currency || "JPY").toUpperCase();
+  }
+
+  function getCurrencyMeta(code) {
+    return CURRENCY_META[String(code || "JPY").toUpperCase()] || CURRENCY_META.JPY;
+  }
+
+  function getEventBuyMethods() {
+    return Array.isArray(state.currentEvent?.buy_methods) && state.currentEvent.buy_methods.length > 0
+      ? state.currentEvent.buy_methods
+      : DEFAULT_BUY_METHODS;
+  }
+
+  function fxStorageKeyForCurrency(cur) {
+    const code = String(cur || "JPY").toUpperCase();
+    return code === "JPY" ? STORAGE_KEYS.FX_RATE : `${STORAGE_KEYS.FX_RATE}_${code}`;
+  }
+
   function formatJpy(amount) {
     return `¥${Math.round(Number(amount) || 0).toLocaleString("en-US")}`;
   }
 
-  function formatThb(jpyAmount) {
-    return `≈ ฿${Math.round((Number(jpyAmount) || 0) * (Number(state.fxRate) || 0.22)).toLocaleString("en-US")}`;
+  function formatEventMoney(amount) {
+    const meta = getCurrencyMeta(getEventCurrency());
+    return `${meta.symbol}${Math.round(Number(amount) || 0).toLocaleString("en-US")}`;
+  }
+
+  function formatAltMoney(baseAmount) {
+    const alt = state.currentEvent?.alt_currency;
+    if (!alt || !state.showAltCurrency) return "";
+    const val = Math.round((Number(baseAmount) || 0) * (Number(alt.per_base) || 0));
+    if (val >= 1000000) {
+      return `${alt.symbol}${(val / 1000000).toFixed(2).replace(/\.00$/, "")}M`;
+    }
+    return `${alt.symbol}${val.toLocaleString("en-US")}`;
+  }
+
+  function formatThb(baseAmount) {
+    const defFx = Number(state.currentEvent?.fx_rate_thb) || getCurrencyMeta(getEventCurrency()).defaultFx;
+    return `≈ ฿${Math.round((Number(baseAmount) || 0) * (Number(state.fxRate) || defFx)).toLocaleString("en-US")}`;
   }
 
   function formatThbDirect(thbAmount) {
@@ -151,6 +192,17 @@
     return `<span class="badge ${cls}">${escapeHtml(stage)}</span>`;
   }
 
+  function lottoCutoffBadge(cutoff) {
+    if (!cutoff) return "";
+    const isTbd = String(cutoff).trim().toUpperCase() === "TBD";
+    return `<span class="badge ${isTbd ? "badge-cutoff-tbd" : "badge-cutoff"}">⏰ Cutoff: ${escapeHtml(cutoff)}</span>`;
+  }
+
+  function wristbandBadges(tiers) {
+    if (!state.currentEvent?.has_wristband_tiers || !Array.isArray(tiers) || tiers.length === 0) return "";
+    return `<span class="badge badge-tier">${escapeHtml(tiers.join("/"))}</span>`;
+  }
+
   function getMergedBooths() {
     return (state.boothsData?.booths || []).map((b) => {
       const ed = state.boothEdits[b.id] || {};
@@ -158,7 +210,8 @@
         ...b,
         hall: ed.hall ?? b.hall ?? "TBD",
         booth_no: ed.booth_no ?? b.booth_no ?? "TBD",
-        buy_method: ed.buy_method ?? b.buy_method ?? "Queue",
+        buy_method: ed.buy_method ?? b.buy_method ?? "TBD",
+        lotto_cutoff: ed.lotto_cutoff ?? b.lotto_cutoff ?? "",
         plan_status: ed.plan_status ?? b.plan_status ?? "draft",
       };
     });
@@ -182,12 +235,13 @@
   }
 
   function isPriceConfirmed(b) {
-    return b.price_status === "confirmed" && b.price_jpy !== null && b.price_jpy !== undefined && Number(b.price_jpy) > 0;
+    const val = b.price_amount ?? b.price_jpy;
+    return b.price_status === "confirmed" && val !== null && val !== undefined && Number(val) > 0;
   }
 
   function boothUnitJpy(b) {
-    if (isPriceConfirmed(b)) return Number(b.price_jpy) || 0;
-    return Number(b.est_budget_jpy ?? b.budget_jpy ?? 0) || 0;
+    if (isPriceConfirmed(b)) return Number(b.price_amount ?? b.price_jpy) || 0;
+    return Number(b.est_budget_amount ?? b.est_budget_jpy ?? b.budget_jpy ?? 0) || 0;
   }
 
   function boothEffectiveBudgetJpy(b) {
@@ -197,10 +251,12 @@
   function formatBoothPriceTag(b, { showMulti = false } = {}) {
     const qty = showMulti ? boothEffectiveQty(b) : 1;
     const amt = boothUnitJpy(b) * qty;
+    const altStr = formatAltMoney(amt);
+    const altPart = altStr ? ` / ${altStr}` : "";
     if (isPriceConfirmed(b)) {
-      return `<span class="badge badge-ok mono">${formatJpy(amt)} ✓ ราคาจริง</span>`;
+      return `<span class="badge badge-ok mono">${formatEventMoney(amt)}${altPart} ✓ ราคาจริง</span>`;
     }
-    return `<span class="badge badge-tbd">TBD</span> <span class="small muted mono">(สำรอง ~${formatJpy(amt)})</span>`;
+    return `<span class="badge badge-tbd">TBD</span> <span class="small muted mono">(สำรอง ~${formatEventMoney(amt)}${altPart})</span>`;
   }
 
   function boothEffectiveMarginThb(b) {
@@ -462,6 +518,7 @@
     const items = feed?.items || [];
     const sourcesCount = (feed?.meta?.sources || []).length;
     const lastCol = feed?.meta?.last_collected_at;
+    const isManualOnly = !lastCol && sourcesCount === 0 && items.length === 0;
     const sevenDaysMs = 7 * 24 * 60 * 60 * 1000;
     const nowMs = Date.now();
     const recent7d = items.filter((it) => {
@@ -472,14 +529,18 @@
     const totalWl = items.filter((it) => (it.matched_watchlist || []).length > 0).length;
 
     if (metaEl) {
-      metaEl.textContent = lastCol
-        ? `กวาดล่าสุด ${formatBangkokTime(lastCol, true)} • ${sourcesCount || 10} แหล่ง RSS/Atom • สะสม ${items.length} ชิ้น (ตรง Watchlist ${totalWl})`
-        : "กวาดวันละ 2 รอบ (09:00 / 21:00 JST) จาก RSS/Atom ฟีดหลัก • กรองเฉพาะข่าว WF2027";
+      metaEl.textContent = isManualOnly
+        ? `งาน ${state.currentEvent?.short_name || ""} ใช้โหมด Manual JSON ล้วน (ไม่มี Watcher Bot แยก — ติดตามประกาศตรงจาก IG ผู้จัด)`
+        : lastCol
+          ? `กวาดล่าสุด ${formatBangkokTime(lastCol, true)} • ${sourcesCount || 10} แหล่ง RSS/Atom • สะสม ${items.length} ชิ้น (ตรง Watchlist ${totalWl})`
+          : "กวาดวันละ 2 รอบ (09:00 / 21:00 JST) จาก RSS/Atom ฟีดหลัก • กรองเฉพาะข่าวงาน";
     }
     if (badgeEl) {
-      badgeEl.textContent = `+${recent7d.length} ชิ้น (7 วัน)`;
+      badgeEl.textContent = isManualOnly ? "Manual JSON" : `+${recent7d.length} ชิ้น (7 วัน)`;
     }
-    sumEl.innerHTML = `ช่วง 7 วันล่าสุด พบข่าวสินค้า ${escapeHtml(state.currentEvent?.short_name || "WF2027")} ใหม่ <strong>+${recent7d.length} ชิ้น</strong> (ตรง Watchlist <strong>${recent7dWl.length} ชิ้น</strong>)`;
+    sumEl.innerHTML = isManualOnly
+      ? `<strong>${escapeHtml(state.currentEvent?.short_name || "Event")}</strong> ใช้โครงสร้าง Manual JSON (ไม่เปิด Bot #2) — เช็กอัปเดตราคา/ผังบูธจาก IG ผู้จัดแล้วอัปเดตตรงใน Event Planner`
+      : `ช่วง 7 วันล่าสุด พบข่าวสินค้า ${escapeHtml(state.currentEvent?.short_name || "WF2027")} ใหม่ <strong>+${recent7d.length} ชิ้น</strong> (ตรง Watchlist <strong>${recent7dWl.length} ชิ้น</strong>)`;
   }
 
   function renderPlannerFeedTab() {
@@ -487,15 +548,18 @@
     const items = feed?.items || [];
     const sources = feed?.meta?.sources || [];
     const lastCol = feed?.meta?.last_collected_at;
+    const isManualOnly = !lastCol && sources.length === 0 && items.length === 0;
 
     const stepBadge = document.getElementById("phase-feed-badge");
-    if (stepBadge) stepBadge.textContent = items.length > 0 ? `${items.length} ข่าว` : "Bot #2";
+    if (stepBadge) stepBadge.textContent = isManualOnly ? "Manual" : items.length > 0 ? `${items.length} ข่าว` : "Bot #2";
 
     const metaEl = document.getElementById("planner-feed-meta");
     if (metaEl) {
-      metaEl.textContent = lastCol
-        ? `กวาดล่าสุด ${formatBangkokTime(lastCol, true)} • เฝ้าดู ${sources.length || 10} แหล่ง RSS/Atom • บังคับกรองเฉพาะข่าวที่มีคำ WF2027`
-        : "กวาดอัตโนมัติวันละ 2 รอบ (09:00 / 21:00 JST) • บังคับกรองเฉพาะข่าวที่มีคำ WF2027";
+      metaEl.textContent = isManualOnly
+        ? `งาน ${state.currentEvent?.short_name || ""} ใช้ Manual JSON ล้วน (ไม่เปิด Bot #2 เพื่อไม่เพิ่มภาระบอท)`
+        : lastCol
+          ? `กวาดล่าสุด ${formatBangkokTime(lastCol, true)} • เฝ้าดู ${sources.length || 10} แหล่ง RSS/Atom • บังคับกรองเฉพาะข่าวงาน`
+          : "กวาดอัตโนมัติวันละ 2 รอบ (09:00 / 21:00 JST) • บังคับกรองเฉพาะข่าวงาน";
     }
 
     const srcEl = document.getElementById("planner-feed-sources");
@@ -522,13 +586,18 @@
     });
 
     const countEl = document.getElementById("planner-feed-count-badge");
-    if (countEl) countEl.textContent = `${filtered.length} / ${items.length} รายการ`;
+    if (countEl) countEl.textContent = isManualOnly ? "Manual JSON" : `${filtered.length} / ${items.length} รายการ`;
 
     const listEl = document.getElementById("planner-feed-list");
     if (!listEl) return;
 
+    if (isManualOnly) {
+      listEl.innerHTML = `<div class="empty-state">งาน <strong>${escapeHtml(state.currentEvent?.short_name || "")}</strong> ไม่ได้เปิด Watcher Bot แยก<br/><span class="small muted">ติดตามประกาศราคา, กติกา FCFS / On-site Lotto, และเวลาเช็กอินจาก IG ผู้จัด แล้วอัปเดตตรงในแท็บ Phase 2 หรือ booths.json</span></div>`;
+      return;
+    }
+
     if (items.length === 0) {
-      listEl.innerHTML = `<div class="empty-state">ยังไม่มีบทความ WF2027 ในฟีดล่าสุดทั้ง ${sources.length || 10} แหล่ง<br/><span class="small muted">บอท Bot #2 จะสะสมข่าวให้อัตโนมัติทุกวันเวลา 09:00 และ 21:00 JST เมื่อค่ายเริ่มปล่อยประกาศช่วง ธ.ค.–ม.ค.</span></div>`;
+      listEl.innerHTML = `<div class="empty-state">ยังไม่มีบทความของงานในฟีดล่าสุดทั้ง ${sources.length || 10} แหล่ง<br/><span class="small muted">บอท Bot #2 จะสะสมข่าวให้อัตโนมัติทุกวันเวลา 09:00 และ 21:00 JST เมื่อค่ายเริ่มปล่อยประกาศ</span></div>`;
       return;
     }
 
@@ -722,6 +791,11 @@
 
   function renderPhase1TicketsAndMilestones() {
     const tickets = state.eventTicketsData?.items || [];
+    const tTitle = document.getElementById("tickets-acc-title");
+    const tSub = document.getElementById("tickets-acc-sub");
+    if (tTitle) tTitle.textContent = `🎟️ ตั๋วเข้างาน (${tickets.length} รายการ)`;
+    if (tSub) tSub.textContent = tickets[0]?.open_date || "เช็กสถานะตั๋วและรอบเข้างาน";
+
     const ticketEl = document.getElementById("event-tickets-list");
     if (ticketEl) {
       ticketEl.innerHTML =
@@ -730,6 +804,8 @@
           : tickets
               .map((item) => {
                 const cls = item.priority === "CRITICAL" ? "critical" : item.priority === "MEDIUM" ? "warn" : "";
+                const rawPrice = item.estimated_amount ?? item.estimated_jpy;
+                const priceTxt = rawPrice > 0 ? formatEventMoney(rawPrice) : "หน้างาน / ฟรี";
                 return `
                   <div class="ticket-row ${cls}">
                     <div class="booth-header">
@@ -737,12 +813,12 @@
                         <strong>${escapeHtml(item.brand_en)}</strong>
                         <div class="small muted">${escapeHtml(item.brand_jp)}</div>
                       </div>
-                      <span class="badge badge-neutral mono">${formatJpy(item.estimated_jpy)}</span>
+                      <span class="badge badge-neutral mono">${escapeHtml(priceTxt)}</span>
                     </div>
-                    <div class="small muted">เปิดขาย: <strong>${escapeHtml(item.open_date)}</strong></div>
+                    <div class="small muted">กำหนดการ: <strong>${escapeHtml(item.open_date)}</strong></div>
                     ${renderStagePipeline("ticket", item, state.eventTicketOverrides)}
                     <p class="notes-text">${escapeHtml(item.notes)}</p>
-                    <div class="small"><a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">เปิดหน้าตั๋วทางการ ↗</a></div>
+                    <div class="small"><a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">เปิดลิงก์ทางการ ↗</a></div>
                   </div>
                 `;
               })
@@ -761,6 +837,12 @@
     const milestones = state.milestonesData?.milestones || [];
     const sentMap = state.botStatus?.sent_milestones || {};
     document.getElementById("milestones-count-badge").textContent = String(milestones.length);
+    const mSub = document.getElementById("milestones-acc-sub");
+    if (mSub) {
+      mSub.textContent = milestones.length
+        ? milestones.slice(0, 4).map((m) => m.alert_date.slice(5)).join(" / ")
+        : "ยังไม่มีกำหนดการ";
+    }
     const msEl = document.getElementById("milestones-list");
     if (msEl) {
       msEl.innerHTML =
@@ -790,10 +872,14 @@
     const all = getMergedBooths();
     document.getElementById("watchlist-count-badge").textContent = String(all.length);
     const dealerLine = document.getElementById("dealer-stats-line");
-    if (dealerLine && state.rawDealersMeta?.counts) {
-      const c = state.rawDealersMeta.counts;
-      const so = state.rawDealersMeta.content_code_counts?.So || 0;
-      dealerLine.textContent = `คัดจาก PDF ทางการ ${c.total.toLocaleString()} ราย (Sofubi: ${so} • บริษัท: ${c.corporate}) — ยังไม่ใส่เลขบูธ/เวลาเดินสมมติจนกว่าผังจริงออก ม.ค. 2027`;
+    if (dealerLine) {
+      if (state.rawDealersMeta?.counts) {
+        const c = state.rawDealersMeta.counts;
+        const so = state.rawDealersMeta.content_code_counts?.So || 0;
+        dealerLine.textContent = `คัดจาก PDF ทางการ ${c.total.toLocaleString()} ราย (Sofubi: ${so} • บริษัท: ${c.corporate}) — รอผังจริง ม.ค. 2027`;
+      } else {
+        dealerLine.textContent = state.boothsData?.meta?.source_note || "Manual Watchlist";
+      }
     }
 
     const { query, day, grade, risk, category } = state.boothFilters;
@@ -862,8 +948,10 @@
             </div>
 
             <div class="badge-row">
-              ${dayBadge(b.day)}
+              ${state.currentEvent?.single_day ? "" : dayBadge(b.day)}
               ${riskBadge(b.deadstock_risk)}
+              ${wristbandBadges(b.wristband_tiers)}
+              ${lottoCutoffBadge(b.lotto_cutoff)}
               <span class="badge badge-neutral">${escapeHtml(b.category)}</span>
             </div>
 
@@ -894,14 +982,17 @@
     if (!tbody) return;
 
     if (rows.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:20px;" class="muted">ไม่มีรายการตามตัวกรอง</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; padding:20px;" class="muted">ไม่มีรายการตามตัวกรอง</td></tr>`;
       return;
     }
 
+    const buyMethods = getEventBuyMethods();
     tbody.innerHTML = rows
       .map((b) => {
         const statusText =
           b.plan_status === "confirmed" ? "✓ Include" : b.plan_status === "skip" ? "✕ Exclude" : "● Draft";
+        const methodChoices = buyMethods.includes(b.buy_method) ? buyMethods : [...buyMethods, b.buy_method];
+        const unitAmt = boothUnitJpy(b);
         return `
           <tr class="row-${escapeHtml(b.plan_status)}">
             <td class="sticky-brand-col">
@@ -925,14 +1016,17 @@
             </td>
             <td class="col-nowrap">
               <select class="inline-select method-select" data-edit-method="${escapeHtml(b.id)}">
-                ${BUY_METHOD_OPTIONS.map((m) => `<option value="${m}" ${b.buy_method === m ? "selected" : ""}>${m}</option>`).join("")}
+                ${methodChoices.map((m) => `<option value="${escapeHtml(m)}" ${b.buy_method === m ? "selected" : ""}>${escapeHtml(m)}</option>`).join("")}
               </select>
+            </td>
+            <td class="col-nowrap">
+              <input type="text" class="inline-input cutoff-input" data-edit-cutoff="${escapeHtml(b.id)}" value="${escapeHtml(b.lotto_cutoff || "")}" placeholder="เช่น 11:30" />
             </td>
             <td class="mono col-price-right">
               ${
                 isPriceConfirmed(b)
-                  ? `<strong style="color:#6ee7b7;">${formatJpy(b.price_jpy)}</strong><div class="small muted">ราคาจริง</div>`
-                  : `<span class="badge badge-tbd">TBD</span><div class="small muted">~${formatJpy(b.est_budget_jpy)}</div>`
+                  ? `<strong style="color:#6ee7b7;">${formatEventMoney(unitAmt)}</strong><div class="small muted">ราคาจริง</div>`
+                  : `<span class="badge badge-tbd">TBD</span><div class="small muted">~${formatEventMoney(unitAmt)}</div>`
               }
             </td>
           </tr>
@@ -957,6 +1051,9 @@
     });
     tbody.querySelectorAll("[data-edit-method]").forEach((sel) => {
       sel.addEventListener("change", () => updateBoothEdit(sel.dataset.editMethod, { buy_method: sel.value }));
+    });
+    tbody.querySelectorAll("[data-edit-cutoff]").forEach((inp) => {
+      inp.addEventListener("change", () => updateBoothEdit(inp.dataset.editCutoff, { lotto_cutoff: inp.value.trim() }));
     });
   }
 
@@ -1036,39 +1133,46 @@
 
     const fieldTitle = document.getElementById("field-event-title");
     if (fieldTitle && state.currentEvent) {
-      fieldTitle.textContent = `📱 หน้างาน — ${state.currentEvent.short_name}`;
+      fieldTitle.textContent = `📱 หน้างาน`;
+    }
+    const fieldSub = document.getElementById("field-event-subtitle");
+    if (fieldSub && state.currentEvent) {
+      fieldSub.textContent = `${state.currentEvent.dates} • ${state.currentEvent.venue}`;
     }
     const fieldTabBadge = document.getElementById("zone-count-field-booths");
     if (fieldTabBadge) {
       fieldTabBadge.textContent = `${stats.collectedCount}/${stats.totalCount}`;
     }
 
+    const altConf = formatAltMoney(stats.confirmedJpy);
+    const altTbd = formatAltMoney(stats.tbdJpy);
+
     // Mobile compact 1-2 line KPI summary strip
     const mobProg = document.getElementById("mobile-kpi-progress");
     const mobConf = document.getElementById("mobile-kpi-confirmed");
     const mobTbd = document.getElementById("mobile-kpi-tbd");
     if (mobProg) mobProg.textContent = `เก็บ ${stats.collectedCount}/${stats.totalCount}`;
-    if (mobConf) mobConf.textContent = `จริง ${formatJpy(stats.confirmedJpy)} (เหลือ ${formatJpy(stats.confirmedRemainingJpy)})`;
-    if (mobTbd) mobTbd.textContent = `สำรอง ~${formatJpy(stats.tbdJpy)}`;
+    if (mobConf) mobConf.textContent = `จริง ${formatEventMoney(stats.confirmedJpy)} (เหลือ ${formatEventMoney(stats.confirmedRemainingJpy)})`;
+    if (mobTbd) mobTbd.textContent = `สำรอง ~${formatEventMoney(stats.tbdJpy)}${altTbd ? ` (${altTbd})` : ""}`;
 
     document.getElementById("kpi-collected-ratio").textContent = `${stats.collectedCount} / ${stats.totalCount}`;
     document.getElementById("kpi-progress-bar").style.width = `${pct}%`;
     document.getElementById("kpi-progress-pct").textContent = `${pct}% เสร็จสิ้น`;
 
     document.getElementById("kpi-confirmed-title").textContent = `งบยืนยันแล้ว (Confirmed ×${mult})`;
-    document.getElementById("kpi-confirmed-jpy").textContent = formatJpy(stats.confirmedJpy);
-    document.getElementById("kpi-confirmed-meta").textContent = `${formatThb(stats.confirmedJpy)} • ${stats.confirmedCount} บูธ`;
+    document.getElementById("kpi-confirmed-jpy").textContent = formatEventMoney(stats.confirmedJpy);
+    document.getElementById("kpi-confirmed-meta").textContent = `${formatThb(stats.confirmedJpy)}${altConf ? ` (${altConf})` : ""} • ${stats.confirmedCount} บูธ`;
 
     document.getElementById("kpi-tbd-title").textContent = `งบสำรองประมาณการ (Est. TBD ×${mult})`;
-    document.getElementById("kpi-tbd-jpy").textContent = `~${formatJpy(stats.tbdJpy)}`;
-    document.getElementById("kpi-tbd-meta").textContent = `${formatThb(stats.tbdJpy)} • ${stats.tbdCount} บูธ`;
+    document.getElementById("kpi-tbd-jpy").textContent = `~${formatEventMoney(stats.tbdJpy)}`;
+    document.getElementById("kpi-tbd-meta").textContent = `${formatThb(stats.tbdJpy)}${altTbd ? ` (${altTbd})` : ""} • ${stats.tbdCount} บูธ`;
 
     // Strict Data Hygiene: KPI #4 separates Confirmed remaining from Est. TBD (never summed!)
-    document.getElementById("kpi-spent-jpy").textContent = formatJpy(stats.confirmedSpentJpy);
+    document.getElementById("kpi-spent-jpy").textContent = formatEventMoney(stats.confirmedSpentJpy);
     document.getElementById("kpi-spent-thb").textContent =
       stats.tbdSpentJpy > 0
-        ? `เหลืองบจริง: ${formatJpy(stats.confirmedRemainingJpy)} • สำรองใช้ไป ~${formatJpy(stats.tbdSpentJpy)}`
-        : `เหลืองบจริง: ${formatJpy(stats.confirmedRemainingJpy)}`;
+        ? `เหลืองบจริง: ${formatEventMoney(stats.confirmedRemainingJpy)} • สำรองใช้ไป ~${formatEventMoney(stats.tbdSpentJpy)}`
+        : `เหลืองบจริง: ${formatEventMoney(stats.confirmedRemainingJpy)}`;
 
     // Strict Data Hygiene: KPI #5 main headline = Confirmed booths ONLY; TBD shown separately in muted sub-text
     document.getElementById("kpi-margin-collected").textContent = `+${formatThbDirect(stats.confirmedMarginTotalThb)}`;
@@ -1080,6 +1184,9 @@
     document.getElementById("kpi-luggage-total").textContent =
       `ในแผน: S:${stats.boxesTotal.S} M:${stats.boxesTotal.M} L:${stats.boxesTotal.L}`;
 
+    const satSunGrid = document.getElementById("sat-sun-summary-grid");
+    if (satSunGrid) satSunGrid.classList.toggle("hidden", Boolean(state.currentEvent?.single_day));
+
     const satBooths = stats.planned.filter((b) => b.day === "SAT" || b.day === "BOTH");
     const sunBooths = stats.planned
       .filter((b) => b.day === "SUN" || b.day === "BOTH")
@@ -1088,7 +1195,7 @@
     const satConfirmed = satBooths.filter(isPriceConfirmed).reduce((s, b) => s + boothEffectiveBudgetJpy(b), 0);
     const satTbd = satBooths.filter((b) => !isPriceConfirmed(b)).reduce((s, b) => s + boothEffectiveBudgetJpy(b), 0);
     const sunOnlyCount = sunBooths.filter((b) => b.day === "SUN").length;
-    document.getElementById("sat-summary-meta").textContent = `${satBooths.length} บูธ • ยืนยัน ${formatJpy(satConfirmed)} + สำรอง ~${formatJpy(satTbd)}`;
+    document.getElementById("sat-summary-meta").textContent = `${satBooths.length} บูธ • ยืนยัน ${formatEventMoney(satConfirmed)} + สำรอง ~${formatEventMoney(satTbd)}`;
     document.getElementById("sun-summary-meta").textContent = `${sunBooths.length} บูธ (เฉพาะวันอาทิตย์ ${sunOnlyCount} บูธ อยู่ด้านบนสุด)`;
 
     const renderMini = (arr) =>
@@ -1100,13 +1207,13 @@
             <div class="mini-plan-row">
               <div>
                 <strong>${escapeHtml(b.brand_en)}</strong>
-                <div class="small muted">${b.day === "SUN" ? "★ เฉพาะวันอาทิตย์ • " : ""}${escapeHtml(b.hall)} / ${escapeHtml(b.booth_no)} • ${escapeHtml(b.buy_method)}</div>
+                <div class="small muted">${b.day === "SUN" ? "★ เฉพาะวันอาทิตย์ • " : ""}${escapeHtml(b.hall)} / ${escapeHtml(b.booth_no)} • ${escapeHtml(b.buy_method)}${b.lotto_cutoff ? ` • Cutoff ${escapeHtml(b.lotto_cutoff)}` : ""}</div>
               </div>
               <div style="text-align:right;" class="mono small">
                 ${
                   isPriceConfirmed(b)
-                    ? `<div style="color:#6ee7b7;"><strong>${formatJpy(boothEffectiveBudgetJpy(b))} ✓</strong></div>`
-                    : `<div><span class="badge badge-tbd">TBD</span></div><div class="muted">~${formatJpy(boothEffectiveBudgetJpy(b))}</div>`
+                    ? `<div style="color:#6ee7b7;"><strong>${formatEventMoney(boothEffectiveBudgetJpy(b))} ✓</strong></div>`
+                    : `<div><span class="badge badge-tbd">TBD</span></div><div class="muted">~${formatEventMoney(boothEffectiveBudgetJpy(b))}</div>`
                 }
                 <div class="muted">Box ${escapeHtml(b.box_size)}</div>
               </div>
@@ -1118,9 +1225,14 @@
     document.getElementById("phase3-sat-list").innerHTML = renderMini(satBooths);
     document.getElementById("phase3-sun-list").innerHTML = renderMini(sunBooths);
 
-    const { day, hideCollected } = state.checklistFilter;
+    const { day, method, wristband, hideCollected } = state.checklistFilter;
     const rows = stats.planned.filter((b) => {
-      if (day !== "ALL" && b.day !== day) return false;
+      if (!state.currentEvent?.single_day && day !== "ALL" && b.day !== day) return false;
+      if (method !== "ALL" && b.buy_method !== method) return false;
+      if (state.currentEvent?.has_wristband_tiers && wristband !== "ALL") {
+        const tiers = Array.isArray(b.wristband_tiers) ? b.wristband_tiers : [];
+        if (!tiers.includes(wristband)) return false;
+      }
       if (hideCollected && isBoothCollected(b)) return false;
       return true;
     });
@@ -1137,6 +1249,7 @@
         const col = isBoothCollected(b);
         const qty = boothEffectiveQty(b);
         const bud = boothEffectiveBudgetJpy(b);
+        const altBud = formatAltMoney(bud);
         return `
           <div class="checklist-item ${col ? "collected" : ""}" role="checkbox" aria-checked="${col}" tabindex="0" data-check-booth="${escapeHtml(b.id)}" data-collected="${col}">
             <div class="check-circle">${col ? "✓" : ""}</div>
@@ -1144,16 +1257,18 @@
               <div class="checklist-name">${escapeHtml(b.brand_en)} <span class="small muted">${escapeHtml(b.brand_jp)}</span></div>
               <div class="badge-row" style="margin-top:4px;">
                 ${gradeBadge(b.grade)}
-                ${dayBadge(b.day)}
+                ${state.currentEvent?.single_day ? "" : dayBadge(b.day)}
                 ${isPriceConfirmed(b) ? `<span class="badge badge-ok">ราคาจริง</span>` : `<span class="badge badge-tbd">TBD</span>`}
+                ${wristbandBadges(b.wristband_tiers)}
+                ${lottoCutoffBadge(b.lotto_cutoff)}
                 <span class="badge badge-neutral">×${qty} • Box ${escapeHtml(b.box_size)} • ${escapeHtml(b.buy_method)}</span>
               </div>
             </div>
             <div class="checklist-price">
               ${
                 isPriceConfirmed(b)
-                  ? `<div class="jpy">${formatJpy(bud)}</div>`
-                  : `<div class="jpy" style="color:#fcd34d;">TBD</div><div class="small muted mono">~${formatJpy(bud)}</div>`
+                  ? `<div class="jpy">${formatEventMoney(bud)}</div>`
+                  : `<div class="jpy" style="color:#fcd34d;">TBD</div><div class="small muted mono">~${formatEventMoney(bud)}${altBud ? ` (${altBud})` : ""}</div>`
               }
               <div class="margin">~+${formatThbDirect(boothEffectiveMarginThb(b))}</div>
             </div>
@@ -1200,15 +1315,19 @@
               const dayMark = b.day === "SUN" ? "★ เฉพาะวันอาทิตย์" : b.day === "SAT" ? "★ เฉพาะวันเสาร์" : "ทั้ง 2 วัน";
               const riskText = b.deadstock_risk === "Low" ? "ติดมือต่ำ" : b.deadstock_risk === "High" ? "ติดมือสูง" : "ติดมือกลาง";
               const priceCell = isPriceConfirmed(b)
-                ? `<strong>${formatJpy(budget)} ✓</strong><br/><span style="font-size:7.2pt;">(${formatJpy(unit)}/ตัว จริง)</span>`
-                : `<strong>TBD</strong><br/><span style="font-size:7.2pt;">(สำรอง ~${formatJpy(budget)})</span>`;
+                ? `<strong>${formatEventMoney(budget)} ✓</strong><br/><span style="font-size:7.2pt;">(${formatEventMoney(unit)}/ตัว จริง)</span>`
+                : `<strong>TBD</strong><br/><span style="font-size:7.2pt;">(สำรอง ~${formatEventMoney(budget)})</span>`;
+              const extraTags = [
+                b.wristband_tiers?.length ? `คิว ${b.wristband_tiers.join("/")}` : "",
+                b.lotto_cutoff ? `Cutoff ${b.lotto_cutoff}` : "",
+              ].filter(Boolean).join(" • ");
               return `
                 <tr>
                   <td class="a4-check-cell">☐</td>
                   <td>
                     <div class="a4-brand-en">${escapeHtml(b.brand_en)}</div>
                     <div class="a4-brand-jp">${escapeHtml(b.brand_jp)}</div>
-                    <div class="a4-tag-line">[Grade ${escapeHtml(b.grade)}] ${dayMark} • ${riskText} • ${escapeHtml(b.category)}</div>
+                    <div class="a4-tag-line">[Grade ${escapeHtml(b.grade)}] ${ev?.single_day ? "" : dayMark + " • "}${riskText} • ${escapeHtml(b.category)}${extraTags ? " • " + escapeHtml(extraTags) : ""}</div>
                   </td>
                   <td class="a4-center">${escapeHtml(b.hall)}<br/><strong>${escapeHtml(b.booth_no)}</strong></td>
                   <td class="a4-center">${escapeHtml(b.buy_method)}<br/><span style="font-size:7.5pt;">×${qty} ตัว</span></td>
@@ -1220,6 +1339,7 @@
             })
             .join("");
 
+    const curCode = getEventCurrency();
     return `
       <section class="a4-page">
         <div class="a4-header">
@@ -1228,15 +1348,15 @@
             <div class="a4-sub">${escapeHtml(daySubtitle)} • สถานที่: ${escapeHtml(ev?.venue || "")}</div>
           </div>
           <div style="text-align:right; font-size:8pt;">
-            <div><strong>โควต้าทีม: ${mult} คน</strong></div>
+            <div><strong>โควต้าทีม: ${mult} คน (${escapeHtml(curCode)})</strong></div>
             <div>พิมพ์เมื่อ: ${escapeHtml(formatBangkokTime(new Date().toISOString(), true))}</div>
           </div>
         </div>
 
         <div class="a4-summary-bar">
           <span><strong>บูธ:</strong> ${booths.length}</span>
-          <span><strong>งบยืนยันแล้ว:</strong> ${formatJpy(sumConfirmed)}</span>
-          <span><strong>งบสำรอง (TBD):</strong> ~${formatJpy(sumTbd)}</span>
+          <span><strong>งบยืนยันแล้ว:</strong> ${formatEventMoney(sumConfirmed)}</span>
+          <span><strong>งบสำรอง (TBD):</strong> ~${formatEventMoney(sumTbd)}${formatAltMoney(sumTbd) ? ` (${formatAltMoney(sumTbd)})` : ""}</span>
           <span><strong>กำไร (Confirmed):</strong> +${formatThbDirect(sumMarginConfirmed)} <span style="font-size:7.5pt;">(TBD ~+${formatThbDirect(sumMarginTbd)})</span></span>
           <span><strong>กล่อง:</strong> S=${boxes.S}, M=${boxes.M}, L=${boxes.L}</span>
         </div>
@@ -1248,7 +1368,7 @@
               <th>ชื่อบูธ (EN / JP)</th>
               <th class="a4-center">ฮอลล์ / บูธ</th>
               <th class="a4-center">วิธีซื้อ</th>
-              <th class="a4-num">งบเยน (×${mult})</th>
+              <th class="a4-num">งบ ${escapeHtml(curCode)} (×${mult})</th>
               <th class="a4-center">กล่อง</th>
               <th class="a4-notes-col">โน้ต (จดด้วยปากกา)</th>
             </tr>
@@ -1258,7 +1378,7 @@
 
         <div class="a4-footer">
           <span>Reseller Mission Control • A4 Paper Field Sheet</span>
-          <span>เช็กเลขฮอลล์และเวลารอบกลุ่ม A หน้างานอีกครั้งก่อนวิ่งเข้าบูธ</span>
+          <span>เช็กเลขบูธและเวลา Lotto Cutoff หน้างานอีกครั้งก่อนวิ่งเข้าบูธ</span>
         </div>
       </section>
     `;
@@ -1266,23 +1386,31 @@
 
   function renderPrintSheets() {
     const planned = getIncludedBooths();
-    const satBooths = planned.filter((b) => b.day === "SAT" || b.day === "BOTH");
-    const sunBooths = planned
-      .filter((b) => b.day === "SUN" || b.day === "BOTH")
-      .sort((a, b) => (a.day === "SUN" && b.day !== "SUN" ? -1 : b.day === "SUN" && a.day !== "SUN" ? 1 : (GRADE_ORDER[a.grade] ?? 9) - (GRADE_ORDER[b.grade] ?? 9)));
-
     const evDates = state.boothsData?.meta?.event_dates || {};
-    const html =
-      buildDayPrintPage({
-        dayLabel: "วันเสาร์ (SAT)",
-        daySubtitle: evDates.SAT || "Day 1 — Saturday",
-        booths: satBooths,
-      }) +
-      buildDayPrintPage({
-        dayLabel: "วันอาทิตย์ (SUN)",
-        daySubtitle: evDates.SUN || "Day 2 — Sunday (เรียงบูธเฉพาะวันอาทิตย์ขึ้นบนสุด)",
-        booths: sunBooths,
+    let html = "";
+    if (state.currentEvent?.single_day) {
+      html = buildDayPrintPage({
+        dayLabel: state.currentEvent.short_name || "Event Day",
+        daySubtitle: evDates.SAT || state.currentEvent.dates || "Event Day",
+        booths: planned,
       });
+    } else {
+      const satBooths = planned.filter((b) => b.day === "SAT" || b.day === "BOTH");
+      const sunBooths = planned
+        .filter((b) => b.day === "SUN" || b.day === "BOTH")
+        .sort((a, b) => (a.day === "SUN" && b.day !== "SUN" ? -1 : b.day === "SUN" && a.day !== "SUN" ? 1 : (GRADE_ORDER[a.grade] ?? 9) - (GRADE_ORDER[b.grade] ?? 9)));
+      html =
+        buildDayPrintPage({
+          dayLabel: "วันเสาร์ (SAT)",
+          daySubtitle: evDates.SAT || "Day 1 — Saturday",
+          booths: satBooths,
+        }) +
+        buildDayPrintPage({
+          dayLabel: "วันอาทิตย์ (SUN)",
+          daySubtitle: evDates.SUN || "Day 2 — Sunday (เรียงบูธเฉพาะวันอาทิตย์ขึ้นบนสุด)",
+          booths: sunBooths,
+        });
+    }
 
     document.getElementById("print-sheet").innerHTML = html;
     document.getElementById("print-preview-canvas").innerHTML = html;
@@ -1318,22 +1446,23 @@
     const collected = stats.planned.filter(isBoothCollected);
     const remaining = stats.planned.filter((b) => !isBoothCollected(b));
 
+    const curCode = getEventCurrency();
     const lines = [
-      `📊 สรุปสถานะหน้างาน — ${ev?.name || "Reseller Mission Control"} (ทีม ${mult} คน)`,
+      `📊 สรุปสถานะหน้างาน — ${ev?.name || "Reseller Mission Control"} (ทีม ${mult} คน • สกุลเงิน ${curCode})`,
       `อัปเดต: ${formatBangkokTime(new Date().toISOString())}`,
       ``,
-      `💰 งบประมาณ & กำไร (เรท ${state.fxRate} THB/JPY • แยก Confirmed / TBD):`,
+      `💰 งบประมาณ & กำไร (เรท ${state.fxRate} THB/${curCode} • แยก Confirmed / TBD):`,
       `- เก็บแล้ว: ${stats.collectedCount}/${stats.totalCount} บูธในแผน`,
-      `- งบยืนยันแล้ว (Confirmed): ${formatJpy(stats.confirmedJpy)} (${formatThb(stats.confirmedJpy)} • ${stats.confirmedCount} บูธ) | ใช้ไป: ${formatJpy(stats.confirmedSpentJpy)} | เหลืองบจริง: ${formatJpy(stats.confirmedRemainingJpy)}`,
-      `- งบสำรองประมาณการ (Est. TBD): ~${formatJpy(stats.tbdJpy)} (${formatThb(stats.tbdJpy)} • ${stats.tbdCount} บูธ) | สำรองใช้ไป: ~${formatJpy(stats.tbdSpentJpy)}`,
+      `- งบยืนยันแล้ว (Confirmed): ${formatEventMoney(stats.confirmedJpy)} (${formatThb(stats.confirmedJpy)} • ${stats.confirmedCount} บูธ) | ใช้ไป: ${formatEventMoney(stats.confirmedSpentJpy)} | เหลืองบจริง: ${formatEventMoney(stats.confirmedRemainingJpy)}`,
+      `- งบสำรองประมาณการ (Est. TBD): ~${formatEventMoney(stats.tbdJpy)} (${formatThb(stats.tbdJpy)} • ${stats.tbdCount} บูธ) | สำรองใช้ไป: ~${formatEventMoney(stats.tbdSpentJpy)}`,
       `- กำไรคาดการณ์ (Confirmed): +${formatThbDirect(stats.confirmedMarginTotalThb)} (เก็บแล้ว +${formatThbDirect(stats.confirmedMarginCollectedThb)}) | ประมาณการ TBD: ~+${formatThbDirect(stats.tbdMarginTotalThb)}`,
       `- กล่องในกระเป๋า (เก็บแล้ว): S=${stats.boxesCollected.S}, M=${stats.boxesCollected.M}, L=${stats.boxesCollected.L}`,
       ``,
       `✅ เก็บครบแล้ว (${collected.length}):`,
-      ...(collected.length ? collected.map((b) => `  - [${b.grade}] ${b.brand_en} (×${boothEffectiveQty(b)}, Box ${b.box_size}, ${isPriceConfirmed(b) ? formatJpy(boothEffectiveBudgetJpy(b)) : `TBD ~${formatJpy(boothEffectiveBudgetJpy(b))}`})`) : [`  - ยังไม่ได้เก็บ`]),
+      ...(collected.length ? collected.map((b) => `  - [${b.grade}] ${b.brand_en} (×${boothEffectiveQty(b)}, Box ${b.box_size}, ${isPriceConfirmed(b) ? formatEventMoney(boothEffectiveBudgetJpy(b)) : `TBD ~${formatEventMoney(boothEffectiveBudgetJpy(b))}`})`) : [`  - ยังไม่ได้เก็บ`]),
       ``,
       `🎯 ยังเหลือในแผน (${remaining.length}):`,
-      ...(remaining.length ? remaining.map((b) => `  - [${b.grade} | ${b.day}] ${b.brand_en} (${b.hall}/${b.booth_no}, ${b.buy_method}, ${isPriceConfirmed(b) ? formatJpy(boothEffectiveBudgetJpy(b)) + " จริง" : `TBD ~${formatJpy(boothEffectiveBudgetJpy(b))}`})`) : [`  - เก็บครบทุกบูธแล้ว!`]),
+      ...(remaining.length ? remaining.map((b) => `  - [${b.grade}${ev?.single_day ? "" : " | " + b.day}] ${b.brand_en} (${b.hall}/${b.booth_no}, ${b.buy_method}${b.lotto_cutoff ? ", Cutoff " + b.lotto_cutoff : ""}, ${isPriceConfirmed(b) ? formatEventMoney(boothEffectiveBudgetJpy(b)) + " จริง" : `TBD ~${formatEventMoney(boothEffectiveBudgetJpy(b))}`})`) : [`  - เก็บครบทุกบูธแล้ว!`]),
     ];
     copyToClipboard(lines.join("\n"), "📋 คัดลอกสรุปสถานะส่ง AI เรียบร้อย!");
   }
@@ -1380,6 +1509,74 @@
   function openModal(id) { document.getElementById(id)?.classList.remove("hidden"); }
   function closeModal(id) { document.getElementById(id)?.classList.add("hidden"); }
 
+  function renderDynamicFieldControls() {
+    const ev = state.currentEvent;
+    const cur = getEventCurrency();
+    const meta = getCurrencyMeta(cur);
+
+    // Sync FX rate input for current event currency
+    const savedFx = loadStorage(fxStorageKeyForCurrency(cur), null);
+    state.fxRate = savedFx && Number(savedFx) > 0 ? Number(savedFx) : Number(ev?.fx_rate_thb) || meta.defaultFx;
+    const fxLabel = document.getElementById("fx-rate-label");
+    const fxInput = document.getElementById("fx-rate-input");
+    if (fxLabel) fxLabel.textContent = `฿/${cur}:`;
+    if (fxInput) {
+      fxInput.step = meta.step;
+      fxInput.min = meta.min;
+      fxInput.max = meta.max;
+      fxInput.value = String(state.fxRate);
+    }
+
+    // Alt currency toggle (e.g., VND on USD events)
+    const altWrap = document.getElementById("alt-currency-toggle-wrap");
+    const altLbl = document.getElementById("alt-currency-toggle-label");
+    if (altWrap) {
+      const hasAlt = Boolean(ev?.alt_currency);
+      altWrap.classList.toggle("hidden", !hasAlt);
+      if (hasAlt && altLbl) altLbl.textContent = `แสดง ${ev.alt_currency.symbol}${ev.alt_currency.code}`;
+    }
+
+    // Show/hide Day filters on single-day events
+    const isSingle = Boolean(ev?.single_day);
+    document.getElementById("filter-day")?.classList.toggle("hidden", isSingle);
+    document.getElementById("phase2-day-filter")?.classList.toggle("hidden", isSingle);
+    document.getElementById("checklist-day-filter")?.classList.toggle("hidden", isSingle);
+
+    // Dynamic Buy Method filter chips in Field Ops
+    const methodEl = document.getElementById("checklist-method-filter");
+    if (methodEl) {
+      const methods = getEventBuyMethods();
+      methodEl.innerHTML = [
+        `<button class="chip ${state.checklistFilter.method === "ALL" ? "active" : ""}" data-value="ALL" type="button">ทุกวิธี</button>`,
+        ...methods.map(
+          (m) => `<button class="chip ${state.checklistFilter.method === m ? "active" : ""}" data-value="${escapeHtml(m)}" type="button">${escapeHtml(m)}</button>`
+        ),
+      ].join("");
+      bindChipGroup("checklist-method-filter", (v) => {
+        state.checklistFilter.method = v;
+        renderPhase3();
+      });
+    }
+
+    // Dynamic Wristband Playbook filter bar (only for random-draw VIP events like VIETSOFVI 2026)
+    const wbWrap = document.getElementById("checklist-wristband-wrap");
+    const wbEl = document.getElementById("checklist-wristband-filter");
+    const hasWb = Boolean(ev?.has_wristband_tiers && Array.isArray(ev.wristband_tiers) && ev.wristband_tiers.length);
+    if (wbWrap) wbWrap.classList.toggle("hidden", !hasWb);
+    if (hasWb && wbEl) {
+      wbEl.innerHTML = [
+        `<button class="chip ${state.checklistFilter.wristband === "ALL" ? "active" : ""}" data-value="ALL" type="button">ทุกคิว (1–200)</button>`,
+        ...ev.wristband_tiers.map(
+          (t) => `<button class="chip ${state.checklistFilter.wristband === t.id ? "active" : ""}" data-value="${escapeHtml(t.id)}" type="button">${escapeHtml(t.label)}</button>`
+        ),
+      ].join("");
+      bindChipGroup("checklist-wristband-filter", (v) => {
+        state.checklistFilter.wristband = v;
+        renderPhase3();
+      });
+    }
+  }
+
   async function loadEventData(eventId) {
     const events = state.eventsRegistry?.events || [];
     const ev = events.find((e) => e.id === eventId) || events[0];
@@ -1387,6 +1584,19 @@
 
     state.currentEvent = ev;
     saveStorage(STORAGE_KEYS.SELECTED_EVENT, ev.id);
+
+    // Sync both Event Selectors (Event Planner + Field Ops)
+    const selPlanner = document.getElementById("event-selector");
+    const selField = document.getElementById("field-event-selector");
+    if (selPlanner && selPlanner.value !== ev.id) selPlanner.value = ev.id;
+    if (selField && selField.value !== ev.id) selField.value = ev.id;
+
+    // Reset per-event filters safely
+    state.boothFilters.day = "ALL";
+    state.phase2Filters.day = "ALL";
+    state.checklistFilter.day = "ALL";
+    state.checklistFilter.method = "ALL";
+    state.checklistFilter.wristband = "ALL";
 
     state.eventTicketOverrides = loadStorage(STORAGE_KEYS.EVENT_TICKET_PREFIX + ev.id, {});
     state.boothEdits = loadStorage(STORAGE_KEYS.BOOTH_EDITS_PREFIX + ev.id, {});
@@ -1397,8 +1607,8 @@
       fetchDataFile(`${dir}/lotto_tracker.json`),
       fetchDataFile(`${dir}/booths.json`),
       fetchDataFile(`${dir}/milestones.json`, { optional: true }),
-      fetchDataFile(`${dir}/raw_dealers.json`, { optional: true }),
-      fetchDataFile(`${dir}/event_feed.json`, { optional: true }),
+      ev.has_raw_dealers === false ? Promise.resolve(null) : fetchDataFile(`${dir}/raw_dealers.json`, { optional: true }),
+      ev.has_event_feed === false ? Promise.resolve(null) : fetchDataFile(`${dir}/event_feed.json`, { optional: true }),
     ]);
 
     state.eventTicketsData = ticketsData;
@@ -1407,6 +1617,7 @@
     state.rawDealersMeta = rawDealers?.meta || null;
     state.eventFeedData = eventFeedData || { meta: {}, items: [] };
 
+    renderDynamicFieldControls();
     renderDashboardTab();
     renderEventBar();
     renderPhase1TicketsAndMilestones();
@@ -1437,13 +1648,14 @@
       renderBrandLottoZone();
 
       const sel = document.getElementById("event-selector");
+      const fieldSel = document.getElementById("field-event-selector");
       const saved = loadStorage(STORAGE_KEYS.SELECTED_EVENT, null);
       const targetId = saved && eventsRegistry.events.some((e) => e.id === saved) ? saved : eventsRegistry.default_event;
-      if (sel) {
-        sel.innerHTML = eventsRegistry.events
-          .map((e) => `<option value="${escapeHtml(e.id)}" ${e.id === targetId ? "selected" : ""}>${escapeHtml(e.short_name)} (${escapeHtml(e.status)})</option>`)
-          .join("");
-      }
+      const optionsHtml = eventsRegistry.events
+        .map((e) => `<option value="${escapeHtml(e.id)}" ${e.id === targetId ? "selected" : ""}>${escapeHtml(e.short_name)} (${escapeHtml(e.status)})</option>`)
+        .join("");
+      if (sel) sel.innerHTML = optionsHtml;
+      if (fieldSel) fieldSel.innerHTML = optionsHtml;
       await loadEventData(targetId);
     } catch (err) {
       console.error(err);
@@ -1492,6 +1704,7 @@
     else if (desktopMq.addListener) desktopMq.addListener(syncFieldKpiDrawer);
 
     document.getElementById("event-selector")?.addEventListener("change", (e) => loadEventData(e.target.value));
+    document.getElementById("field-event-selector")?.addEventListener("change", (e) => loadEventData(e.target.value));
     document.getElementById("refresh-btn")?.addEventListener("click", () => loadAllData().then(() => showToast("↻ โหลดข้อมูลล่าสุดเรียบร้อย")));
 
     // Modals
@@ -1544,6 +1757,12 @@
       });
     }
     document.getElementById("hide-collected-toggle")?.addEventListener("change", (e) => { state.checklistFilter.hideCollected = e.target.checked; renderPhase3(); });
+    document.getElementById("show-alt-currency-toggle")?.addEventListener("change", (e) => {
+      state.showAltCurrency = e.target.checked;
+      renderPhase1Watchlist();
+      renderPhase3();
+      renderPrintSheets();
+    });
     const fxInput = document.getElementById("fx-rate-input");
     if (fxInput) {
       fxInput.value = String(state.fxRate);
@@ -1551,7 +1770,7 @@
         const val = parseFloat(e.target.value);
         if (!Number.isNaN(val) && val > 0) {
           state.fxRate = val;
-          saveStorage(STORAGE_KEYS.FX_RATE, val);
+          saveStorage(fxStorageKeyForCurrency(getEventCurrency()), val);
           renderPhase3();
           renderPrintSheets();
         }

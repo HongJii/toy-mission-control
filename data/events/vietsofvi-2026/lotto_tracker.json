@@ -1,0 +1,46 @@
+{
+  "meta": {
+    "event_id": "vietsofvi-2026",
+    "event": "VIETSOFVI FESTIVAL 2026 (VSF)",
+    "event_dates": "2026-12-12",
+    "updated_at": "2026-11-29",
+    "source_url": "https://www.instagram.com/toyday.tz/",
+    "status_flow": [
+      "Watching",
+      "Open",
+      "Applied",
+      "Won",
+      "Claimed"
+    ]
+  },
+  "items": [
+    {
+      "id": "vsf2026-vip-tickets-x2",
+      "priority": "CRITICAL",
+      "brand_en": "VIP Ticket ×2 (ชำระเงินและยืนยันครบทั้ง 2 คนแล้ว)",
+      "brand_jp": "VIETSOFVI 2026 VIPパス (2名分・決済完了)",
+      "status": "Claimed",
+      "day": "SAT",
+      "open_date": "15 พ.ย. 2026 (จำกัด 200 ใบ — ชำระยืนยันแล้ว)",
+      "close_date": "วันงาน เสาร์ 12 ธ.ค. 2026 (VIP เข้าก่อน 11:00–12:00)",
+      "estimated_amount": 54,
+      "url": "https://www.instagram.com/toyday.tz/",
+      "last_verified": "2026-11-29",
+      "notes": "ราคา $54/ใบ (1,300,000 VND รวมค่าธรรมเนียม PayPal • ทีม 2 คน = $108) ได้สิทธิ์เข้าก่อน 1 ชม. (11:00–12:00), เสื้อ Exclusive 1 ตัว, สติกเกอร์ 1 แพ็ก, โปสเตอร์ 1 แผ่น และสายรัดข้อมือเลขคิวสุ่ม 1–200"
+    },
+    {
+      "id": "vsf2026-vip-wristband-draw",
+      "priority": "HIGH",
+      "brand_en": "VIP Check-in & Random Wristband Draw (1–200)",
+      "brand_jp": "VIP入場整理番号抽選 (1〜200番)",
+      "status": "Watching",
+      "day": "SAT",
+      "open_date": "เสาร์ 12 ธ.ค. 2026 (รอประกาศเวลาเปิดเช็กอินก่อน 11:00 น. จาก @toyday.tz)",
+      "close_date": "ก่อนเปิดประตู VIP เวลา 11:00 น.",
+      "estimated_amount": 0,
+      "url": "https://www.instagram.com/toyday.tz/",
+      "last_verified": "2026-11-29",
+      "notes": "แสดงอีเมลยืนยัน VIP หน้างานเพื่อจับฉลากเลขคิว 1–200 เขียนลงสายรัดข้อมือ (ทีม 2 คนจับ 2 สิทธิ์: โอกาสได้ Top 35 ~32%, Top 50 ~44%, Top 100 ~75%) — จับได้เลขไหนกดกรอง Wristband Playbook ในหน้า 📱 หน้างาน ทันที"
+    }
+  ]
+}
