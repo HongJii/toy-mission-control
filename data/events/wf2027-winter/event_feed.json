@@ -3,7 +3,7 @@
     "schema_version": 1,
     "event_id": "wf2027-winter",
     "event_name": "Wonder Festival 2027 [Winter]",
-    "last_collected_at": "2026-11-28T15:10:31Z",
+    "last_collected_at": "2026-11-28T16:48:26Z",
     "total_items": 0,
     "total_watchlist_items": 0,
     "recent_7d_count": 0,
@@ -19,7 +19,7 @@
         "scanned": 10,
         "matched": 0,
         "new_added": 0,
-        "checked_at": "2026-11-28T15:10:31Z"
+        "checked_at": "2026-11-28T16:48:26Z"
       },
       {
         "id": "hakaba-no-garou",
@@ -30,7 +30,7 @@
         "scanned": 10,
         "matched": 0,
         "new_added": 0,
-        "checked_at": "2026-11-28T15:10:31Z"
+        "checked_at": "2026-11-28T16:48:26Z"
       },
       {
         "id": "dengeki-hobby",
@@ -41,7 +41,7 @@
         "scanned": 10,
         "matched": 0,
         "new_added": 0,
-        "checked_at": "2026-11-28T15:10:31Z"
+        "checked_at": "2026-11-28T16:48:26Z"
       },
       {
         "id": "hobby-watch",
@@ -52,7 +52,7 @@
         "scanned": 20,
         "matched": 0,
         "new_added": 0,
-        "checked_at": "2026-11-28T15:10:31Z"
+        "checked_at": "2026-11-28T16:48:26Z"
       },
       {
         "id": "medicos-official",
@@ -63,7 +63,62 @@
         "scanned": 10,
         "matched": 0,
         "new_added": 0,
-        "checked_at": "2026-11-28T15:10:31Z"
+        "checked_at": "2026-11-28T16:48:26Z"
+      },
+      {
+        "id": "kaiyodo-official",
+        "name": "Kaiyodo (海洋堂)",
+        "url": "https://kaiyodo.co.jp/feed/",
+        "status": "OK",
+        "http_status": 200,
+        "scanned": 10,
+        "matched": 0,
+        "new_added": 0,
+        "checked_at": "2026-11-28T16:48:26Z"
+      },
+      {
+        "id": "tsuburaya-store",
+        "name": "Tsuburaya Store (ツブラヤストア)",
+        "url": "https://store.m-78.jp/blogs/news.atom",
+        "status": "OK",
+        "http_status": 200,
+        "scanned": 30,
+        "matched": 0,
+        "new_added": 0,
+        "checked_at": "2026-11-28T16:48:26Z"
+      },
+      {
+        "id": "tsuburaya-station",
+        "name": "Tsuburaya Station (m-78.jp)",
+        "url": "https://m-78.jp/feed/",
+        "status": "OK",
+        "http_status": 200,
+        "scanned": 20,
+        "matched": 0,
+        "new_added": 0,
+        "checked_at": "2026-11-28T16:48:26Z"
+      },
+      {
+        "id": "blokees-official",
+        "name": "BLOKEES Official",
+        "url": "https://blokees.com/blogs/news.atom",
+        "status": "OK",
+        "http_status": 200,
+        "scanned": 30,
+        "matched": 0,
+        "new_added": 0,
+        "checked_at": "2026-11-28T16:48:26Z"
+      },
+      {
+        "id": "yolopark-official",
+        "name": "YOLOPARK Official",
+        "url": "https://shop.yolopark.com/blogs/news.atom",
+        "status": "OK",
+        "http_status": 200,
+        "scanned": 16,
+        "matched": 0,
+        "new_added": 0,
+        "checked_at": "2026-11-28T16:48:26Z"
       }
     ]
   },

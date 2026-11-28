@@ -189,8 +189,11 @@ function parseFeedItems(xmlText, fallbackIso) {
     const title = stripTags(extractTag(block, ["title"]));
     let link = stripTags(extractTag(block, ["link"]));
     if (!link) {
-      const atomLink = block.match(/<link[^>]+href=["']([^"']+)["']/i);
-      if (atomLink) link = decodeXmlEntities(atomLink[1]);
+      const atomAltLink =
+        block.match(/<link[^>]+rel=["']alternate["'][^>]*href=["']([^"']+)["']/i) ||
+        block.match(/<link[^>]+href=["']([^"']+)["'][^>]*rel=["']alternate["']/i) ||
+        block.match(/<link[^>]+href=["']([^"']+)["']/i);
+      if (atomAltLink) link = decodeXmlEntities(atomAltLink[1]);
     }
     if (!link) {
       const rdfAbout = m[0].match(/rdf:about=["']([^"']+)["']/i);
@@ -199,7 +202,10 @@ function parseFeedItems(xmlText, fallbackIso) {
 
     const description = stripTags(extractTag(block, ["description", "summary"]));
     const contentEncoded = stripTags(extractTag(block, ["content:encoded", "content"]));
-    const categories = extractAllTags(block, "category");
+    const categories = [
+      ...extractAllTags(block, "category"),
+      ...[...block.matchAll(/<category[^>]+term=["']([^"']+)["']/gi)].map((cm) => decodeXmlEntities(cm[1]).trim()),
+    ].filter(Boolean);
     const rawDate = stripTags(extractTag(block, ["pubDate", "dc:date", "published", "updated"]));
 
     if (!title || !link) continue;
@@ -252,7 +258,9 @@ function buildWatchlistMatchers(booths) {
     if (b.id === "tamashii-nations") { terms.add("魂ネイション"); terms.add("tamashii"); }
     if (b.id === "kaiyodo-corp") { terms.add("海洋堂"); terms.add("kaiyodo"); }
     if (b.id === "hakaba-corp-sales" || b.id === "kaiju-smuggler") { terms.add("墓場の画廊"); }
-    if (b.id === "tsuburaya-store") { terms.add("ツブラヤ"); terms.add("円谷"); }
+    if (b.id === "tsuburaya-store") { terms.add("ツブラヤ"); terms.add("円谷"); terms.add("tsuburaya"); }
+    if (b.id === "blokees-corp") { terms.add("blokees"); terms.add("ブロッキーズ"); }
+    if (b.id === "yolopark-corp") { terms.add("yolopark"); terms.add("ヨロパーク"); }
     if (b.id === "gyaromi") { terms.add("ギャロミ"); terms.add("gyaromi"); }
     if (b.id === "one-up") { terms.add("one up"); terms.add("ワンアップ"); }
     if (b.id === "sunguts") { terms.add("サンガッツ"); terms.add("sunguts"); }
@@ -369,7 +377,11 @@ async function collectForEvent(ev, dryRun) {
         if (eventKwHits.length === 0) continue;
 
         matchedCount += 1;
-        const { matchedWatchlist, matchedDealers } = tagArticle(entry.full_text, watchlistMatchers, dealerIndex);
+        const { matchedWatchlist, matchedDealers } = tagArticle(
+          `${src.name} ${entry.full_text}`,
+          watchlistMatchers,
+          dealerIndex
+        );
 
         const prev = existingByUrl.get(entry.url);
         if (prev) {

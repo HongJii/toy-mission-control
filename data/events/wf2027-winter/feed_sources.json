@@ -7,6 +7,7 @@
   },
   "required_event_keywords": [
     "WF2027",
+    "WF 2027",
     "WF2027W",
     "WF2027冬",
     "ワンフェス2027",
@@ -52,6 +53,41 @@
       "name": "Medicos Entertainment",
       "category": "Corporate Official",
       "url": "https://www.medicos-e.net/feed/",
+      "enabled": true
+    },
+    {
+      "id": "kaiyodo-official",
+      "name": "Kaiyodo (海洋堂)",
+      "category": "Corporate Official",
+      "url": "https://kaiyodo.co.jp/feed/",
+      "enabled": true
+    },
+    {
+      "id": "tsuburaya-store",
+      "name": "Tsuburaya Store (ツブラヤストア)",
+      "category": "Corporate Official",
+      "url": "https://store.m-78.jp/blogs/news.atom",
+      "enabled": true
+    },
+    {
+      "id": "tsuburaya-station",
+      "name": "Tsuburaya Station (m-78.jp)",
+      "category": "Corporate Official",
+      "url": "https://m-78.jp/feed/",
+      "enabled": true
+    },
+    {
+      "id": "blokees-official",
+      "name": "BLOKEES Official",
+      "category": "Corporate Official",
+      "url": "https://blokees.com/blogs/news.atom",
+      "enabled": true
+    },
+    {
+      "id": "yolopark-official",
+      "name": "YOLOPARK Official",
+      "category": "Corporate Official",
+      "url": "https://shop.yolopark.com/blogs/news.atom",
       "enabled": true
     }
   ]

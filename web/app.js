@@ -474,7 +474,7 @@
     if (metaEl) {
       metaEl.textContent = lastCol
         ? `กวาดล่าสุด ${formatBangkokTime(lastCol, true)} • สะสมทั้งหมด ${items.length} ชิ้น (ตรง Watchlist ${totalWl} ชิ้น)`
-        : "กวาดวันละ 2 รอบ (09:00 / 21:00 JST) จาก 5 RSS หลัก • กรองเฉพาะข่าว WF2027";
+        : "กวาดวันละ 2 รอบ (09:00 / 21:00 JST) จาก RSS/Atom ฟีดหลัก • กรองเฉพาะข่าว WF2027";
     }
     if (badgeEl) {
       badgeEl.textContent = `+${recent7d.length} ชิ้น (7 วัน)`;
