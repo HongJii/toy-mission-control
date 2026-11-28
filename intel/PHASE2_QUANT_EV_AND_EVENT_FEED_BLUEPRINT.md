@@ -1,7 +1,8 @@
 # Phase 2 Blueprint — Quant EV Formula, Multi-SKU Booths & Decoupled Event Feed Bot
 
 > บันทึกสถาปัตยกรรมขั้นสูงสำหรับ **Reseller Mission Control** (ออกแบบร่วมกันวันที่ 2026-11-28)  
-> ครอบคลุม 4 แกนหลัก: (1) สูตร EV รวมโอกาสได้ของ + ความต่อเนื่องเส้นทาง, (2) โมเดล Multi-SKU ต่อบูธ, (3) สถาปัตยกรรม Bot #2 แยกจาก Bot #1, (4) แหล่ง RSS/Feed ญี่ปุ่นจริงที่ทดสอบแล้วผ่าน HTTP 200 แบบ 0 Token
+> ครอบคลุม 4 แกนหลัก: (1) สูตร EV รวมโอกาสได้ของ + ความต่อเนื่องเส้นทาง, (2) โมเดล Multi-SKU ต่อบูธ, (3) สถาปัตยกรรม Bot #2 แยกจาก Bot #1, (4) แหล่ง RSS/Feed ญี่ปุ่นจริงที่ทดสอบแล้วผ่าน HTTP 200 แบบ 0 Token  
+> **กฎการตัดเกรด & เงื่อนไขคำนวณ EV ฉบับล็อกสเปก (Phase 2):** ดูเพิ่มเติมที่ [REGRADING_SPEC_AND_CONDITIONS.md](./REGRADING_SPEC_AND_CONDITIONS.md) *(ห้ามใช้ Grade เป็นตัวคูณในสูตร EV — ใช้ Raw Variables และ `price_status: "confirmed"` เท่านั้น)*
 
 ---
 
