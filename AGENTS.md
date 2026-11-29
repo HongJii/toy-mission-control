@@ -86,4 +86,6 @@
   - **Event-Scoped Views (`🗓️ Event Planner`, `📱 หน้างาน`, Bot #2):** แสดงและบันทึกข้อมูลเฉพาะงานที่เลือก (`state.currentEvent`) เท่านั้น
 - **PDCA Release Gate:** ทุกการแก้โค้ดในอนาคตต้องผ่าน **`node watcher/verify_system.mjs`** (รันอัตโนมัติใน `deploy-web.yml` — บล็อก Deploy ทันทีหากไม่ผ่าน + ยิง Discord แจ้งเตือนเมื่อ Deploy พัง) และหากเจอบั๊กใหม่ต้องเพิ่ม Test Case กันเกิดซ้ำทุกครั้ง
 - **PDCA Visual Check (Teaser / Product Intel):** ทุกครั้งที่ตรวจ Teaser ค่ายใหม่ต้องเปิดดู **รูปจริงทุกสไลด์** + เช็ก **ชื่อคอลแลป / ราคาตลาดรอง / ขนาดกล่อง (`Box S/M/L`)** ก่อนสรุปเกรดเสมอ (ห้ามสรุปจากคำบรรยายย่อเพียงอย่างเดียว)
-- **Backlog `v13` (หลังกลับจากเวียดนาม 13 ธ.ค.):** เพิ่ม **3-State Field Status (`Pending / Collected / Missed-Skipped`)** บนหน้า `📱 หน้างาน` (ควบคู่กับ Discovery Trigger + Post-Trip Ledger)
+- **Backlog `v13` (หลังกลับจากเวียดนาม 13 ธ.ค. — เตรียมใช้เต็มรูปแบบใน WF2027):**
+  - **3-State Field Status:** เพิ่มสถานะ **`Pending / Collected / Missed-Skipped`** บนหน้า `📱 หน้างาน` (ควบคู่กับ Discovery Trigger + Post-Trip Ledger)
+  - **Parent–Child Data Model (`Booth → SKUs` Architecture):** แยกชั้นแม่ (**`Booth`**: เลขบูธ, กติกาคิว/Lotto, เวลา `lotto_cutoff`) และชั้นลูก (**`Items / SKUs`**: คัดเกรด `S/A/B`, ราคา `Confirmed/TBD`, ขนาดกล่อง `Box S/M/L`, โควต้า, และสถานะ 3-State `Pending / Collected / Missed-Skipped` แยกรายชิ้น) โดยให้เกรดและงบรวมของบูธคำนวณอัตโนมัติจาก SKU ที่เลือก เพื่อรองรับกรณี 1 บูธมีหลายเกรดปนกันหรือซื้อได้เพียงบางชิ้นหน้างาน
