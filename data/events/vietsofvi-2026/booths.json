@@ -63,7 +63,7 @@
       "collected": false,
       "url": "https://www.instagram.com/headlockstudio/",
       "last_verified": "2026-11-29",
-      "notes": "ตัวหลักคู่บุญ! ปล่อย Teaser แล้ว (28 พ.ย.): Lil Frankie สีฟ้า-ขาวถือหนังสือ HOW TO FLY และมีรุ่นอื่นในงานอีก • สภาพคล่องสูงสุดทั้งไทย/ญี่ปุ่น/จีน • เป้าบังคับวิ่งสายสองถ้าแยกจาก IZUMONSTER หรือเก็บคู่ใน Tier 1–2"
+      "notes": "ตัวหลักคู่บุญ! ปล่อย Teaser แล้ว (28 พ.ย.): Headlock Studio × Knuckle — Baba (The Midnight Mischief Bat) สีน้ำเงิน-ขาวถือหนังสือ HOW TO FLY (Box S พกง่าย, ตลาดรอง $500–$600+ / ¥70,000–¥90,000+ — เก็บถุง+Header Card ให้กริบ) • เป้าบังคับวิ่ง Tier 1 คู่กับ IZUMONSTER"
     },
     {
       "id": "vsf-punk-drunkers",
@@ -122,26 +122,26 @@
       "brand_en": "KAIJU ONE (壹工房)",
       "brand_jp": "KAIJU ONE 壹工房 (@kaiju_one • Hong Kong)",
       "category": "Sofubi",
-      "grade": "B",
-      "deadstock_risk": "Med",
-      "plan_status": "draft",
-      "win_chance": "High",
+      "grade": "A",
+      "deadstock_risk": "Low",
+      "plan_status": "confirmed",
+      "win_chance": "Med",
       "day": "SAT",
       "hall": "Main Hall",
       "booth_no": "TBD",
       "buy_method": "TBD",
       "lotto_cutoff": "TBD",
-      "wristband_tiers": ["T2", "T3"],
+      "wristband_tiers": ["T1", "T2", "T3"],
       "price_status": "tbd",
       "price_amount": null,
-      "est_budget_amount": 150,
-      "est_margin_thb": 2800,
+      "est_budget_amount": 450,
+      "est_margin_thb": 8500,
       "box_size": "M",
       "qty_limit_per_person": 1,
       "collected": false,
       "url": "https://www.instagram.com/kaiju_one/",
       "last_verified": "2026-11-29",
-      "notes": "เกรด B (SKU-Dependent): ค่ายฮ่องกงสายไคจู — เลือกเก็บเฉพาะตัว Anchor คาแรกเตอร์หลักหรือสี Event Exclusive จำนวนน้อยจริงเท่านั้น ระวังตัวสีทั่วไปติดมือ"
+      "notes": "อัปเกรดเป็น Grade A (Triple-Anchor Basket, เผื่องบสำรอง $450/คน เก็บคู่ 2 ตัวหลัก): #1 Kaiju One × DEHARA Yukinori — Devilman (Satoshi, ลิขสิทธิ์ Go Nagai, หน้างาน ~$270–$310 / ตลาดรอง $350–$600+, สีพิเศษ $1,000+), #2 MechaGodzilla (Showa • ลิขสิทธิ์ GODZILLA Toho), #3 Kamen Rider Black (ตัวมังกรเขียวดูหน้างาน)"
     },
     {
       "id": "vsf-quiccs",
@@ -160,14 +160,14 @@
       "wristband_tiers": ["T2", "T3"],
       "price_status": "tbd",
       "price_amount": null,
-      "est_budget_amount": 120,
+      "est_budget_amount": 160,
       "est_margin_thb": 2200,
       "box_size": "M",
       "qty_limit_per_person": 1,
       "collected": false,
       "url": "https://www.instagram.com/quiccs/",
       "last_verified": "2026-11-29",
-      "notes": "เกรด B (SKU-Dependent — ลดจาก A กันติดมือ): ปล่อย Teaser แล้ว (28 พ.ย.) เป็น Skull TEQ63 และ Nissan NISMO x TEQ63 — เก็บเฉพาะรุ่น Run น้อยจริงที่ขายเฉพาะงานนี้เท่านั้น ห้ามเหมาตัว Mass ที่หาซื้อออนไลน์ได้"
+      "notes": "เกรด B (SKU-Dependent): Teaser 2 รุ่น — (1) BANCHO TEQ63 (9\" Japanese Sofubi × Devil Toys, หน้างาน ~$160, ปกติ Run ~99 ตัว — เก็บเฉพาะสี Exclusive Run น้อย) และ (2) Nissan Z NISMO TEQ23 — ⚠️ ห้ามหิ้วกล่องชุดใหญ่ 12\" (Box L ยักษ์กินกระเป๋า) ให้เล็งเฉพาะตัวแยก 6\" (70 ตัว) หรือ 3\" (70 ตัว) เท่านั้น"
     },
     {
       "id": "vsf-gent-toys",

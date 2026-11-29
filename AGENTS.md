@@ -85,3 +85,5 @@
   - **Global Views (`📊 ภาพรวม Dashboard`, `🎯 Brand Lotto`, Bot #1):** ต้องรวมข้อมูลจาก **ทุกงานที่ `status === "ACTIVE"` เสมอ** (ไม่ขึ้นกับงานที่เลือกใน `Event Planner` / `📱 หน้างาน`), กรองตัด Milestone ที่เลยวันจริงแล้วอัตโนมัติ (`>= วันนี้`), และเช็ก `has_event_feed !== false` ก่อนดึงฟีดเพื่อไม่ให้เกิด 404
   - **Event-Scoped Views (`🗓️ Event Planner`, `📱 หน้างาน`, Bot #2):** แสดงและบันทึกข้อมูลเฉพาะงานที่เลือก (`state.currentEvent`) เท่านั้น
 - **PDCA Release Gate:** ทุกการแก้โค้ดในอนาคตต้องผ่าน **`node watcher/verify_system.mjs`** (รันอัตโนมัติใน `deploy-web.yml` — บล็อก Deploy ทันทีหากไม่ผ่าน + ยิง Discord แจ้งเตือนเมื่อ Deploy พัง) และหากเจอบั๊กใหม่ต้องเพิ่ม Test Case กันเกิดซ้ำทุกครั้ง
+- **PDCA Visual Check (Teaser / Product Intel):** ทุกครั้งที่ตรวจ Teaser ค่ายใหม่ต้องเปิดดู **รูปจริงทุกสไลด์** + เช็ก **ชื่อคอลแลป / ราคาตลาดรอง / ขนาดกล่อง (`Box S/M/L`)** ก่อนสรุปเกรดเสมอ (ห้ามสรุปจากคำบรรยายย่อเพียงอย่างเดียว)
+- **Backlog `v13` (หลังกลับจากเวียดนาม 13 ธ.ค.):** เพิ่ม **3-State Field Status (`Pending / Collected / Missed-Skipped`)** บนหน้า `📱 หน้างาน` (ควบคู่กับ Discovery Trigger + Post-Trip Ledger)
