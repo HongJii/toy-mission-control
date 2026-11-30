@@ -8,7 +8,7 @@
     "event_dates": {
       "SAT": "เสาร์ 12 ธ.ค. 2026 (VIP 11:00–12:00 / General 12:00–18:00)"
     },
-    "updated_at": "2026-11-29",
+    "updated_at": "2026-11-30",
     "source_note": "15 ศิลปิน/แบรนด์ทางการจากโพสต์ @toyday.tz (VIETSOFVI FESTIVAL 2026) — คัดเกรดสำหรับตลาดเมก้าสะพานเหล็ก (Manual JSON ล้วน ไม่ใช้ Watcher Bot)",
     "price_note": "ทุกบูธตั้ง price_status: tbd ไว้ก่อนจนกว่าค่ายจะประกาศราคาขายจริงในงาน (ฐานสกุลเงิน USD)"
   },
@@ -174,26 +174,26 @@
       "brand_en": "GENT TOYS",
       "brand_jp": "GENT TOYS (@gent_japan • Nagoya, Japan)",
       "category": "Sofubi",
-      "grade": "B",
-      "deadstock_risk": "Med",
-      "plan_status": "draft",
-      "win_chance": "High",
+      "grade": "A",
+      "deadstock_risk": "Low",
+      "plan_status": "confirmed",
+      "win_chance": "Med",
       "day": "SAT",
       "hall": "Main Hall",
       "booth_no": "TBD",
       "buy_method": "TBD",
       "lotto_cutoff": "TBD",
-      "wristband_tiers": ["T2", "T3"],
+      "wristband_tiers": ["T1", "T2", "T3"],
       "price_status": "tbd",
       "price_amount": null,
-      "est_budget_amount": 140,
-      "est_margin_thb": 2500,
+      "est_budget_amount": 220,
+      "est_margin_thb": 6000,
       "box_size": "S",
       "qty_limit_per_person": 1,
       "collected": false,
       "url": "https://www.instagram.com/gent_japan/",
-      "last_verified": "2026-11-29",
-      "notes": "เกรด B (SKU-Dependent): ก๊วน Nagoya สายเดียวกับ Headlock Studio — เก็บเฉพาะตัวสีพิเศษ/คอลแลปที่ตรงกระแสหรือมีจำนวน Run น้อย"
+      "last_verified": "2026-11-30",
+      "notes": "อัปเกรดเป็น Grade A! Teaser 30 พ.ย. (กระแสแรงสุด 255 Likes/2 ชม.): GENT TOYS × AppleTrap — DEADMAN (โครงกระดูกสีขาวขุ่น/GID พ่นสเปรย์ทอง-ม่วง-แดง รุ่นตัวใหญ่ Indie Sofubi Box S–M พกง่าย • ตลาดรองญี่ปุ่น/ฮ่องกง ¥40,000–¥100,000+ / $260–$660+)"
     },
     {
       "id": "vsf-ghost-pearls",
@@ -244,8 +244,8 @@
       "qty_limit_per_person": 1,
       "collected": false,
       "url": "https://www.instagram.com/jsm_sofubi/",
-      "last_verified": "2026-11-29",
-      "notes": "Skip / Watch: ค่าย Indie ใหม่ (ตั้งปี 2023) สาย Kaiju/Yokai — ฐานลูกค้าในไทยยังแคบ เสี่ยงติดมือสูง ไม่แลกคิว VIP"
+      "last_verified": "2026-11-30",
+      "notes": "Skip / Watch: Teaser 30 พ.ย. 2 รุ่น (ไคจูเขียวโปร่งแสง/GID อกคริสตัล + ปีศาจจิ๋วหัวม่วงอก X) ราคาตลาดรองญี่ปุ่น ~$95–$185 แต่ฐานลูกค้าไทยยังแคบ — ห้ามแลกเวลา VIP (ซื้อติดมือเฉพาะช่วงบ่ายถ้าไคจูเขียวเหลือราคาถูก ≤ $60–$80)"
     },
     {
       "id": "vsf-ma-no-te",
@@ -348,8 +348,8 @@
       "qty_limit_per_person": 1,
       "collected": false,
       "url": "https://www.instagram.com/dianpo2026/",
-      "last_verified": "2026-11-29",
-      "notes": "Skip / Watch: ค่ายไต้หวันสายวัฒนธรรมศาลเจ้า — ตลาดรองเฉพาะกลุ่มในไทย เดินดูท้ายงานเท่านั้น"
+      "last_verified": "2026-11-30",
+      "notes": "Skip 100%: Teaser 29 พ.ย. เป็นหุ่นเทพเจ้าศาลเจ้าไต้หวันงานสีเนื้อไม่ลงสี (Blank Unpainted) ถือดาบใส — แบรนด์ใหม่ปี 2026 ยังไม่มีฐานตลาดรองทั้งไต้หวัน/ญี่ปุ่น/ไทย เสี่ยงติดมือสูงมาก"
     },
     {
       "id": "vsf-mitsume-toy",
