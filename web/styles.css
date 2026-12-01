@@ -203,7 +203,69 @@ code { font-family: "JetBrains Mono", monospace; font-size: 0.85em; background: 
   gap: 12px;
 }
 
-/* Compact Upcoming Events & RADAR Calendar */
+/* Collapsible Upcoming Events & RADAR Calendar */
+.dash-calendar-details {
+  padding: 0;
+  overflow: hidden;
+}
+
+.dash-calendar-summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  padding: 13px 16px;
+  user-select: none;
+}
+
+.dash-calendar-summary::-webkit-details-marker {
+  display: none;
+}
+
+.dash-calendar-summary:hover {
+  background: rgba(148, 163, 184, 0.06);
+}
+
+.dash-calendar-summary-left {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1 1 220px;
+}
+
+.dash-calendar-summary-left h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.dash-calendar-summary-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.dash-calendar-chevron {
+  display: inline-block;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  transition: transform 0.18s ease;
+}
+
+.dash-calendar-details[open] .dash-calendar-chevron {
+  transform: rotate(180deg);
+}
+
+.dash-calendar-body {
+  padding: 0 16px 14px;
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+
 .dash-calendar-list {
   display: flex;
   flex-direction: column;

@@ -61,6 +61,8 @@
       "team_size": 2,
       "single_day": false,
       "has_wristband_tiers": false,
+      "has_raw_dealers": false,
+      "has_event_feed": false,
       "buy_methods": ["Pre-Lotto", "Queue", "Walk-in"],
       "data_dir": "events/wf2027-summer",
       "notes": "โครงสร้างเตรียมพร้อมสำหรับงานถัดไป — คัดลอกและอัปเดตไฟล์ใน data/events/wf2027-summer/ เมื่อมีประกาศทางการ"

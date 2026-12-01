@@ -616,6 +616,17 @@
 
     rows.sort((a, b) => a.start_date.localeCompare(b.start_date));
     if (countEl) countEl.textContent = `${rows.length} งาน`;
+    const nextHintEl = document.getElementById("dash-calendar-next-hint");
+    if (nextHintEl) {
+      if (rows.length === 0) {
+        nextHintEl.textContent = "ยังไม่มีอีเวนต์ที่กำลังจะมาถึง";
+      } else {
+        const first = rows[0];
+        const firstLeft = first.start_date !== "9999-12-31" ? daysUntil(first.start_date) : null;
+        const leftStr = firstLeft === null ? "" : firstLeft <= 0 ? " (วันนี้!)" : ` (อีก ${firstLeft} วัน)`;
+        nextHintEl.textContent = `ถัดไป: ${first.short_name}${leftStr} • คลิกเพื่อกางดูทั้งหมด`;
+      }
+    }
 
     if (rows.length === 0) {
       listEl.innerHTML = `<div class="empty-state">ยังไม่มีอีเวนต์ที่กำลังจะมาถึง</div>`;
@@ -982,8 +993,8 @@
     if (cdEl) {
       if (!ev.start_iso) cdEl.textContent = ev.dates || "TBD";
       else {
-        const diff = new Date(ev.start_iso).getTime() - Date.now();
-        cdEl.textContent = diff <= 0 ? `🔥 LIVE!` : `อีก ${Math.ceil(diff / 86400000)} วัน`;
+        const dLeft = daysUntil(String(ev.start_iso).slice(0, 10));
+        cdEl.textContent = dLeft === null ? ev.dates || "TBD" : dLeft <= 0 ? `🔥 LIVE!` : `อีก ${dLeft} วัน`;
       }
     }
   }
@@ -2371,7 +2382,16 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     updateNetworkPill();
-    if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
+    if ("serviceWorker" in navigator) {
+      const hadController = Boolean(navigator.serviceWorker.controller);
+      let swReloading = false;
+      navigator.serviceWorker.addEventListener("controllerchange", () => {
+        if (!hadController || swReloading) return;
+        swReloading = true;
+        window.location.reload();
+      });
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
     initEvents();
     loadAllData();
   });

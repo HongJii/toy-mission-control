@@ -16,7 +16,7 @@
 ## 2. Technical, Security & Multi-Event Rules
 - **Tech Stack:** **Zero-Dependency Node.js ล้วน** (ห้ามลง npm packages / Python / CLI เพิ่มลง Drive C โดยไม่ขออนุญาตก่อน; Windows PowerShell 5.1 ใช้ `;` แทน `&&`)
 - **Security (Public Repo):** **0 Secret Leak** เด็ดขาด — Discord Webhook URLs (`DISCORD_WEBHOOK_URL`, `DISCORD_EVENT_WEBHOOK_URL`) เก็บใน GitHub Repository Secrets เท่านั้น ห้ามลงไฟล์หรือ commit
-- **PWA Cache Busting:** ทุกครั้งที่แก้ `web/` (`index.html`, `styles.css`, `app.js`) ต้อง bump `CACHE_VERSION` ใน `web/sw.js` (ปัจจุบัน: `reseller-mc-v13` — **Pragmatic Freeze: แก้ได้เฉพาะฟีเจอร์/ข้อมูลที่จำเป็นและคุ้มค่าต่อการตัดสินใจจริง พร้อมผ่าน `verify_system.mjs` ทุกครั้ง**)
+- **PWA Cache Busting:** ทุกครั้งที่แก้ `web/` (`index.html`, `styles.css`, `app.js`) ต้อง bump `CACHE_VERSION` ใน `web/sw.js` (ปัจจุบัน: `reseller-mc-v14` — **Pragmatic Freeze: แก้ได้เฉพาะฟีเจอร์/ข้อมูลที่จำเป็นและคุ้มค่าต่อการตัดสินใจจริง พร้อมผ่าน `verify_system.mjs` และตรวจหน้าเว็บจริงหลัง Deploy ทุกครั้ง**)
 - **Multi-Event Modularity:** แยกข้อมูลแต่ละงานไว้ใน `data/events/<event-id>/` และลงทะเบียนใน `data/events.json` — **ห้าม Hardcode ชื่อหรือกติกาของ WF2027 ลงใน Core Engine** เพื่อให้เพิ่มงานใหม่ (เช่น **ทริปเวียดนาม 10 ธ.ค. 2026**) ได้โดยไม่กระทบ WF2027
 
 ---
@@ -43,7 +43,7 @@
 ---
 
 ## 5. Current Status & Upcoming Milestones
-- **System Status:** **Pragmatic Freeze (Value-First) at `v13`** (`web/sw.js` `reseller-mc-v13`, Compact Upcoming Events & RADAR Calendar + Global Dashboard Aggregation + Automated CI Gate `verify_system.mjs` + Discord Deploy Failure Alert + Multi-Currency + Wristband Playbook + Mobile Quick Edit + 2-Phone Plan Sync `TMC1:`) — ชะลอเฉพาะงานรื้อโครงสร้างใหญ่ แต่ **อนุญาตให้เพิ่มฟีเจอร์เล็ก-กลางที่มีมูลค่าสูงต่อการตัดสินใจก่อนบินได้ทันที** (ต้อง bump `CACHE_VERSION` + ผ่าน `verify_system.mjs`)
+- **System Status:** **Pragmatic Freeze (Value-First) at `v14`** (`web/sw.js` `reseller-mc-v14`, Collapsible Upcoming Events & RADAR Dropdown + SW Auto-Reload + Global Dashboard Aggregation + Automated CI Gate `verify_system.mjs` + Discord Deploy Failure Alert + Multi-Currency + Wristband Playbook + Mobile Quick Edit + 2-Phone Plan Sync `TMC1:`) — ชะลอเฉพาะงานรื้อโครงสร้างใหญ่ แต่ **อนุญาตให้เพิ่มฟีเจอร์เล็ก-กลางที่มีมูลค่าสูงต่อการตัดสินใจก่อนบินได้ทันที** (ต้อง bump `CACHE_VERSION` + ผ่าน `verify_system.mjs` + ตรวจ Browser QA จริงหลัง Deploy)
   - `wf2027-winter`: **Phase 1 Frozen** (`86b037b` / ข้อมูลไม่ถูกแตะต้อง)
   - `vietsofvi-2026`: **COMMITTED** (`data/events/vietsofvi-2026/` Manual JSON 15 บูธ — ระหว่างนี้อัปเดตเฉพาะข้อมูลราคา/กติกาลง `booths.json` หรือแก้ด่วนบนมือถือ + ซิงก์ `TMC1:` เท่านั้น)
 - **Upcoming Timeline:**
@@ -86,7 +86,10 @@
 - **Scope Contract (ห้ามผสมข้ามชั้น):**
   - **Global Views (`📊 ภาพรวม Dashboard`, `🎯 Brand Lotto`, Bot #1):** ต้องรวมข้อมูลจาก **ทุกงานที่ `status === "ACTIVE"` เสมอ** (ไม่ขึ้นกับงานที่เลือกใน `Event Planner` / `📱 หน้างาน`), กรองตัด Milestone ที่เลยวันจริงแล้วอัตโนมัติ (`>= วันนี้`), และเช็ก `has_event_feed !== false` ก่อนดึงฟีดเพื่อไม่ให้เกิด 404
   - **Event-Scoped Views (`🗓️ Event Planner`, `📱 หน้างาน`, Bot #2):** แสดงและบันทึกข้อมูลเฉพาะงานที่เลือก (`state.currentEvent`) เท่านั้น
-- **PDCA Release Gate:** ทุกการแก้โค้ดในอนาคตต้องผ่าน **`node watcher/verify_system.mjs`** (รันอัตโนมัติใน `deploy-web.yml` — บล็อก Deploy ทันทีหากไม่ผ่าน + ยิง Discord แจ้งเตือนเมื่อ Deploy พัง) และหากเจอบั๊กใหม่ต้องเพิ่ม Test Case กันเกิดซ้ำทุกครั้ง
+- **PDCA Release Gate & Mandatory Live Browser QA:**
+  - ทุกการแก้โค้ดต้องผ่าน **`node watcher/verify_system.mjs`** (รันอัตโนมัติใน `deploy-web.yml` — บล็อก Deploy ทันทีหากไม่ผ่าน + ยิง Discord แจ้งเตือนเมื่อ Deploy พัง) และหากเจอบั๊กใหม่ต้องเพิ่ม Test Case กันเกิดซ้ำทุกครั้ง
+  - **ห้ามจบงาน `web/` ด้วยแค่ `verify_system.mjs` อย่างเดียว:** ทุกครั้งที่แก้ไฟล์ใน `web/` และ Push ขึ้น GitHub Pages **บังคับเปิด Browser Subagent ตรวจหน้าเว็บ Production จริง (`Desktop 1280px` + `Mobile 390px`)** หลัง Deploy เสมอ (เช็ก Console 0 errors, Network 0 404s, Layout/Overflow และทดลองกดปุ่มจริง)
+  - **Separate QA / Red-Team Conversation (สำหรับงานใหญ่):** เมื่อเข้าสู่ **งานรื้อสถาปัตยกรรม/โค้ดใหญ่** (เช่น `WF2027 Phase 2 EV Math`, รื้อ `Booth → SKUs` Parent–Child, หรือแก้ Core/UI หลายไฟล์พร้อมกัน) **บังคับแจ้งแนะนำผู้ใช้ให้เปิดอีก Conversation แยกต่างหาก (ใช้โมเดลระดับสูง High/Pro)** เพื่อทำหน้าที่เป็น **QA / Red Team** ตรวจโค้ดและกดเทสต์หน้าเว็บจริงแบบไม่มีอคติจากแชทที่เขียนโค้ดเสมอ
 - **PDCA Visual & Fact-Check Rule (ห้ามเดาจากความจำเด็ดขาด):**
   - **Teaser / Product Intel:** ทุกครั้งที่ตรวจ Teaser ค่ายใหม่ต้องเปิดดู **รูปจริงทุกสไลด์** + สืบ **ชื่อรุ่น / คอลแลป / ราคาตลาดรอง / ขนาดกล่อง (`Box S/M/L`)** ก่อนสรุปเกรดเสมอ
   - **Event / Ticket / Organizer Evaluation:** ห้ามประเมินความใหญ่ ความคุ้มค่า หรือแนะนำ `GO / SKIP` อีเวนต์ใด ๆ จากความจำหรือชื่อเมืองเด็ดขาด — **บังคับค้นข้อมูลจริง (`search_web`) ครบทุกงาน** (ผู้จัด, สเกลจำนวนบูธ, ค่ายดังที่เคยออก, ระบบบัตร/VIP/วันเปิดขาย, สถานที่/การเดินทาง) ก่อนสรุปตารางและฟันธงเสมอ

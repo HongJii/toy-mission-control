@@ -125,17 +125,23 @@
           </div>
         </section>
 
-        <!-- Compact Upcoming Events & RADAR Calendar -->
-        <section class="card dash-card" id="dash-calendar-card">
-          <div class="section-header">
-            <div>
+        <!-- Collapsible Upcoming Events & RADAR Calendar (Collapsed by default to save space) -->
+        <details class="card dash-card dash-calendar-details" id="dash-calendar-card">
+          <summary class="dash-calendar-summary">
+            <div class="dash-calendar-summary-left">
               <h2>📅 ปฏิทินอีเวนต์ที่กำลังจะถึง (Upcoming &amp; RADAR)</h2>
-              <p class="muted small">รวมงานที่ไปจริง (COMMITTED) และงานที่เล็งไว้ (RADAR) เรียงตามวัน • ซ่อนงานที่ผ่านแล้วอัตโนมัติ</p>
+              <span class="muted small" id="dash-calendar-next-hint">คลิกเพื่อดูตารางงานทั้งหมด</span>
             </div>
-            <span class="badge badge-neutral" id="dash-calendar-count">0 งาน</span>
+            <div class="dash-calendar-summary-right">
+              <span class="badge badge-neutral" id="dash-calendar-count">0 งาน</span>
+              <span class="dash-calendar-chevron" aria-hidden="true">▾</span>
+            </div>
+          </summary>
+          <div class="dash-calendar-body">
+            <p class="muted small" style="margin:0 0 10px;">รวมงานที่ไปจริง (COMMITTED) และงานที่เล็งไว้ (RADAR) เรียงตามวัน • ซ่อนงานที่ผ่านแล้วอัตโนมัติ</p>
+            <div class="dash-calendar-list" id="dash-calendar-list"></div>
           </div>
-          <div class="dash-calendar-list" id="dash-calendar-list"></div>
-        </section>
+        </details>
 
         <section class="card dash-card">
           <div class="section-header">
