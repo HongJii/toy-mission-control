@@ -501,6 +501,9 @@
     // Box 2.5: Global Event Feed Bot #2 Summary (Across ALL ACTIVE events with has_event_feed !== false)
     renderDashboardEventFeed();
 
+    // Box 2.75: Compact Upcoming Events & RADAR Calendar (Chronological, auto-hides past events)
+    renderDashboardUpcomingEvents();
+
     // Box 3: Global Next Up Milestones — Nearest 3 across ALL ACTIVE events (Auto-Expire past event_date < today)
     const todayYmd = todayBangkokYmd();
     const allUpcoming = [];
@@ -567,6 +570,113 @@
         });
       }
     }
+  }
+
+  function renderDashboardUpcomingEvents() {
+    const listEl = document.getElementById("dash-calendar-list");
+    const countEl = document.getElementById("dash-calendar-count");
+    if (!listEl) return;
+
+    const todayYmd = todayBangkokYmd();
+    const rows = [];
+
+    for (const ev of state.eventsRegistry?.events || []) {
+      const startYmd = String(ev.start_iso || "").slice(0, 10);
+      if (startYmd && startYmd < todayYmd) continue;
+      rows.push({
+        id: ev.id,
+        kind: ev.status === "ACTIVE" ? "COMMITTED" : "PLANNED",
+        priority: ev.status === "ACTIVE" ? "ACTIVE" : "PLANNED",
+        short_name: ev.short_name || ev.name,
+        dates: ev.dates || startYmd,
+        start_date: startYmd || "9999-12-31",
+        location: ev.venue || "",
+        note: "",
+        anchors: [],
+        url: "",
+      });
+    }
+
+    for (const r of state.eventsRegistry?.radar_events || []) {
+      const endYmd = String(r.end_date || r.start_date || "").slice(0, 10);
+      if (endYmd && endYmd < todayYmd) continue;
+      rows.push({
+        id: r.id,
+        kind: "RADAR",
+        priority: r.priority || "HIGH",
+        short_name: r.short_name || r.name,
+        dates: r.dates || r.start_date,
+        start_date: String(r.start_date || "9999-12-31").slice(0, 10),
+        location: r.city || "",
+        note: r.ticket_note || "",
+        anchors: Array.isArray(r.anchors) ? r.anchors : [],
+        url: r.url || "",
+      });
+    }
+
+    rows.sort((a, b) => a.start_date.localeCompare(b.start_date));
+    if (countEl) countEl.textContent = `${rows.length} งาน`;
+
+    if (rows.length === 0) {
+      listEl.innerHTML = `<div class="empty-state">ยังไม่มีอีเวนต์ที่กำลังจะมาถึง</div>`;
+      return;
+    }
+
+    listEl.innerHTML = rows
+      .map((item) => {
+        const dLeft = item.start_date !== "9999-12-31" ? daysUntil(item.start_date) : null;
+        const countdownTxt = dLeft === null ? "" : dLeft <= 0 ? "วันนี้!" : `อีก ${dLeft} วัน`;
+        let rowCls = "";
+        let statusBadge = `<span class="badge badge-ok">🟢 ไปจริง</span>`;
+        if (item.kind === "PLANNED") {
+          rowCls = "is-planned";
+          statusBadge = `<span class="badge badge-neutral">📋 วางแผน</span>`;
+        } else if (item.kind === "RADAR") {
+          rowCls = item.priority === "MUST-DO" ? "is-mustdo" : "is-radar";
+          statusBadge =
+            item.priority === "MUST-DO"
+              ? `<span class="badge badge-mustdo">🔥 MUST-DO (RADAR)</span>`
+              : `<span class="badge badge-radar">🟡 RADAR</span>`;
+        }
+
+        const anchorHtml =
+          item.anchors.length > 0
+            ? `<span class="badge badge-neutral">🎯 ${escapeHtml(item.anchors.join(", "))}</span>`
+            : "";
+
+        const metaParts = [item.dates, item.location, item.note].filter(Boolean);
+        const actionBtn =
+          item.kind !== "RADAR"
+            ? `<button type="button" class="ghost-btn small-action-btn" data-cal-event="${escapeHtml(item.id)}">เปิดแผน →</button>`
+            : item.url
+              ? `<a class="ghost-btn small-action-btn" href="${escapeHtml(item.url)}" target="_blank" rel="noopener">ผู้จัด ↗</a>`
+              : "";
+
+        return `
+          <div class="dash-calendar-row ${rowCls}">
+            <div class="dash-calendar-main">
+              <div class="badge-row">
+                ${statusBadge}
+                ${countdownTxt ? `<span class="badge badge-medium">${escapeHtml(countdownTxt)}</span>` : ""}
+                ${anchorHtml}
+              </div>
+              <div class="dash-calendar-title">${escapeHtml(item.short_name)}</div>
+              <div class="dash-calendar-meta">${escapeHtml(metaParts.join(" • "))}</div>
+            </div>
+            <div class="dash-calendar-actions">${actionBtn}</div>
+          </div>
+        `;
+      })
+      .join("");
+
+    listEl.querySelectorAll("[data-cal-event]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const evId = btn.dataset.calEvent;
+        if (evId && evId !== state.currentEvent?.id) await loadEventData(evId);
+        switchZone("event-planner");
+        switchPhase("phase1");
+      });
+    });
   }
 
   function renderDashboardEventFeed() {

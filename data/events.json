@@ -65,5 +65,49 @@
       "data_dir": "events/wf2027-summer",
       "notes": "โครงสร้างเตรียมพร้อมสำหรับงานถัดไป — คัดลอกและอัปเดตไฟล์ใน data/events/wf2027-summer/ เมื่อมีประกาศทางการ"
     }
+  ],
+  "radar_events": [
+    {
+      "id": "dtt-2027",
+      "short_name": "4th Designer Toy Tainan",
+      "name": "4th Designer Toy Tainan (台南國際玩具博覽會)",
+      "city": "Tainan, TW",
+      "dates": "23–24 ม.ค. 2027",
+      "start_date": "2027-01-23",
+      "end_date": "2027-01-24",
+      "status": "RADAR",
+      "priority": "HIGH",
+      "anchors": ["HEADLOCK STUDIO"],
+      "ticket_note": "ibon/VIP ~กลาง ธ.ค. • 180+ บูธ @ ICC Tainan (ติด THSR)",
+      "url": "https://www.utoyia.com/"
+    },
+    {
+      "id": "sofcon-osaka-2027",
+      "short_name": "Sofcon / Sofuvicon Osaka",
+      "name": "Sofcon / Sofuvicon Osaka (ソフコン)",
+      "city": "Osaka, JP",
+      "dates": "14 มี.ค. 2027",
+      "start_date": "2027-03-14",
+      "end_date": "2027-03-14",
+      "status": "RADAR",
+      "priority": "HIGH",
+      "anchors": ["HEADLOCK STUDIO"],
+      "ticket_note": "ไม่มีขายล่วงหน้า • บัตรหน้างานเงินสด ~¥1,000–1,500 (150+ บูธ Sofubi ล้วน)",
+      "url": "https://sofvi.tokyo/"
+    },
+    {
+      "id": "tte-2027",
+      "short_name": "Thailand Toy Expo (TTE)",
+      "name": "Thailand Toy Expo 2027 @ CentralWorld",
+      "city": "Bangkok, TH",
+      "dates": "1–4 เม.ย. 2027",
+      "start_date": "2027-04-01",
+      "end_date": "2027-04-04",
+      "status": "RADAR",
+      "priority": "MUST-DO",
+      "anchors": ["HEADLOCK STUDIO"],
+      "ticket_note": "เข้าฟรี (ค่าบิน ฿0) • ค่ายใหญ่แยกเปิด Lotto ผ่าน IG",
+      "url": "https://www.thailandtoyexpo.com/"
+    }
   ]
 }

@@ -16,7 +16,7 @@
 ## 2. Technical, Security & Multi-Event Rules
 - **Tech Stack:** **Zero-Dependency Node.js ล้วน** (ห้ามลง npm packages / Python / CLI เพิ่มลง Drive C โดยไม่ขออนุญาตก่อน; Windows PowerShell 5.1 ใช้ `;` แทน `&&`)
 - **Security (Public Repo):** **0 Secret Leak** เด็ดขาด — Discord Webhook URLs (`DISCORD_WEBHOOK_URL`, `DISCORD_EVENT_WEBHOOK_URL`) เก็บใน GitHub Repository Secrets เท่านั้น ห้ามลงไฟล์หรือ commit
-- **PWA Cache Busting:** ทุกครั้งที่แก้ `web/` (`index.html`, `styles.css`, `app.js`) ต้อง bump `CACHE_VERSION` ใน `web/sw.js` (ปัจจุบัน: `reseller-mc-v12` — **Pragmatic Freeze: แก้ได้เฉพาะฟีเจอร์/ข้อมูลที่จำเป็นและคุ้มค่าต่อการตัดสินใจจริง พร้อมผ่าน `verify_system.mjs` ทุกครั้ง**)
+- **PWA Cache Busting:** ทุกครั้งที่แก้ `web/` (`index.html`, `styles.css`, `app.js`) ต้อง bump `CACHE_VERSION` ใน `web/sw.js` (ปัจจุบัน: `reseller-mc-v13` — **Pragmatic Freeze: แก้ได้เฉพาะฟีเจอร์/ข้อมูลที่จำเป็นและคุ้มค่าต่อการตัดสินใจจริง พร้อมผ่าน `verify_system.mjs` ทุกครั้ง**)
 - **Multi-Event Modularity:** แยกข้อมูลแต่ละงานไว้ใน `data/events/<event-id>/` และลงทะเบียนใน `data/events.json` — **ห้าม Hardcode ชื่อหรือกติกาของ WF2027 ลงใน Core Engine** เพื่อให้เพิ่มงานใหม่ (เช่น **ทริปเวียดนาม 10 ธ.ค. 2026**) ได้โดยไม่กระทบ WF2027
 
 ---
@@ -43,7 +43,7 @@
 ---
 
 ## 5. Current Status & Upcoming Milestones
-- **System Status:** **Pragmatic Freeze (Value-First) at `v12`** (`web/sw.js` `reseller-mc-v12`, Global Dashboard Aggregation + Automated CI Gate `verify_system.mjs` + Discord Deploy Failure Alert + Multi-Currency + Wristband Playbook + Mobile Quick Edit + 2-Phone Plan Sync `TMC1:`) — ชะลอเฉพาะงานรื้อโครงสร้างใหญ่ แต่ **อนุญาตให้เพิ่มฟีเจอร์เล็ก-กลางที่มีมูลค่าสูงต่อการตัดสินใจก่อนบินได้ทันที** (ต้อง bump `CACHE_VERSION` + ผ่าน `verify_system.mjs`)
+- **System Status:** **Pragmatic Freeze (Value-First) at `v13`** (`web/sw.js` `reseller-mc-v13`, Compact Upcoming Events & RADAR Calendar + Global Dashboard Aggregation + Automated CI Gate `verify_system.mjs` + Discord Deploy Failure Alert + Multi-Currency + Wristband Playbook + Mobile Quick Edit + 2-Phone Plan Sync `TMC1:`) — ชะลอเฉพาะงานรื้อโครงสร้างใหญ่ แต่ **อนุญาตให้เพิ่มฟีเจอร์เล็ก-กลางที่มีมูลค่าสูงต่อการตัดสินใจก่อนบินได้ทันที** (ต้อง bump `CACHE_VERSION` + ผ่าน `verify_system.mjs`)
   - `wf2027-winter`: **Phase 1 Frozen** (`86b037b` / ข้อมูลไม่ถูกแตะต้อง)
   - `vietsofvi-2026`: **COMMITTED** (`data/events/vietsofvi-2026/` Manual JSON 15 บูธ — ระหว่างนี้อัปเดตเฉพาะข้อมูลราคา/กติกาลง `booths.json` หรือแก้ด่วนบนมือถือ + ซิงก์ `TMC1:` เท่านั้น)
 - **Upcoming Timeline:**
@@ -93,8 +93,8 @@
 - **PDCA Escalation, Model Routing & Hygiene Advisory (บังคับแจ้งทุกครั้งที่เหมาะสม):**
   - **Model Tier Routing:** งานประจำช่วงข้อมูล/ข่าวสาร (เช็ก IG, ค้นเว็บ, อัปเดต JSON, รัน Gate) ใช้โมเดลระดับกลาง (Medium) ได้อย่างมีประสิทธิภาพ; แต่เมื่อเข้าสู่ **งานรื้อสถาปัตยกรรม/โค้ดใหญ่** (เช่น เฟส `v13` รื้อ `Booth → SKUs` Parent–Child, เขียนสูตร `WF2027 Phase 2 EV Math`, หรือแก้ UI/Core หลายไฟล์พร้อมกัน) **ให้แจ้งแนะนำผู้ใช้สลับขึ้นโมเดลระดับสูง (High / Pro)** เสมอ
   - **Hygiene & Red Team:** หากแชทยาวเริ่มเสียบริบท เปลี่ยนเฟสงานใหญ่ หรือควรเปิด Project/Repo ใหม่ / ใช้ Tools หรือ AI ตัวอื่นช่วยเป็น Second Opinion / Red Team ให้แจ้งแนะนำผู้ใช้ตรง ๆ เสมอ
-- **Backlog `v13` (หลังกลับจากเวียดนาม 13 ธ.ค. — เตรียมใช้เต็มรูปแบบใน WF2027):**
-  - **Upcoming Events & RADAR Board (บนหน้า `📊 ภาพรวม`):** เพิ่มการ์ดปฏิทินรวมอีเวนต์ที่กำลังจะมาถึงเรียงตามวันพร้อมนับถอยหลังและป้ายสถานะ `COMMITTED` vs `RADAR` (ไม่ต้องสร้าง `booths.json` สำหรับงาน RADAR) — บันทึก 3 งาน RADAR จากตาราง `@headlockstudio` (`4th Designer Toy Tainan 23–24 ม.ค. 2027`, `Sofuvicon Osaka 14 มี.ค. 2027`, `Thailand Toy Expo Bangkok 1–4 เม.ย. 2027`) + ยืนยัน Headlock ออกงาน WF2027 ทั้ง 2 วัน (13–14 ก.พ.)
+- **Backlog Post-Vietnam (`v14` — หลังกลับจากเวียดนาม 13 ธ.ค. เตรียมใช้เต็มรูปแบบใน WF2027):**
+  - *(Shipped in `v13`: Upcoming Events & RADAR Board บนหน้า `📊 ภาพรวม` พร้อม 3 งาน RADAR ปี 2027 จากตาราง `@headlockstudio`)*
   - **3-State Field Status:** เพิ่มสถานะ **`Pending / Collected / Missed-Skipped`** บนหน้า `📱 หน้างาน` (ควบคู่กับ Discovery Trigger + Post-Trip Ledger)
   - **Parent–Child Data Model (`Booth → SKUs` Architecture):** แยกชั้นแม่ (**`Booth`**: เลขบูธ, กติกาคิว/Lotto, เวลา `lotto_cutoff`) และชั้นลูก (**`Items / SKUs`**: คัดเกรด `S/A/B`, ราคา `Confirmed/TBD`, ขนาดกล่อง `Box S/M/L`, โควต้า, และสถานะ 3-State `Pending / Collected / Missed-Skipped` แยกรายชิ้น) โดยให้เกรดและงบรวมของบูธคำนวณอัตโนมัติจาก SKU ที่เลือก เพื่อรองรับกรณี 1 บูธมีหลายเกรดปนกันหรือซื้อได้เพียงบางชิ้นหน้างาน
   - **UI Polish (จากผลตรวจ Production `v12`):** (1) ขยายความกว้าง/ย่อคอลัมน์ตาราง Phase 2 บน Desktop `1280px` ให้คอลัมน์ `งบ/ตัว` ไม่ต้องเลื่อนขวา (~48px), (2) ลบข้อความ Hardcode `(ม.ค. 2027) / Hall 1–8` ในหัวข้อรอง Phase 2 ให้เปลี่ยนตามอีเวนต์, (3) จัดปุ่ม `✕ ปิด` และปุ่ม `TBD/Confirmed` ใน `#quick-edit-modal` บนมือถือ `390px` ให้อยู่บรรทัดเดียวสวยงาม, (4) เพิ่มความสูงปุ่มชิปบนมือถือจาก ~30px เป็น ~38–40px เพื่อกดมือเดียวตอนเดินวิ่งง่ายขึ้น

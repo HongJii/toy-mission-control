@@ -203,6 +203,80 @@ code { font-family: "JetBrains Mono", monospace; font-size: 0.85em; background: 
   gap: 12px;
 }
 
+/* Compact Upcoming Events & RADAR Calendar */
+.dash-calendar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dash-calendar-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  background: rgba(11, 15, 25, 0.55);
+  border: 1px solid var(--border-strong);
+  border-left: 3px solid var(--accent-green);
+  border-radius: var(--radius-sm);
+  padding: 9px 12px;
+}
+
+.dash-calendar-row.is-radar {
+  border-left-color: var(--accent-amber);
+}
+
+.dash-calendar-row.is-mustdo {
+  border-left-color: #f97316;
+  background: rgba(249, 115, 22, 0.07);
+}
+
+.dash-calendar-row.is-planned {
+  border-left-color: var(--accent-sky);
+}
+
+.dash-calendar-main {
+  flex: 1 1 240px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.dash-calendar-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.3;
+  word-break: break-word;
+}
+
+.dash-calendar-meta {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+.dash-calendar-actions {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.badge-radar {
+  background: rgba(245, 158, 11, 0.16);
+  color: #fde68a;
+  border: 1px solid rgba(245, 158, 11, 0.4);
+}
+
+.badge-mustdo {
+  background: rgba(249, 115, 22, 0.2);
+  color: #fed7aa;
+  border: 1px solid rgba(249, 115, 22, 0.5);
+}
+
 .small-action-btn {
   padding: 7px 13px;
   font-size: 0.8rem;
