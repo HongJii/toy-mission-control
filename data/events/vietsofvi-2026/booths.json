@@ -8,7 +8,7 @@
     "event_dates": {
       "SAT": "เสาร์ 12 ธ.ค. 2026 (VIP 11:00–12:00 / General 12:00–18:00)"
     },
-    "updated_at": "2026-11-30",
+    "updated_at": "2026-12-02",
     "source_note": "15 ศิลปิน/แบรนด์ทางการจากโพสต์ @toyday.tz (VIETSOFVI FESTIVAL 2026) — คัดเกรดสำหรับตลาดเมก้าสะพานเหล็ก (Manual JSON ล้วน ไม่ใช้ Watcher Bot)",
     "price_note": "ทุกบูธตั้ง price_status: tbd ไว้ก่อนจนกว่าค่ายจะประกาศราคาขายจริงในงาน (ฐานสกุลเงิน USD)"
   },
@@ -82,14 +82,14 @@
       "wristband_tiers": ["T1", "T2", "T3"],
       "price_status": "tbd",
       "price_amount": null,
-      "est_budget_amount": 160,
-      "est_margin_thb": 5500,
+      "est_budget_amount": 220,
+      "est_margin_thb": 7000,
       "box_size": "S",
       "qty_limit_per_person": 1,
       "collected": false,
       "url": "https://www.instagram.com/punkdrunkers89/",
-      "last_verified": "2026-11-29",
-      "notes": "ตำนาน Aitsu / Street Sofubi ญี่ปุ่น ฐานลูกค้าไทยและเอเชียแน่น ขายคล่องมากที่เมก้าสะพานเหล็ก • เป้าหมายหลักของ Tier 2 (#36–100) หรือเก็บต่อเนื่องจากกลุ่ม S"
+      "last_verified": "2026-12-02",
+      "notes": "Grade A+ (Top Tier A)! Teaser 1 ธ.ค. (205 Likes): คอลแลปใหญ่ Punk Drunkers × Black Pearls — Aitsu × Hapy Devil สีหน้าเขียวนีออน-ชุดม่วงเขามาร ถือสามง่ามทอง มาคู่ 2 ไซส์ (ตัวเล็ก ~4–5\" Box S + ตัวใหญ่ ~8–9\" Box S–M) • ตลาดรองคอลแลป PDS×BP แข็งมาก ($300–$600+ สำหรับตัวใหญ่ / $150–$250+ ตัวเล็ก) ขายคล่องสุดที่สะพานเหล็ก เป้าหลัก Tier 2 (#36–100) หรือวิ่งเก็บต่อจากกลุ่ม S"
     },
     {
       "id": "vsf-blackpearls",
@@ -108,14 +108,14 @@
       "wristband_tiers": ["T1", "T2", "T3"],
       "price_status": "tbd",
       "price_amount": null,
-      "est_budget_amount": 170,
-      "est_margin_thb": 5000,
+      "est_budget_amount": 220,
+      "est_margin_thb": 6500,
       "box_size": "S",
       "qty_limit_per_person": 1,
       "collected": false,
       "url": "https://www.instagram.com/blackpearls_jp/",
-      "last_verified": "2026-11-29",
-      "notes": "ผู้สร้าง Hapy (และ Key Visual งานนี้เป็นฝีมือ Josh Wang) ตลาดรองแข็งทั้งไทยและจีน • เป้าหมายหลัก Tier 2 (#36–100) และลงชื่อถ้ามี On-site Lotto"
+      "last_verified": "2026-12-02",
+      "notes": "Grade A+ (Top Tier A)! Teaser 1 ธ.ค. (232 Likes, 2 สไลด์ + คอลแลป PDS): #1 Hapy Devil สีแดง-น้ำเงินสไตล์ Spider-Man ถือกระบองหนามแดง (~8–9\" Box S–M, ตลาดรอง $250–$450+), #2 V-Boy เวียดนาม Exclusive ใส่หมวกงอบ Nón lá สายแดง ยืนบนฐานล้อทอง (~5–6\" Box S, กิมมิกเฉพาะงาน VSF น่าสะสมมาก) + คอลแลป Aitsu×Hapy กับ Punk Drunkers • เป้าหลัก Tier 2 (#36–100) และลงชื่อถ้ามี On-site Lotto"
     },
     {
       "id": "vsf-kaiju-one",
@@ -370,12 +370,12 @@
       "price_amount": null,
       "est_budget_amount": 100,
       "est_margin_thb": 0,
-      "box_size": "S",
+      "box_size": "M",
       "qty_limit_per_person": 1,
       "collected": false,
       "url": "https://www.instagram.com/mitsumetoy/",
-      "last_verified": "2026-11-29",
-      "notes": "Skip / Watch: ค่าย Retro Indie เฉพาะกลุ่ม — เสี่ยงติดมือสูง ไม่รวมในโควต้าหลัก"
+      "last_verified": "2026-12-02",
+      "notes": "Skip 100%: Teaser 1 ธ.ค. (89 Likes) เป็นหุ่นแนว Son Goku ชุดผ้าสีส้มปักตรา 3 วง Mitsume Toy (~9–11\" Box M) — งาน Indie Cloth Doll ไม่ใช่ลิขสิทธิ์ ตลาดรองไม่ชัดและกินพื้นที่กระเป๋า เสี่ยงติดมือสูงที่เมก้าสะพานเหล็ก ห้ามแลกเวลา VIP"
     },
     {
       "id": "vsf-tigermark",
