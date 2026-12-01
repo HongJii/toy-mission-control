@@ -16,7 +16,7 @@
 ## 2. Technical, Security & Multi-Event Rules
 - **Tech Stack:** **Zero-Dependency Node.js ล้วน** (ห้ามลง npm packages / Python / CLI เพิ่มลง Drive C โดยไม่ขออนุญาตก่อน; Windows PowerShell 5.1 ใช้ `;` แทน `&&`)
 - **Security (Public Repo):** **0 Secret Leak** เด็ดขาด — Discord Webhook URLs (`DISCORD_WEBHOOK_URL`, `DISCORD_EVENT_WEBHOOK_URL`) เก็บใน GitHub Repository Secrets เท่านั้น ห้ามลงไฟล์หรือ commit
-- **PWA Cache Busting:** ทุกครั้งที่แก้ `web/` (`index.html`, `styles.css`, `app.js`) ต้อง bump `CACHE_VERSION` ใน `web/sw.js` (ปัจจุบัน: `reseller-mc-v12` — **Hard Freeze จนกว่าจะจบทริป VIETSOFVI 13 ธ.ค.**)
+- **PWA Cache Busting:** ทุกครั้งที่แก้ `web/` (`index.html`, `styles.css`, `app.js`) ต้อง bump `CACHE_VERSION` ใน `web/sw.js` (ปัจจุบัน: `reseller-mc-v12` — **Pragmatic Freeze: แก้ได้เฉพาะฟีเจอร์/ข้อมูลที่จำเป็นและคุ้มค่าต่อการตัดสินใจจริง พร้อมผ่าน `verify_system.mjs` ทุกครั้ง**)
 - **Multi-Event Modularity:** แยกข้อมูลแต่ละงานไว้ใน `data/events/<event-id>/` และลงทะเบียนใน `data/events.json` — **ห้าม Hardcode ชื่อหรือกติกาของ WF2027 ลงใน Core Engine** เพื่อให้เพิ่มงานใหม่ (เช่น **ทริปเวียดนาม 10 ธ.ค. 2026**) ได้โดยไม่กระทบ WF2027
 
 ---
@@ -43,7 +43,7 @@
 ---
 
 ## 5. Current Status & Upcoming Milestones
-- **System Status:** **Hard Freeze at `v12` until Post-VIETSOFVI (13 ธ.ค. 2026)** (`web/sw.js` `reseller-mc-v12`, Global Dashboard Aggregation + Automated CI Gate `verify_system.mjs` + Discord Deploy Failure Alert + Multi-Currency + Wristband Playbook + Mobile Quick Edit + 2-Phone Plan Sync `TMC1:`)
+- **System Status:** **Pragmatic Freeze (Value-First) at `v12`** (`web/sw.js` `reseller-mc-v12`, Global Dashboard Aggregation + Automated CI Gate `verify_system.mjs` + Discord Deploy Failure Alert + Multi-Currency + Wristband Playbook + Mobile Quick Edit + 2-Phone Plan Sync `TMC1:`) — ชะลอเฉพาะงานรื้อโครงสร้างใหญ่ แต่ **อนุญาตให้เพิ่มฟีเจอร์เล็ก-กลางที่มีมูลค่าสูงต่อการตัดสินใจก่อนบินได้ทันที** (ต้อง bump `CACHE_VERSION` + ผ่าน `verify_system.mjs`)
   - `wf2027-winter`: **Phase 1 Frozen** (`86b037b` / ข้อมูลไม่ถูกแตะต้อง)
   - `vietsofvi-2026`: **COMMITTED** (`data/events/vietsofvi-2026/` Manual JSON 15 บูธ — ระหว่างนี้อัปเดตเฉพาะข้อมูลราคา/กติกาลง `booths.json` หรือแก้ด่วนบนมือถือ + ซิงก์ `TMC1:` เท่านั้น)
 - **Upcoming Timeline:**
@@ -76,7 +76,9 @@
   - **`RADAR` (เล็งไว้):** งานที่รู้ข่าวจาก Discovery Trigger หรือรอดู Lineup ว่าจะมี Anchor Brand ไปหรือไม่ — **ห้ามสร้างโมดูล `booths.json` เต็มรูปแบบและห้ามสร้างบอท**
   - **`COMMITTED` (ตั้งใจไปจริง):** เปลี่ยนสถานะเมื่อ Anchor Brand ยืนยันไปออกงานและผู้ใช้ตัดสินใจไป/จองตั๋วแล้ว → อนุมัติให้สร้าง `data/events/<event-id>/` เต็มรูปแบบเพื่อวางแผนเก็บ Anchor + ของแถม (Tier A/B)
   - **Bot #2 Gate:** สร้าง `feed_sources.json` เฉพาะงานสถานะ `COMMITTED` ที่เหลือเวลา **> 45 วัน** และมีฟีด RSS/Atom รองรับ หากเป็นงานอินดี้หรือเหลือเวลา **< 30 วัน** ให้ใช้ Manual JSON ล้วน
-- **Pain-Driven Feature Freeze:** **ห้ามเพิ่มฟีเจอร์ใหม่หรือรื้อ UI** จนกว่าจะได้นำ `v12` ไปทดสอบจริงหน้างาน **VIETSOFVI 2026 (12 ธ.ค.)** และทำ Post-Mortem วันที่ 13 ธ.ค. ก่อน *(Backlog หลังทริป: Discovery Trigger + Post-Trip Ledger)*
+- **Pragmatic Freeze & Universal Core Principle (Pre-Trip Intel > Rigid On-Site Checklist):**
+  - **Value-First over Rigid Freeze:** เพราะหน้างานจริงราคา/กติกาเปลี่ยนได้ทุกวินาที การวิเคราะห์ข้อมูลล่วงหน้าและ **โพยตัดสินใจหน้างาน (เกรด, ตลาดรอง, เพดานราคาที่ยังคุ้ม, Box S/M/L)** สำคัญกว่าการห่วงเช็กลิสต์หน้างานที่อาจไม่ได้ใช้ — จึงชะลอเฉพาะการรื้อโครงสร้างใหญ่ แต่ **อนุญาตให้ทำฟีเจอร์เล็ก-กลางที่ช่วยตัดสินใจก่อนบินได้ทันที** (ผ่าน `verify_system.mjs` ทุกครั้ง)
+  - **Anti-Overengineering (ตัดสูตรใช้แล้วทิ้ง):** แต่ละอีเวนต์มีกติกาไม่เหมือนกัน **ห้ามเสียเวลาเขียนสูตร Route Score / เวลาเดิน / กติกาคิวที่ซับซ้อนเฉพาะงานใดงานหนึ่ง** ให้ยึดเฉพาะ **Universal Core ที่ใช้ซ้ำได้ตลอดชีวิต**: (1) เศรษฐศาสตร์สินค้ากลาง (`กำไรสุทธิ`, `EV = P_win × กำไร × จำนวน`, `Box S/M/L`), (2) `Upcoming Events & RADAR Board`, (3) `Master Brand Brain & Bot #1`, และ (4) `Post-Trip Ledger` (บันทึกกำไร/สภาพคล่องจริงหลังจบทริปเพื่อใช้คัดเกรดทริปถัดไป)
 
 ---
 
