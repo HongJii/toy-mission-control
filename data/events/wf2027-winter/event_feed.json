@@ -3,7 +3,7 @@
     "schema_version": 1,
     "event_id": "wf2027-winter",
     "event_name": "Wonder Festival 2027 [Winter]",
-    "last_collected_at": "2026-12-01T01:23:06Z",
+    "last_collected_at": "2026-12-01T13:57:45Z",
     "total_items": 0,
     "total_watchlist_items": 0,
     "recent_7d_count": 0,
@@ -19,7 +19,7 @@
         "scanned": 10,
         "matched": 0,
         "new_added": 0,
-        "checked_at": "2026-12-01T01:23:06Z"
+        "checked_at": "2026-12-01T13:57:45Z"
       },
       {
         "id": "hakaba-no-garou",
@@ -30,7 +30,7 @@
         "scanned": 10,
         "matched": 0,
         "new_added": 0,
-        "checked_at": "2026-12-01T01:23:06Z"
+        "checked_at": "2026-12-01T13:57:45Z"
       },
       {
         "id": "dengeki-hobby",
@@ -41,7 +41,7 @@
         "scanned": 10,
         "matched": 0,
         "new_added": 0,
-        "checked_at": "2026-12-01T01:23:06Z"
+        "checked_at": "2026-12-01T13:57:45Z"
       },
       {
         "id": "hobby-watch",
@@ -52,7 +52,7 @@
         "scanned": 20,
         "matched": 0,
         "new_added": 0,
-        "checked_at": "2026-12-01T01:23:06Z"
+        "checked_at": "2026-12-01T13:57:45Z"
       },
       {
         "id": "medicos-official",
@@ -63,7 +63,7 @@
         "scanned": 10,
         "matched": 0,
         "new_added": 0,
-        "checked_at": "2026-12-01T01:23:06Z"
+        "checked_at": "2026-12-01T13:57:45Z"
       },
       {
         "id": "kaiyodo-official",
@@ -74,7 +74,7 @@
         "scanned": 10,
         "matched": 0,
         "new_added": 0,
-        "checked_at": "2026-12-01T01:23:06Z"
+        "checked_at": "2026-12-01T13:57:45Z"
       },
       {
         "id": "tsuburaya-store",
@@ -85,7 +85,7 @@
         "scanned": 30,
         "matched": 0,
         "new_added": 0,
-        "checked_at": "2026-12-01T01:23:06Z"
+        "checked_at": "2026-12-01T13:57:45Z"
       },
       {
         "id": "tsuburaya-station",
@@ -96,7 +96,7 @@
         "scanned": 0,
         "matched": 0,
         "new_added": 0,
-        "checked_at": "2026-12-01T01:23:06Z"
+        "checked_at": "2026-12-01T13:57:45Z"
       },
       {
         "id": "blokees-official",
@@ -107,7 +107,7 @@
         "scanned": 30,
         "matched": 0,
         "new_added": 0,
-        "checked_at": "2026-12-01T01:23:06Z"
+        "checked_at": "2026-12-01T13:57:45Z"
       },
       {
         "id": "yolopark-official",
@@ -118,7 +118,7 @@
         "scanned": 16,
         "matched": 0,
         "new_added": 0,
-        "checked_at": "2026-12-01T01:23:06Z"
+        "checked_at": "2026-12-01T13:57:45Z"
       }
     ]
   },
