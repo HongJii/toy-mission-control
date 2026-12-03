@@ -8,7 +8,7 @@
     "event_dates": {
       "SAT": "เสาร์ 12 ธ.ค. 2026 (VIP 11:00–12:00 / General 12:00–18:00)"
     },
-    "updated_at": "2026-12-02",
+    "updated_at": "2026-12-03",
     "source_note": "15 ศิลปิน/แบรนด์ทางการจากโพสต์ @toyday.tz (VIETSOFVI FESTIVAL 2026) — คัดเกรดสำหรับตลาดเมก้าสะพานเหล็ก (Manual JSON ล้วน ไม่ใช้ Watcher Bot)",
     "price_note": "ทุกบูธตั้ง price_status: tbd ไว้ก่อนจนกว่าค่ายจะประกาศราคาขายจริงในงาน (ฐานสกุลเงิน USD)"
   },
@@ -212,14 +212,14 @@
       "wristband_tiers": ["T2", "T3"],
       "price_status": "tbd",
       "price_amount": null,
-      "est_budget_amount": 130,
-      "est_margin_thb": 2200,
-      "box_size": "S",
+      "est_budget_amount": 180,
+      "est_margin_thb": 2500,
+      "box_size": "M",
       "qty_limit_per_person": 1,
       "collected": false,
       "url": "https://www.instagram.com/ghostpearls.cult/",
-      "last_verified": "2026-11-29",
-      "notes": "เกรด B (SKU-Dependent): สาย Horror/Supernatural ใกล้ชิดเครือข่าย BlackPearls — รอดูตัวจริง ราคา และจำนวน Run หน้างานก่อนตัดสินใจ"
+      "last_verified": "2026-12-03",
+      "notes": "เกรด B (SKU-Dependent): Teaser 3 ธ.ค. (95 Likes, 1 สไลด์) หุ่นปีศาจ Horror Sofubi ไซส์ใหญ่ (~20–25 ซม. Box M) งานปั้นละเอียดมาก — เขาเดี่ยวสีทอง, เกราะซี่โครงใสสีส้มอำพัน, แขนซ้ายหัวงูสีทอง + ถือดาบเปลวไฟแดงใส • เครือข่ายใกล้ชิด BlackPearls รอดูราคาและจำนวน Run หน้างาน (เก็บต่อจากกลุ่ม S/A ถ้าราคา ≤ $180–$200 และ Run น้อย)"
     },
     {
       "id": "vsf-jsm-sofubi",
@@ -322,8 +322,8 @@
       "qty_limit_per_person": 1,
       "collected": false,
       "url": "https://www.instagram.com/kobayashi_toy/",
-      "last_verified": "2026-11-29",
-      "notes": "Skip / Watch: ค่ายใหม่ (ตั้งปี 2025) สาย Showa Tokusatsu — เก็บเงินสดและเวลา VIP ไว้ให้กลุ่ม S/A"
+      "last_verified": "2026-12-03",
+      "notes": "Skip 100%: Teaser 3 ธ.ค. (33 Likes, 3 สไลด์): #1 เด็กขับรถถังเรโทรแดง-น้ำเงิน, #2 หุ่นฮีโร่ผ้าคลุมแดงอกตัว K, #3 เด็กโชวะครึ่งไซบอร์กหัวหุ่นติดไหล่ (~13–20 ซม. Box S–M) • ตลาดรองรุ่นปกติในญี่ปุ่นปิดแค่ ¥13,000–¥16,000 (~$85–$110) แทบไม่มีส่วนต่างกำไร ห้ามแลกเวลา VIP (ยกเว้นหน้างานมีตัวลับคอลแลป BlackPearls โผล่มา)"
     },
     {
       "id": "vsf-dianpo",
