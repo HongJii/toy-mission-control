@@ -72,15 +72,15 @@
     {
       "id": "dtt-2027",
       "short_name": "4th Designer Toy Tainan",
-      "name": "4th Designer Toy Tainan — 玩具大典 TOY FEASST (台南國際玩具博覽會)",
+      "name": "4th Designer Toy Tainan — 玩具大典 TOY FEAST (台南國際玩具博覽會)",
       "city": "Tainan, TW",
-      "dates": "23–24 ม.ค. 2027",
+      "dates": "23–24 ม.ค. 2027 (13:00–18:00)",
       "start_date": "2027-01-23",
       "end_date": "2027-01-24",
       "status": "RADAR",
       "priority": "HIGH",
-      "anchors": ["HEADLOCK STUDIO"],
-      "ticket_note": "ธีม 玩具大典 TOY FEASST (เปิดตัว 4 ธ.ค.) • รอประกาศบัตร ibon/VIP • 180+ บูธ @ ICC Tainan (ติด THSR)",
+      "anchors": ["HEADLOCK STUDIO", "Creature Bazaar", "Chokehazrd", "Shirahama Toy", "Sarujirushi", "Sqdblaster"],
+      "ticket_note": "ธีม 玩具大典 TOY FEAST • 160+ แบรนด์ (รวม Blitzkrieg, Draculazer, OHIGE no PON) + ประมูล ONE-OFF • บัตร: Coming Soon",
       "url": "https://www.instagram.com/utoyia2001/"
     },
     {
