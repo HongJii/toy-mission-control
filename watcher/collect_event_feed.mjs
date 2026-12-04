@@ -9,7 +9,8 @@
  *   Never uses OR with raw_dealers.json alone so general retail releases are excluded.
  * - Tags matched articles against booths.json (Watchlist) and raw_dealers.json (Official Dealers).
  * - Deduplicates by normalized URL and accumulates into data/events/<event-id>/event_feed.json.
- * - Does NOT send Discord/Telegram alerts (feeds Dashboard Summary Card cleanly).
+ * - Sends at most ONE Discord Digest to #event-triggers (DISCORD_EVENT_WEBHOOK_URL) per run
+ *   ONLY when newly discovered event articles match a Grade S or Grade A Watchlist booth (zero spam).
  */
 
 import dns from "node:dns";
@@ -58,6 +59,84 @@ function saveJson(filePath, data) {
 
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function postJson(urlString, payload, timeoutMs = 15000) {
+  return new Promise((resolve, reject) => {
+    const parsed = new URL(urlString);
+    const lib = parsed.protocol === "https:" ? https : http;
+    const body = JSON.stringify(payload);
+    const req = lib.request(
+      {
+        protocol: parsed.protocol,
+        hostname: parsed.hostname,
+        port: parsed.port || undefined,
+        path: parsed.pathname + parsed.search,
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Content-Length": Buffer.byteLength(body, "utf8"),
+          "User-Agent": DEFAULT_HEADERS["User-Agent"],
+        },
+        family: 4,
+      },
+      (res) => {
+        const status = res.statusCode || 0;
+        const chunks = [];
+        res.on("data", (c) => chunks.push(c));
+        res.on("end", () => {
+          if (status >= 200 && status < 300) resolve({ status });
+          else reject(new Error(`Discord HTTP ${status}: ${Buffer.concat(chunks).toString("utf8").slice(0, 200)}`));
+        });
+      }
+    );
+    req.setTimeout(timeoutMs, () => req.destroy(new Error(`Timeout after ${timeoutMs}ms`)));
+    req.on("error", reject);
+    req.write(body);
+    req.end();
+  });
+}
+
+async function sendWatchlistDigestDiscord(ev, highGradeNewItems, runTs, dryRun) {
+  if (!highGradeNewItems.length) return false;
+  const webhookUrl = (process.env.DISCORD_EVENT_WEBHOOK_URL || "").trim();
+  const hasGradeS = highGradeNewItems.some((it) =>
+    (it.matched_watchlist || []).some((w) => w.grade === "S")
+  );
+  const lines = highGradeNewItems.slice(0, 8).map((it) => {
+    const tags = (it.matched_watchlist || [])
+      .filter((w) => w.grade === "S" || w.grade === "A")
+      .map((w) => `**[${w.grade}] ${w.brand_en}**`)
+      .join(", ");
+    return `• ${tags}\n  [${it.title}](${it.url}) — *${it.source_name}*`;
+  });
+  if (highGradeNewItems.length > 8) {
+    lines.push(`... และอีก ${highGradeNewItems.length - 8} ข่าว (ดูทั้งหมดในแอปแท็บ 📰 ฟีดข่าวงาน)`);
+  }
+
+  const embed = {
+    title: `${hasGradeS ? "🔥" : "⭐"} [${ev.short_name}] พบข่าวใหม่ตรง Watchlist เกรด S/A (+${highGradeNewItems.length} ข่าว)`,
+    description: lines.join("\n\n").slice(0, 3900),
+    color: hasGradeS ? 0xef4444 : 0xf59e0b,
+    footer: { text: `Bot #2 Watchlist Digest • ${formatBangkok(runTs)}` },
+  };
+
+  if (dryRun) {
+    console.log(`[DRY-RUN] จะส่ง Discord Watchlist S/A Digest (${highGradeNewItems.length} ข่าว) ไปยัง #event-triggers`);
+    return false;
+  }
+  if (!webhookUrl) {
+    console.log(`[INFO] พบข่าว Watchlist S/A ใหม่ ${highGradeNewItems.length} ข่าว แต่ไม่ได้ตั้งค่า DISCORD_EVENT_WEBHOOK_URL`);
+    return false;
+  }
+  try {
+    await postJson(webhookUrl, { username: "Reseller Event Feed (Bot #2)", embeds: [embed] });
+    console.log(`[DISCORD] ส่ง Watchlist S/A Digest (+${highGradeNewItems.length} ข่าว) ไปยัง #event-triggers สำเร็จ`);
+    return true;
+  } catch (err) {
+    console.error(`[WARN] ส่ง Discord Digest ไม่สำเร็จ: ${err.message}`);
+    return false;
+  }
 }
 
 function fetchTextOnce(urlString, timeoutMs = 20000, maxRedirects = 5) {
@@ -356,6 +435,7 @@ async function collectForEvent(ev, dryRun) {
   }
 
   const sourceStats = [];
+  const newlyAddedItems = [];
   let totalScanned = 0;
   let newlyAdded = 0;
   let errorsCount = 0;
@@ -392,7 +472,7 @@ async function collectForEvent(ev, dryRun) {
         } else {
           newlyAdded += 1;
           newFromSource += 1;
-          existingByUrl.set(entry.url, {
+          const newItem = {
             url: entry.url,
             title: entry.title,
             source_id: src.id,
@@ -404,7 +484,9 @@ async function collectForEvent(ev, dryRun) {
             event_keywords: eventKwHits,
             matched_watchlist: matchedWatchlist,
             matched_dealers: matchedDealers,
-          });
+          };
+          existingByUrl.set(entry.url, newItem);
+          newlyAddedItems.push(newItem);
         }
       }
 
@@ -474,12 +556,16 @@ async function collectForEvent(ev, dryRun) {
       console.log(`  - [${it.source_name}] ${it.title}${wl ? `  ⭐ Watchlist: ${wl}` : ""}`);
     }
   }
+  const highGradeNewItems = newlyAddedItems.filter((it) =>
+    (it.matched_watchlist || []).some((w) => w.grade === "S" || w.grade === "A")
+  );
   if (dryRun) {
     console.log("[DRY-RUN] ไม่ได้เขียนทับ event_feed.json");
   } else {
     saveJson(feedOutPath, output);
-    console.log(`[SAVED] บันทึกสะสมลง ${path.relative(REPO_ROOT, feedOutPath)} เรียบร้อย (ไม่ส่ง Discord)`);
+    console.log(`[SAVED] บันทึกสะสมลง ${path.relative(REPO_ROOT, feedOutPath)} เรียบร้อย`);
   }
+  await sendWatchlistDigestDiscord(ev, highGradeNewItems, runTs, dryRun);
   console.log("=".repeat(76));
 
   return { errorsCount, enabledSources: sourceStats.length };

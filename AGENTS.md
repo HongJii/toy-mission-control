@@ -28,7 +28,7 @@
   - **ห้ามนำเว็บค่าย Corporate Mass Product มาใส่ใน `watch_targets.json` เด็ดขาด**
 - **Bot #2 (`watcher/collect_event_feed.mjs` + `data/events/wf2027-winter/feed_sources.json`):**
   - กวาด RSS/Atom เฉพาะงาน (ปัจจุบัน 10 แหล่ง) บังคับต้องมีคีย์เวิร์ดของงาน WF2027 (**ห้ามใช้ OR กับ `raw_dealers.json` เดี่ยว ๆ**)
-  - สะสมข่าวลง `event_feed.json` เพื่อแสดงบน Dashboard / แท็บ `📰 ฟีดข่าวงาน` โดย **ไม่ยิง Discord**
+  - สะสมข่าวลง `event_feed.json` เพื่อแสดงบน Dashboard / แท็บ `📰 ฟีดข่าวงาน` และ **ยิง Discord Digest เฉพาะห้อง `#event-triggers` (ไม่เกิน 1 ข้อความ/รอบ) เฉพาะเมื่อมีข่าวงานใหม่ที่ตรงกับ Watchlist เกรด `S` หรือ `A` เท่านั้น** (ข่าวทั่วไป/เกรด B/Skip ไม่ยิง Discord)
 
 ---
 

@@ -27,7 +27,9 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Run Event Feed Collector (Bot #2 — Zero Token, No Discord Spam)
+      - name: Run Event Feed Collector (Bot #2 — Watchlist S/A Digest to #event-triggers)
+        env:
+          DISCORD_EVENT_WEBHOOK_URL: ${{ secrets.DISCORD_EVENT_WEBHOOK_URL }}
         run: |
           if [ "${{ inputs.dry_run }}" = "true" ]; then
             node watcher/collect_event_feed.mjs --dry-run
