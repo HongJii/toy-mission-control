@@ -8,7 +8,7 @@
     "event_dates": {
       "SAT": "เสาร์ 12 ธ.ค. 2026 (VIP 11:00–12:00 / General 12:00–18:00)"
     },
-    "updated_at": "2026-12-03",
+    "updated_at": "2026-12-05",
     "source_note": "15 ศิลปิน/แบรนด์ทางการจากโพสต์ @toyday.tz (VIETSOFVI FESTIVAL 2026) — คัดเกรดสำหรับตลาดเมก้าสะพานเหล็ก (Manual JSON ล้วน ไม่ใช้ Watcher Bot)",
     "price_note": "ทุกบูธตั้ง price_status: tbd ไว้ก่อนจนกว่าค่ายจะประกาศราคาขายจริงในงาน (ฐานสกุลเงิน USD)"
   },
@@ -266,12 +266,12 @@
       "price_amount": null,
       "est_budget_amount": 100,
       "est_margin_thb": 0,
-      "box_size": "S",
+      "box_size": "M",
       "qty_limit_per_person": 1,
       "collected": false,
       "url": "https://www.instagram.com/manote_toy/",
-      "last_verified": "2026-11-29",
-      "notes": "Skip / Watch: ค่ายใหม่มาก (ตั้ง พ.ย. 2025) สาย Tokusatsu — เสี่ยงติดมือสูงที่เมก้าสะพานเหล็ก เดินดูหลังเก็บกลุ่ม S/A เท่านั้น"
+      "last_verified": "2026-12-05",
+      "notes": "Skip 100%: Teaser 4 ธ.ค. (39 Likes, 1 สไลด์) หุ่นฮีโร่ไคจูเรโทรสาย Tokusatsu สีเหลืองทองจุดดำ-หน้ากาก/บูทน้ำเงินเมทัลลิก แขนขวาเหล็กไน (~22–25 ซม. Box M) • ตลาดรองญี่ปุ่นรุ่นเดี่ยว (Giradom/Kiseitora/再生人) ปิด ¥22,000–¥33,000 (~$145–$220) ส่วนต่างแคบ + กินกระเป๋า + ฐานลูกค้าไทยยังแคบ ห้ามแลกเวลา VIP (ยกเว้นหน้างานมีตัวลับคอลแลป BlackPearls)"
     },
     {
       "id": "vsf-luke-smell-good",
