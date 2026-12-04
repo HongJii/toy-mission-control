@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
-  "last_run_at": "2026-12-04T00:55:22Z",
-  "last_heartbeat_at": "2026-12-04T00:55:22Z",
-  "last_run_status": "OK",
+  "last_run_at": "2026-12-04T02:58:37Z",
+  "last_heartbeat_at": "2026-12-04T02:58:37Z",
+  "last_run_status": "CHANGES_DETECTED",
   "last_run_mode": "live",
   "last_save_reason": "manual/force-save",
   "targets": {
@@ -13,7 +13,7 @@
       "priority": "CRITICAL",
       "scope": "permanent",
       "alert_mode": "any_post",
-      "last_checked_at": "2026-12-04T00:55:22Z",
+      "last_checked_at": "2026-12-04T02:58:37Z",
       "http_status": 200,
       "content_hash": "bc0cd17ae04389038d6c7c6bda4d3c6d66e376a9339204876ec4c846b853f1fe",
       "content_length": 1431,
@@ -75,7 +75,7 @@
       "priority": "CRITICAL",
       "scope": "permanent",
       "alert_mode": "any_post",
-      "last_checked_at": "2026-12-04T00:55:22Z",
+      "last_checked_at": "2026-12-04T02:58:37Z",
       "http_status": 200,
       "content_hash": "4b04df5aa044eb06bb1f8d11218f018d7f284941d9e541d8b5fa100fc3988e7b",
       "content_length": 731,
@@ -136,10 +136,10 @@
       "priority": "HIGH",
       "scope": "wf2027-winter",
       "alert_mode": "keywords_or_change",
-      "last_checked_at": "2026-12-04T00:55:22Z",
+      "last_checked_at": "2026-12-04T02:58:37Z",
       "http_status": 200,
-      "content_hash": "0e427ce98d9f71a2dce45cbd66cbbd74271a5385a9672ae6e568f64e65211883",
-      "content_length": 1564,
+      "content_hash": "16634543fb5c7a596eb6fafe4a692cf7c1792b4dec0af734b9a4a210d913d97f",
+      "content_length": 1486,
       "content_lines": [
         "新着情報",
         "ディーラーリスト",
@@ -152,6 +152,7 @@
         "ディーラーリスト",
         "チケット購入",
         "コスプレ参加方法",
+        "WFアワード",
         "入場に関するご案内",
         "実行委員会 代表挨拶",
         "過去の開催情報",
@@ -221,11 +222,8 @@
         "Official Stage",
         "公式ステージ",
         "Coming Soon",
-        "Wonder Showcase",
-        "ワンダー",
-        "ショウケース",
-        "諸事情によりワンダーショウケースはしばらくの間、活動を休止いたします。",
-        "歴代のアーティスト＆プレゼンテーション作品はこちらよりご覧いただけます。",
+        "WF AWARD",
+        "WFアワード",
         "View More",
         "Official Social Media",
         "公式SNS で最新情報をCHECK!!",
@@ -287,7 +285,7 @@
         "ワンフェス",
         "2027"
       ],
-      "status": "OK",
+      "status": "CHANGED",
       "error": null
     },
     "wonfes-ticket": {
@@ -297,10 +295,10 @@
       "priority": "HIGH",
       "scope": "wf2027-winter",
       "alert_mode": "keywords_or_change",
-      "last_checked_at": "2026-12-04T00:55:22Z",
+      "last_checked_at": "2026-12-04T02:58:37Z",
       "http_status": 200,
-      "content_hash": "db745d298de8a9ba989e95c9dc4315d2e7d09eaaf27424dd449e8244eb830566",
-      "content_length": 4587,
+      "content_hash": "28eacc275bc9799142078cd35a89fa7ed60471467bd271076ee3f6b039e84fce",
+      "content_length": 4594,
       "content_lines": [
         "新着情報",
         "ディーラーリスト",
@@ -313,6 +311,7 @@
         "ディーラーリスト",
         "チケット購入",
         "コスプレ参加方法",
+        "WFアワード",
         "入場に関するご案内",
         "実行委員会 代表挨拶",
         "過去の開催情報",
@@ -566,12 +565,92 @@
         "抽選",
         "2027"
       ],
-      "status": "OK",
+      "status": "CHANGED",
       "error": null
     }
   },
   "sent_milestones": {},
   "alert_history": [
+    {
+      "kind": "web_change",
+      "timestamp": "2026-12-04T02:58:37Z",
+      "target_id": "wonfes-ticket",
+      "target_name": "Wonder Festival 2027 [W] Tickets (ワンフェス2027[冬] 入場チケット)",
+      "url": "https://wonfes.jp/specialsite/ticket/",
+      "priority": "HIGH",
+      "alert_mode": "keywords_or_change",
+      "reason": "ตรวจพบข้อความเปลี่ยนแปลงจริง (+1 / -0 บรรทัด) บน Wonder Festival 2027 [W] Tickets",
+      "new_keywords": [],
+      "triggered_keywords": [],
+      "matched_keywords": [
+        "海外在住者",
+        "For overseas customer",
+        "A区分",
+        "B区分",
+        "C区分",
+        "完売",
+        "12月18日",
+        "優先入場券",
+        "エリアマップ",
+        "企業",
+        "Wonder Festival",
+        "ワンフェス",
+        "抽選",
+        "2027"
+      ],
+      "diff_added": [
+        "WFアワード"
+      ],
+      "diff_removed": [],
+      "diff_preview": "+ WFアワード",
+      "old_hash": "db745d298de8a9ba989e95c9dc4315d2e7d09eaaf27424dd449e8244eb830566",
+      "new_hash": "28eacc275bc9799142078cd35a89fa7ed60471467bd271076ee3f6b039e84fce",
+      "notified_channels": [
+        "discord:event"
+      ]
+    },
+    {
+      "kind": "web_change",
+      "timestamp": "2026-12-04T02:58:37Z",
+      "target_id": "wonfes-official",
+      "target_name": "Wonder Festival 2027 [W] Official (ワンダーフェスティバル2027[冬] 公式)",
+      "url": "https://wonfes.jp/specialsite/",
+      "priority": "HIGH",
+      "alert_mode": "keywords_or_change",
+      "reason": "ตรวจพบข้อความเปลี่ยนแปลงจริง (+3 / -5 บรรทัด) บน Wonder Festival 2027 [W] Official",
+      "new_keywords": [],
+      "triggered_keywords": [],
+      "matched_keywords": [
+        "当日版権",
+        "エリアマップ",
+        "企業",
+        "会場マップ",
+        "ディーラー",
+        "WF2027",
+        "チケット",
+        "Wonder Festival",
+        "ワンフェス",
+        "2027"
+      ],
+      "diff_added": [
+        "WFアワード",
+        "WF AWARD",
+        "WFアワード"
+      ],
+      "diff_removed": [
+        "Wonder Showcase",
+        "ワンダー",
+        "ショウケース",
+        "諸事情によりワンダーショウケースはしばらくの間、活動を休止いたします。",
+        "歴代のアーティスト＆プレゼンテーション作品はこちらよりご覧いただけます。"
+      ],
+      "diff_preview": "+ WFアワード\n+ WF AWARD\n+ WFアワード\n- Wonder Showcase\n- ワンダー\n- ショウケース\n- 諸事情によりワンダーショウケースはしばらくの間、活動を休止いたします。\n... (อีก 1 บรรทัด)",
+      "old_hash": "0e427ce98d9f71a2dce45cbd66cbbd74271a5385a9672ae6e568f64e65211883",
+      "new_hash": "16634543fb5c7a596eb6fafe4a692cf7c1792b4dec0af734b9a4a210d913d97f",
+      "notified_channels": [
+        "discord:event"
+      ]
+    },
     {
       "kind": "web_change",
       "timestamp": "2026-12-02T00:29:39Z",
