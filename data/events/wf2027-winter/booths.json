@@ -10,7 +10,7 @@
       "BOTH": "ทั้ง 2 วัน (13–14 ก.พ.)",
       "TBD": "ยังไม่ประกาศวัน"
     },
-    "updated_at": "2026-11-28",
+    "updated_at": "2026-12-04",
     "source_note": "Reseller Watchlist (Draft) คัดจากรายชื่อดีลเลอร์ทางการ WF2027 [Winter] (exports/wf2027_sofubi_209.md & exports/wf2027_corp_71.md) — โฟกัสกลุ่มความเสี่ยงติดมือต่ำสำหรับหน้าร้านเมก้าสะพานเหล็ก (รออัปเดต Hall/Booth จริงใน Phase 2 ม.ค. 2027)",
     "price_note": "แยก price_status ชัดเจน: confirmed (price_jpy = ราคาประกาศทางการ) vs tbd (price_jpy = null, est_budget_jpy = งบสำรองประมาณการ)"
   },
@@ -413,14 +413,14 @@
       "booth_no": "TBD",
       "buy_method": "Queue",
       "price_status": "confirmed",
-      "price_jpy": 27800,
+      "price_jpy": 27400,
       "est_budget_jpy": null,
       "est_margin_thb": 5500,
       "box_size": "S",
       "qty_limit_per_person": 1,
       "collected": false,
       "url": "https://www.medicos-e.net/news/",
-      "last_verified": "2026-11-28",
+      "last_verified": "2026-12-04",
       "items": [
         {
           "sku": "johnny-joestar-3rd",
@@ -429,7 +429,9 @@
           "grade": "A",
           "deadstock_risk": "Low",
           "p_win": 0.55,
-          "price_jpy": 9900,
+          "price_jpy": 9500,
+          "venue_stock": 400,
+          "online_stock": 1600,
           "est_margin_thb": 2800,
           "box_size": "S",
           "qty_limit_per_person": 1
@@ -442,6 +444,8 @@
           "deadstock_risk": "Med",
           "p_win": 0.4,
           "price_jpy": 8000,
+          "venue_stock": 550,
+          "online_stock": 1600,
           "est_margin_thb": 1500,
           "box_size": "S",
           "qty_limit_per_person": 1
@@ -454,12 +458,14 @@
           "deadstock_risk": "Med",
           "p_win": 0.65,
           "price_jpy": 9900,
+          "venue_stock": 400,
+          "online_stock": 1600,
           "est_margin_thb": 1200,
           "box_size": "S",
           "qty_limit_per_person": 1
         }
       ],
-      "notes": "Multi-SKU 3 รุ่นในคิวเดียว: Johnny 3rd (¥9,900 เกรด A), Killer Queen Clear (¥8,000 เกรด B), Jonathan 3rd (¥9,900 เกรด B) — ⚠️ ระวัง: Killer Queen มี Online Supply 74% (1,600 ออนไลน์ส่งปลาย ก.พ. vs 550 หน้างาน) และบัตร Cat A เข้าหลัง Priority จึงไม่ควรแลกกับคิวเช้า Sofubi เดี่ยว ๆ แต่คุ้มหากแยกสาย 2 คนเก็บแบบตะกร้า 3 ตัวในฮอลล์ Corporate (ตัดสินใจจริงใน Phase 2)"
+      "notes": "Multi-SKU 3 รุ่นในคิวเดียว (อัปเดตราคา+สต็อกหน้างานจริง 4 ธ.ค. 2026): Johnny 3rd (หน้างาน ¥9,500 / สต็อก 400 ตัว FCFS • เกรด A), Killer Queen Clear & Gold (หน้างาน ¥8,000 / สต็อก 550 ตัว FCFS • แถม Stray Cat + Sheer Heart Attack • เกรด B), Jonathan 3rd (หน้างาน ¥9,900 / สต็อก 400 ตัว FCFS • เกรด B) — รวมชุด 3 ตัว ¥27,400 • ⚠️ ระวัง: ทุกรุ่นมี Online Lotto 1,600 ตัว (ปิดรับ 5 ม.ค. ส่งปลาย ก.พ.) และบัตร Cat A เข้าหลัง Priority จึงไม่ควรแลกกับคิวเช้า Sofubi เดี่ยว ๆ แต่คุ้มหากแยกสาย 2 คนเก็บแบบตะกร้า 3 ตัวในฮอลล์ Corporate (ตัดสินใจจริงใน Phase 2)"
     },
     {
       "id": "tamashii-nations",
