@@ -2,7 +2,7 @@
   "meta": {
     "schema_version": 2,
     "description": "รายการเว็บที่บอท Zero-Token เฝ้าดู (รองรับทั้งเว็บเฝ้า Lotto ถาวรตลอดปีแบบแจ้งทุกโพสต์ใหม่ และเว็บประกาศงานเฉพาะกิจ)",
-    "updated_at": "2026-11-27",
+    "updated_at": "2026-12-06",
     "alert_modes": {
       "any_post": "แจ้งเตือนทันทีทุกครั้งที่เนื้อหา/โพสต์เปลี่ยน โดยไม่ต้องรอคีย์เวิร์ดเฉพาะงาน (เหมาะกับค่ายที่เปิด Lotto ตลอดปี)",
       "keywords_or_change": "แจ้งเตือนเมื่อหน้าเว็บเปลี่ยน พร้อมไฮไลต์คีย์เวิร์ดสำคัญ (เช่น 当日版権, エリアマップ, 企業)"
@@ -77,6 +77,66 @@
         "footer"
       ],
       "notes": "เฝ้าถาวรตลอดปี — เช็กหัวข้อส่วน News LIST หน้าแรกสำรองคู่กับหน้า /content/"
+    },
+    {
+      "id": "t9g-museum-shop",
+      "name_en": "T9G (MUSEUM) — Shop & Global Lotto",
+      "name_jp": "T9G 公式ショップ・抽選 (muse-um.com/shop)",
+      "url": "https://www.muse-um.com/shop/",
+      "priority": "CRITICAL",
+      "scope": "permanent",
+      "alert_mode": "any_post",
+      "category": "Sofubi / Year-Round Global Lotto",
+      "enabled": true,
+      "keywords": [
+        "Lottery",
+        "lottery order",
+        "RANGEAS",
+        "DOUBLE",
+        "overseas",
+        "抽選",
+        "OPEN",
+        "forms.gle"
+      ],
+      "ignore_selectors": [
+        "script",
+        "style",
+        "noscript",
+        "svg",
+        "iframe",
+        "footer"
+      ],
+      "notes": "เฝ้าถาวรตลอดปี (แบรนด์ที่ 2) — จับหน้า /shop/ ของ T9G (@xt9gx) สำหรับ Global Online Lotto ส่งตรงมาไทย (Rangeas / Rangeas Double ฯลฯ) เนื้อหานิ่งมาก จับ Diff แม่นระดับ 0% False Positive"
+    },
+    {
+      "id": "t9g-museum-info",
+      "name_en": "T9G (MUSEUM) — Exhibitions & News",
+      "name_jp": "T9G 展示・イベント情報 (muse-um.com/info)",
+      "url": "https://www.muse-um.com/info/",
+      "priority": "HIGH",
+      "scope": "permanent",
+      "alert_mode": "any_post",
+      "category": "Sofubi / Year-Round Exhibitions",
+      "enabled": true,
+      "keywords": [
+        "Exhibition",
+        "Solo",
+        "The Little Hut",
+        "Gallery",
+        "RANGEAS",
+        "Lottery",
+        "抽選",
+        "Pop-up"
+      ],
+      "ignore_selectors": [
+        "script",
+        "style",
+        "noscript",
+        "svg",
+        "iframe",
+        "footer"
+      ],
+      "notes": "เฝ้าถาวรตลอดปี — จับประกาศนิทรรศการเดี่ยว/กลุ่ม (Solo & Group Exhibition, Pop-up ฮ่องกง/ไต้หวัน/ญี่ปุ่น) ของ T9G คู่กับหน้า /shop/"
     },
     {
       "id": "wonfes-official",

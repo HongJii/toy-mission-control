@@ -2,7 +2,7 @@
   "meta": {
     "schema_version": 2,
     "description": "รายการแบรนด์ที่เฝ้า Lotto ถาวรตลอดทั้งปี (แยกขาดจากงาน Event เฉพาะกิจ — เพิ่ม/ลดแบรนด์ได้ง่าย)",
-    "updated_at": "2026-11-27",
+    "updated_at": "2026-12-06",
     "status_flow": [
       "Watching",
       "Open",
@@ -31,6 +31,26 @@
       "home_url": "https://www.headlockstudio.com/",
       "last_verified": "2026-11-27",
       "notes": "แบรนด์หลักที่เฝ้าตลอดปี — บอทจับทั้งหน้า /content/ และหน้าแรก แจ้งเข้า Discord/Telegram ทันทีที่มีโพสต์ใหม่พร้อมข้อความส่วนที่เปลี่ยนจริง"
+    },
+    {
+      "id": "t9g-permanent",
+      "target_id": "t9g-museum-shop",
+      "featured": true,
+      "priority": "CRITICAL",
+      "brand_en": "T9G (Takuji Honda)",
+      "brand_jp": "T9G（@xt9gx / RANGEAS）",
+      "product_en": "RANGEAS / RANGEAS DOUBLE — Global Online Lotto",
+      "product_jp": "ランジアス系・海外発送対応オンライン抽選（通年監視）",
+      "status": "Watching",
+      "watch_rule": "แจ้งเตือนทุกโพสต์ใหม่ (Any Post) + Text Diff บน /shop/ & /info/",
+      "open_date": "สุ่มประกาศเป็นรอบตลอดปี (มักเปิดรับ 48 ชม. ศุกร์–อาทิตย์ 21:00 JST)",
+      "close_date": "Japan & Overseas ส่งตรงมาไทยผ่าน Google Form บนหน้า /shop/",
+      "estimated_jpy": 25000,
+      "est_margin_thb": 8000,
+      "url": "https://www.muse-um.com/shop/",
+      "home_url": "https://www.muse-um.com/info/",
+      "last_verified": "2026-12-06",
+      "notes": "แบรนด์หลักที่ 2 เฝ้าตลอดปี — ตลาดรอง Rangeas / Double เฉลี่ย ¥55,000+ ($350–$500+) สภาพคล่องสูงในไทย • บอทเฝ้าทั้งหน้า /shop/ (Lotto Drop) และ /info/ (นิทรรศการ/Pop-up) แจ้งเข้า #lotto-alerts ทันที"
     }
   ]
 }
