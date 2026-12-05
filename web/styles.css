@@ -684,15 +684,19 @@ details[open] > .accordion-summary .acc-chevron { transform: rotate(180deg); }
   border-radius: var(--radius);
   padding: 20px;
   box-shadow: 0 14px 36px rgba(244, 63, 94, 0.14);
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 .spotlight-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.spotlight-top > div { min-width: 0; flex: 1 1 200px; }
+.spotlight-top .badge { white-space: normal; flex-shrink: 1; max-width: 100%; line-height: 1.35; border-radius: 12px; overflow-wrap: anywhere; text-align: left; }
 .spotlight-kicker { display: inline-flex; align-items: center; gap: 6px; font-size: 0.74rem; font-weight: 700; color: #fda4af; margin-bottom: 6px; }
 .pulse-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-red); animation: pulse 2s infinite; }
 @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.7); } 70% { box-shadow: 0 0 0 8px rgba(244, 63, 94, 0); } 100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0); } }
 .spotlight-title { font-family: "Space Grotesk", "Noto Sans Thai", sans-serif; font-size: 1.45rem; font-weight: 700; }
 .jp-sub { font-size: 0.84rem; color: #cbd5e1; margin-top: 2px; }
 .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-top: 14px; }
-.meta-box { background: rgba(11, 15, 25, 0.55); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 9px 11px; }
+.meta-box { background: rgba(11, 15, 25, 0.55); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 9px 11px; min-width: 0; overflow-wrap: break-word; }
 .meta-box .label { display: block; font-size: 0.72rem; color: var(--text-muted); margin-bottom: 2px; }
 .meta-box .val { font-size: 0.88rem; font-weight: 600; color: var(--text); }
 .spotlight-actions { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
@@ -1273,6 +1277,12 @@ details[open] > .accordion-summary .acc-chevron { transform: rotate(180deg); }
   .booths-grid { grid-template-columns: 1fr; gap: 10px; }
   .booth-card { padding: 12px; gap: 8px; }
   .booth-title { font-size: 0.96rem; }
+
+  /* Brand Lotto Spotlight compact mobile fit (zero horizontal overflow) */
+  .spotlight-card { padding: 14px 13px; }
+  .spotlight-title { font-size: 1.2rem; }
+  .spotlight-actions .toolbar-btn-pair { width: 100%; }
+  .spotlight-actions .toolbar-btn-pair > a { flex: 1 1 auto; text-align: center; justify-content: center; }
 
   .countdown-chip { font-size: 0.72rem; padding: 4px 8px; }
 }

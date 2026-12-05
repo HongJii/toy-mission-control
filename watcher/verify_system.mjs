@@ -122,6 +122,14 @@ if (!appJs.includes("globalActiveEvents") || !appJs.includes("has_event_feed !==
   ok("Global Dashboard Contract (globalActiveEvents + 0-404 feed guard)");
 }
 
+// 5b. Mobile Overflow Regression Guard (Brand Lotto Spotlight badge wrapping)
+const stylesCss = fs.readFileSync(path.join(ROOT, "web/styles.css"), "utf8");
+if (!/\.spotlight-top\s+\.badge\s*\{[^}]*white-space:\s*normal/.test(stylesCss)) {
+  fail("Mobile overflow regression: .spotlight-top .badge must allow white-space: normal wrapping");
+} else {
+  ok("Mobile Overflow Guard (.spotlight-top .badge wraps cleanly)");
+}
+
 // 6. Zero Secret & PII Leak Check
 const forbiddenTokens = [
   "api/webhooks/",
