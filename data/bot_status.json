@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
-  "last_run_at": "2026-12-10T13:29:08Z",
-  "last_heartbeat_at": "2026-12-10T13:29:08Z",
-  "last_run_status": "OK",
+  "last_run_at": "2026-12-10T18:21:13Z",
+  "last_heartbeat_at": "2026-12-10T18:21:13Z",
+  "last_run_status": "CHANGES_DETECTED",
   "last_run_mode": "live",
   "last_save_reason": "manual/force-save",
   "targets": {
@@ -13,7 +13,7 @@
       "priority": "CRITICAL",
       "scope": "permanent",
       "alert_mode": "any_post",
-      "last_checked_at": "2026-12-10T13:29:08Z",
+      "last_checked_at": "2026-12-10T18:21:13Z",
       "http_status": 200,
       "content_hash": "bc0cd17ae04389038d6c7c6bda4d3c6d66e376a9339204876ec4c846b853f1fe",
       "content_length": 1431,
@@ -75,7 +75,7 @@
       "priority": "CRITICAL",
       "scope": "permanent",
       "alert_mode": "any_post",
-      "last_checked_at": "2026-12-10T13:29:08Z",
+      "last_checked_at": "2026-12-10T18:21:13Z",
       "http_status": 200,
       "content_hash": "4b04df5aa044eb06bb1f8d11218f018d7f284941d9e541d8b5fa100fc3988e7b",
       "content_length": 731,
@@ -136,7 +136,7 @@
       "priority": "HIGH",
       "scope": "wf2027-winter",
       "alert_mode": "keywords_or_change",
-      "last_checked_at": "2026-12-10T13:29:08Z",
+      "last_checked_at": "2026-12-10T18:21:13Z",
       "http_status": 200,
       "content_hash": "16634543fb5c7a596eb6fafe4a692cf7c1792b4dec0af734b9a4a210d913d97f",
       "content_length": 1486,
@@ -295,7 +295,7 @@
       "priority": "HIGH",
       "scope": "wf2027-winter",
       "alert_mode": "keywords_or_change",
-      "last_checked_at": "2026-12-10T13:29:08Z",
+      "last_checked_at": "2026-12-10T18:21:13Z",
       "http_status": 200,
       "content_hash": "28eacc275bc9799142078cd35a89fa7ed60471467bd271076ee3f6b039e84fce",
       "content_length": 4594,
@@ -575,7 +575,7 @@
       "priority": "CRITICAL",
       "scope": "permanent",
       "alert_mode": "any_post",
-      "last_checked_at": "2026-12-10T13:29:08Z",
+      "last_checked_at": "2026-12-10T18:21:13Z",
       "http_status": 200,
       "content_hash": "0f2c90a5ff139ccfdc15208d7ec0a15d9e557220e00a61c982f1c13a7368eaee",
       "content_length": 129,
@@ -614,7 +614,7 @@
       "priority": "HIGH",
       "scope": "permanent",
       "alert_mode": "any_post",
-      "last_checked_at": "2026-12-10T13:29:08Z",
+      "last_checked_at": "2026-12-10T18:21:13Z",
       "http_status": 200,
       "content_hash": "ecb0aca788ba24692ba5f6d5c1ed8f9c4fb31d3601659d6e2aedb69cd72e1e48",
       "content_length": 14410,
@@ -1051,9 +1051,25 @@
   "sent_milestones": {
     "vietsofvi-2026:vsf2026-prearrival-ig-dec07": "2026-12-06T17:38:41Z",
     "vietsofvi-2026:vsf2026-cash-5050-dec08": "2026-12-07T17:56:59Z",
-    "vietsofvi-2026:vsf2026-fly-hcmc-dec10": "2026-12-09T18:13:27Z"
+    "vietsofvi-2026:vsf2026-fly-hcmc-dec10": "2026-12-09T18:13:27Z",
+    "vietsofvi-2026:vsf2026-final-lock-dec11": "2026-12-10T18:21:13Z"
   },
   "alert_history": [
+    {
+      "kind": "milestone",
+      "timestamp": "2026-12-10T18:21:13Z",
+      "target_id": "vietsofvi-2026:vsf2026-final-lock-dec11",
+      "target_name": "VIETSOFVI 2026 — VIETSOFVI คืนก่อนงาน: ล็อกแผน Wristband 3-Tier (#1–35 / #36–100 / #101–200) & Lotto Cutoff",
+      "url": "https://www.instagram.com/toyday.tz/",
+      "priority": "CRITICAL",
+      "category": "Final Lock",
+      "event_date": "2026-12-12",
+      "reason": "ตรวจเช็กเวลาเปิดเช็กอินจับฉลาก VIP, ผังบูธ S Cộng Studio, ราคาจริงที่ประกาศ, และเวลาปิดหย่อนฉลาก (lotto_cutoff) ของ IZUMONSTER / HEADLOCK STUDIO / PUNK DRUNKERS / BLACKPEARLS ก่อนพิมพ์ A4 หรือเปิดโหมด 📱 หน้างาน",
+      "notes": "ตรวจเช็กเวลาเปิดเช็กอินจับฉลาก VIP, ผังบูธ S Cộng Studio, ราคาจริงที่ประกาศ, และเวลาปิดหย่อนฉลาก (lotto_cutoff) ของ IZUMONSTER / HEADLOCK STUDIO / PUNK DRUNKERS / BLACKPEARLS ก่อนพิมพ์ A4 หรือเปิดโหมด 📱 หน้างาน",
+      "notified_channels": [
+        "discord:event"
+      ]
+    },
     {
       "kind": "milestone",
       "timestamp": "2026-12-09T18:13:27Z",
