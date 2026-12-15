@@ -26,7 +26,7 @@
       "dates": "เสาร์ 12 ธ.ค. 2026 (VIP 11:00–12:00 / General 12:00–18:00)",
       "start_iso": "2026-12-12T11:00:00+07:00",
       "venue": "S Cộng Studio (1 Truong Dinh Hoi, Xom Chieu, HCMC)",
-      "status": "ACTIVE",
+      "status": "COMPLETED",
       "currency": "USD",
       "fx_rate_thb": 34.5,
       "alt_currency": {
@@ -46,7 +46,7 @@
       ],
       "buy_methods": ["FCFS", "On-site Lotto", "TBD"],
       "data_dir": "events/vietsofvi-2026",
-      "notes": "งาน Sofubi อินดี้โฮจิมินห์ (Toyist Zone / @toyday.tz) • ทีม 2 คนถือ VIP ครบ จับฉลากคิว 1–200 หน้างาน • ใช้ Manual JSON ล้วนไม่เพิ่มบอท"
+      "notes": "Post-Mortem (12 ธ.ค.): คิว VIP #7 & #51 • จ่ายรวม ~฿20,000 • ขายหมดเฉพาะ HEADLOCK STUDIO (เก็บเอง/ห้ามขายตรงเสี่ยงหลุด VIP), IZU เป็น Lotto (เสี่ยงล็อกผล), ค่ายอื่นขายไม่หมด • ดูสรุปเต็มที่ intel/POST_MORTEM_VIETSOFVI_2026.md"
     },
     {
       "id": "wf2027-summer",
@@ -80,7 +80,7 @@
       "status": "RADAR",
       "priority": "HIGH",
       "anchors": ["HEADLOCK STUDIO", "Creature Bazaar", "Chokehazrd", "Shirahama Toy", "Sarujirushi", "Sqdblaster"],
-      "ticket_note": "ธีม 玩具大典 TOY FEAST • 160+ แบรนด์ (รวม Blitzkrieg, Draculazer, OHIGE no PON) + ประมูล ONE-OFF • บัตร: Coming Soon",
+      "ticket_note": "160+ แบรนด์ • บัตรทั่วไป Coming Soon • สุ่ม VIP แค่ 3 ใบทั้งงาน (14–27 ธ.ค. ประกาศ 29 ธ.ค. ไม่มีขาย) • ⚠️ หลัง Post-Mortem เวียดนาม: ไม่แนะนำบินถ้าไม่ได้ VIP",
       "url": "https://www.instagram.com/utoyia2001/"
     },
     {

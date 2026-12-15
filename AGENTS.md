@@ -16,7 +16,7 @@
 ## 2. Technical, Security & Multi-Event Rules
 - **Tech Stack:** **Zero-Dependency Node.js ล้วน** (ห้ามลง npm packages / Python / CLI เพิ่มลง Drive C โดยไม่ขออนุญาตก่อน; Windows PowerShell 5.1 ใช้ `;` แทน `&&`)
 - **Security (Public Repo):** **0 Secret Leak** เด็ดขาด — Discord Webhook URLs (`DISCORD_WEBHOOK_URL`, `DISCORD_EVENT_WEBHOOK_URL`) เก็บใน GitHub Repository Secrets เท่านั้น ห้ามลงไฟล์หรือ commit
-- **PWA Cache Busting:** ทุกครั้งที่แก้ `web/` (`index.html`, `styles.css`, `app.js`) ต้อง bump `CACHE_VERSION` ใน `web/sw.js` (ปัจจุบัน: `reseller-mc-v14` — **Pragmatic Freeze: แก้ได้เฉพาะฟีเจอร์/ข้อมูลที่จำเป็นและคุ้มค่าต่อการตัดสินใจจริง พร้อมผ่าน `verify_system.mjs` และตรวจหน้าเว็บจริงหลัง Deploy ทุกครั้ง**)
+- **PWA Cache Busting:** ทุกครั้งที่แก้ `web/` (`index.html`, `styles.css`, `app.js`) ต้อง bump `CACHE_VERSION` ใน `web/sw.js` (ปัจจุบัน: `reseller-mc-v15` — **Pragmatic Freeze: แก้เฉพาะงานที่สร้างมูลค่าตัดสินใจจริง ตัด UI หน้างานแบบ Real-time ที่ไม่ใช้จริงออก พร้อมผ่าน `verify_system.mjs` และตรวจหน้าเว็บจริงหลัง Deploy ทุกครั้ง**)
 - **Multi-Event Modularity:** แยกข้อมูลแต่ละงานไว้ใน `data/events/<event-id>/` และลงทะเบียนใน `data/events.json` — **ห้าม Hardcode ชื่อหรือกติกาของ WF2027 ลงใน Core Engine** เพื่อให้เพิ่มงานใหม่ (เช่น **ทริปเวียดนาม 10 ธ.ค. 2026**) ได้โดยไม่กระทบ WF2027
 
 ---
@@ -43,14 +43,13 @@
 ---
 
 ## 5. Current Status & Upcoming Milestones
-- **System Status:** **Pragmatic Freeze (Value-First) at `v14`** (`web/sw.js` `reseller-mc-v14`, Collapsible Upcoming Events & RADAR Dropdown + SW Auto-Reload + Global Dashboard Aggregation + Automated CI Gate `verify_system.mjs` + Discord Deploy Failure Alert + Multi-Currency + Wristband Playbook + Mobile Quick Edit + 2-Phone Plan Sync `TMC1:`) — ชะลอเฉพาะงานรื้อโครงสร้างใหญ่ แต่ **อนุญาตให้เพิ่มฟีเจอร์เล็ก-กลางที่มีมูลค่าสูงต่อการตัดสินใจก่อนบินได้ทันที** (ต้อง bump `CACHE_VERSION` + ผ่าน `verify_system.mjs` + ตรวจ Browser QA จริงหลัง Deploy)
-  - `wf2027-winter`: **Phase 1 Frozen** (`86b037b` / ข้อมูลไม่ถูกแตะต้อง)
-  - `vietsofvi-2026`: **COMMITTED** (`data/events/vietsofvi-2026/` Manual JSON 15 บูธ — ระหว่างนี้อัปเดตเฉพาะข้อมูลราคา/กติกาลง `booths.json` หรือแก้ด่วนบนมือถือ + ซิงก์ `TMC1:` เท่านั้น)
+- **System Status:** **Pragmatic Freeze (Intel-First) at `v15`** (`web/sw.js` `reseller-mc-v15`, Bot #1 เฝ้า Headlock + T9G + wonfes.jp, Bot #2 Watchlist S/A Digest, Automated CI Gate `verify_system.mjs`)
+  - `wf2027-winter`: **ACTIVE — Phase 1 Frozen** (D-Day กดตั๋ว Overseas 1DAY Category A วันที่ 18 ธ.ค. 10:00 น. ไทย ผ่าน Lawson Ticket `l-tike.com` โหมด Non-member + บัตรเครดิต 3D Secure 2.0)
+  - `vietsofvi-2026`: **COMPLETED** (Post-Mortem บันทึกแล้วที่ `intel/POST_MORTEM_VIETSOFVI_2026.md`)
 - **Upcoming Timeline:**
-  1. **10–12 ธ.ค. 2026:** บินและลุยหน้างานจริง **VIETSOFVI FESTIVAL 2026** (ทดสอบ `v12` หน้างานจริง + ทำ Post-Mortem 13 ธ.ค.)
-  2. **15 ธ.ค. 2026:** เตรียมบัตร/เงินเยนสำหรับกดตั๋ว WF2027
-  3. **18 ธ.ค. 2026 (10:00 น. ไทย):** D-Day กดตั๋ว Overseas 1DAY Category A
-  4. **กลางเดือน ม.ค. 2027:** เปิด **WF2027 Phase 2** เมื่อผังฮอลล์ (Halls 1–8) และไลน์อัพสินค้าจริงออก
+  1. **18 ธ.ค. 2026 (10:00 น. ไทย):** D-Day กดตั๋ว WF2027 Overseas 1DAY Category A (เสาร์ 13 + อาทิตย์ 14 ก.พ.)
+  2. **14–27 ธ.ค. 2026:** ช่วงสุ่ม VIP 3 ใบของ 4th DTT ไถหนาน (`@utoyia2001`, ประกาศผล 29 ธ.ค. — ไม่แนะนำบินถ้าไม่ได้ VIP)
+  3. **กลางเดือน ม.ค. 2027:** เปิด **WF2027 Phase 2** เมื่อผังฮอลล์ (Halls 1–8) และไลน์อัพสินค้าจริงออก (Calibrate เกรดด้วย Benchmark ของผู้ใช้ก่อนล็อกโพย)
 
 ---
 
@@ -97,8 +96,10 @@
   - **Model Tier Routing:** งานประจำช่วงข้อมูล/ข่าวสาร (เช็ก IG, ค้นเว็บ, อัปเดต JSON, รัน Gate) ใช้โมเดลระดับกลาง (Medium) ได้อย่างมีประสิทธิภาพ; แต่เมื่อเข้าสู่ **งานรื้อสถาปัตยกรรม/โค้ดใหญ่** (เช่น เฟส `v13` รื้อ `Booth → SKUs` Parent–Child, เขียนสูตร `WF2027 Phase 2 EV Math`, หรือแก้ UI/Core หลายไฟล์พร้อมกัน) **ให้แจ้งแนะนำผู้ใช้สลับขึ้นโมเดลระดับสูง (High / Pro)** เสมอ
   - **Conversation Length & Handoff Rule (กันบริบทยาวเกิน/หลงประเด็น):** ให้แจ้งเตือนผู้ใช้ตรง ๆ เพื่อ **เปิด Conversation ใหม่ (หรือใช้ `/compact`)** ทันทีเมื่อครบเกณฑ์ใดเกณฑ์หนึ่ง: (1) แชทยาวเกิน **~15–20 รอบสนทนา** หรือปนกันเกิน **3 งาน/หัวข้อใหญ่** (เช่น แก้โค้ด + แก้บอท + ตรวจ IG หลายวัน), หรือ (2) ปิดเฟสงานชัดเจน (เช่น จบเช็ก Teaser → เข้าช่วง Final Pre-Flight Lock / Post-Mortem) โดยก่อนปิดแชทต้องบันทึกข้อมูลสำคัญลงไฟล์ใน Repo + `push` ให้ครบ และ **เตรียม Starter Prompt สั้น ๆ ให้ผู้ใช้ก๊อปวางเปิดแชทใหม่ได้ทันที**
   - **Hygiene & Red Team:** หากควรเปิด Project/Repo ใหม่ หรือใช้ Tools / AI ต่างค่ายช่วยเป็น Second Opinion / Red Team ให้แจ้งแนะนำผู้ใช้ตรง ๆ เสมอ
-- **Backlog Post-Vietnam (`v15` — หลังกลับจากเวียดนาม 13 ธ.ค. เตรียมใช้เต็มรูปแบบใน WF2027):**
-  - *(Shipped in `v13–v14`: Collapsible Upcoming Events & RADAR Dropdown + SW Auto-Reload + Bot #2 Watchlist S/A Discord Digest + 3 งาน RADAR ปี 2027 พร้อมไลน์อัพชุดแรก 4th DTT TOY FEAST)*
-  - **3-State Field Status:** เพิ่มสถานะ **`Pending / Collected / Missed-Skipped`** บนหน้า `📱 หน้างาน` (ควบคู่กับ Discovery Trigger + Post-Trip Ledger)
-  - **Parent–Child Data Model (`Booth → SKUs` Architecture):** แยกชั้นแม่ (**`Booth`**: เลขบูธ, กติกาคิว/Lotto, เวลา `lotto_cutoff`) และชั้นลูก (**`Items / SKUs`**: คัดเกรด `S/A/B`, ราคา `Confirmed/TBD`, ขนาดกล่อง `Box S/M/L`, โควต้า, และสถานะ 3-State `Pending / Collected / Missed-Skipped` แยกรายชิ้น) โดยให้เกรดและงบรวมของบูธคำนวณอัตโนมัติจาก SKU ที่เลือก เพื่อรองรับกรณี 1 บูธมีหลายเกรดปนกันหรือซื้อได้เพียงบางชิ้นหน้างาน
-  - **UI Polish (จากผลตรวจ Production `v12`):** (1) ขยายความกว้าง/ย่อคอลัมน์ตาราง Phase 2 บน Desktop `1280px` ให้คอลัมน์ `งบ/ตัว` ไม่ต้องเลื่อนขวา (~48px), (2) ลบข้อความ Hardcode `(ม.ค. 2027) / Hall 1–8` ในหัวข้อรอง Phase 2 ให้เปลี่ยนตามอีเวนต์, (3) จัดปุ่ม `✕ ปิด` และปุ่ม `TBD/Confirmed` ใน `#quick-edit-modal` บนมือถือ `390px` ให้อยู่บรรทัดเดียวสวยงาม, (4) เพิ่มความสูงปุ่มชิปบนมือถือจาก ~30px เป็น ~38–40px เพื่อกดมือเดียวตอนเดินวิ่งง่ายขึ้น
+- **Post-Vietnam Field Rules (บังคับใช้ตั้งแต่ 16 ธ.ค. 2026 — อ้างอิง `intel/POST_MORTEM_VIETSOFVI_2026.md`):**
+  - **Strict Anti-Hype / Scarcity Grading:** **ห้ามให้เกรด S/A จากยอด IG Likes หรือราคาตั้งขายเก่าใน Yahoo! JP / eBay เดี่ยว ๆ** — หากค่ายมีโอกาสขายไม่หมดหน้างาน = ไม่มี Scarcity = ห้ามตีเป็นเกรด A ให้กดลง B/Skip และบังคับใช้ **Benchmark แบรนด์ที่ขายออกจริงที่เมก้าสะพานเหล็กจากผู้ใช้** เป็นตัวตั้งต้นเสมอ
+  - **VIP / Blacklist Hold Separation (`🔒 VIP/Hold` vs `💵 Flippable Cash`):** สินค้าที่ห้ามขายต่อตรง ๆ เพราะเสี่ยงโดนตัดสิทธิ์ VIP (เช่น `HEADLOCK STUDIO`) ต้องแยกออกจากกำไรเงินสดของทริปชัดเจน ห้ามนับเป็น Instant Cash Flip ROI
+  - **Indie Lotto Rigging Risk:** งานอินดี้ขนาดเล็กที่จัด On-site Lotto มีความเสี่ยงล็อกผล/คนในสูงมาก (`P_win` คนนอกใกล้ `0%`) ห้ามใช้เป็นเหตุผลหลักในการจองตั๋วเครื่องบิน
+- **Backlog (Pruned หลัง Post-Mortem เวียดนาม — โฟกัสเฉพาะของที่ใช้จริง):**
+  - **ตัดทิ้ง / พักยาว:** `3-State Field Status (Pending/Collected/Missed)` และฟีเจอร์ Real-time On-Site Tracking ทั้งหมด (หน้างานจริงผู้ใช้ไม่แตะแอป Real-time ใช้แค่โพยก่อนบิน)
+  - **คงไว้ทำช่วง ม.ค. 2027 (WF2027 Phase 2):** (1) แยก `EV คาดหวังจริง` vs `Max Profit`, (2) ปุ่มกรอง `SAT / SUN` ในหน้า `📱 หน้างาน`, (3) Global Discovery Radar (`Anchor Brands ∩ Global News Hubs`) เพื่อจับข่าวงาน/Online Drop อัตโนมัติ, และ (4) UI Polish เล็กน้อยเฉพาะจุดที่อ่านโพยง่ายขึ้น
