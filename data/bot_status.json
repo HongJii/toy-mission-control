@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "last_run_at": "2026-12-16T02:36:20Z",
-  "last_heartbeat_at": "2026-12-16T02:36:20Z",
+  "last_run_at": "2026-12-16T03:32:24Z",
+  "last_heartbeat_at": "2026-12-16T03:32:24Z",
   "last_run_status": "CHANGES_DETECTED",
   "last_run_mode": "live",
   "last_save_reason": "manual/force-save",
@@ -13,7 +13,7 @@
       "priority": "CRITICAL",
       "scope": "permanent",
       "alert_mode": "any_post",
-      "last_checked_at": "2026-12-16T02:36:20Z",
+      "last_checked_at": "2026-12-16T03:32:24Z",
       "http_status": 200,
       "content_hash": "bc0cd17ae04389038d6c7c6bda4d3c6d66e376a9339204876ec4c846b853f1fe",
       "content_length": 1431,
@@ -75,7 +75,7 @@
       "priority": "CRITICAL",
       "scope": "permanent",
       "alert_mode": "any_post",
-      "last_checked_at": "2026-12-16T02:36:20Z",
+      "last_checked_at": "2026-12-16T03:32:24Z",
       "http_status": 200,
       "content_hash": "4b04df5aa044eb06bb1f8d11218f018d7f284941d9e541d8b5fa100fc3988e7b",
       "content_length": 731,
@@ -136,10 +136,10 @@
       "priority": "HIGH",
       "scope": "wf2027-winter",
       "alert_mode": "keywords_or_change",
-      "last_checked_at": "2026-12-16T02:36:20Z",
+      "last_checked_at": "2026-12-16T03:32:24Z",
       "http_status": 200,
-      "content_hash": "3925d5d2f675b6c53e87dcc7b20c00f5e49bcb875c955d246b82f43a0196eb25",
-      "content_length": 1473,
+      "content_hash": "cb7f6da7609451329226c707ed180ec6fac286ef37984e9a3936748fb7706931",
+      "content_length": 1478,
       "content_lines": [
         "新着情報",
         "ディーラーリスト",
@@ -169,9 +169,8 @@
         "View More",
         "新着情報",
         "一般入場者情報",
-        "ディーラー情報",
-        "2026.12.04",
-        "帰ってきたウルトラ怪獣WF",
+        "2026.12.16",
+        "「帰ってきたウルトラ怪獣ワンフェス」特設ページ公開！",
         "一般入場者情報",
         "2026.11.27",
         "入場券販売のお知らせ",
@@ -295,9 +294,9 @@
       "priority": "HIGH",
       "scope": "wf2027-winter",
       "alert_mode": "keywords_or_change",
-      "last_checked_at": "2026-12-16T02:36:20Z",
+      "last_checked_at": "2026-12-16T03:32:24Z",
       "http_status": 200,
-      "content_hash": "18b8709bbe93ffe23155eea1955522b44dca92b92c4160b948f67b038118afbb",
+      "content_hash": "13f5c76af9e82fcfea6973edf248ea32d5bf64ba4f8ed1dcd6884fed34d4ac0e",
       "content_length": 4759,
       "content_lines": [
         "新着情報",
@@ -403,7 +402,7 @@
         "2027年1月8日(金) 12:00 ～",
         "2027年2月12日(金) 23:59",
         "販売対象：A区分、B区分、C区分",
-        "※ A・B区分は、第一段・第二弾にて完売の場合は",
+        "※ A・B区分は、第一弾・第二弾にて完売の場合は",
         "販売はございません。",
         "チケット購入",
         "全国のローソン・ミニストップのLoppi端末でもご購入いただけます。（Lコード：38980）",
@@ -438,7 +437,7 @@
         "2027年1月8日(金) 12:00 ～",
         "2027年2月12日(金) 23:59",
         "販売対象：A区分、B区分、C区分",
-        "※ A・B区分は、第一段・第二弾にて完売の場合は",
+        "※ A・B区分は、第一弾・第二弾にて完売の場合は",
         "販売はございません。",
         "チケット購入",
         "全国のローソン・ミニストップのLoppi端末でもご購入いただけます。（Lコード：38980）",
@@ -579,7 +578,7 @@
       "priority": "CRITICAL",
       "scope": "permanent",
       "alert_mode": "any_post",
-      "last_checked_at": "2026-12-16T02:36:20Z",
+      "last_checked_at": "2026-12-16T03:32:24Z",
       "http_status": 200,
       "content_hash": "0f2c90a5ff139ccfdc15208d7ec0a15d9e557220e00a61c982f1c13a7368eaee",
       "content_length": 129,
@@ -618,7 +617,7 @@
       "priority": "HIGH",
       "scope": "permanent",
       "alert_mode": "any_post",
-      "last_checked_at": "2026-12-16T02:36:20Z",
+      "last_checked_at": "2026-12-16T03:32:24Z",
       "http_status": 200,
       "content_hash": "ecb0aca788ba24692ba5f6d5c1ed8f9c4fb31d3601659d6e2aedb69cd72e1e48",
       "content_length": 14410,
@@ -1062,6 +1061,88 @@
     "wf2027-winter:wf2027-ticket-remind-dec15": "2026-12-14T18:11:18Z"
   },
   "alert_history": [
+    {
+      "kind": "web_change",
+      "timestamp": "2026-12-16T03:32:24Z",
+      "target_id": "wonfes-ticket",
+      "target_name": "Wonder Festival 2027 [W] Tickets (ワンフェス2027[冬] 入場チケット)",
+      "url": "https://wonfes.jp/specialsite/ticket/",
+      "priority": "HIGH",
+      "alert_mode": "keywords_or_change",
+      "reason": "🔥 [TRIGGER อัปเดตแผน] พบคำสำคัญ (完売) ในเนื้อหาใหม่บน Wonder Festival 2027 [W] Tickets!",
+      "new_keywords": [],
+      "triggered_keywords": [
+        "完売"
+      ],
+      "matched_keywords": [
+        "海外在住者",
+        "For overseas customer",
+        "A区分",
+        "B区分",
+        "C区分",
+        "完売",
+        "12月18日",
+        "優先入場券",
+        "エリアマップ",
+        "企業",
+        "Wonder Festival",
+        "ワンフェス",
+        "抽選",
+        "2027"
+      ],
+      "diff_added": [
+        "※ A・B区分は、第一弾・第二弾にて完売の場合は",
+        "※ A・B区分は、第一弾・第二弾にて完売の場合は"
+      ],
+      "diff_removed": [
+        "※ A・B区分は、第一段・第二弾にて完売の場合は",
+        "※ A・B区分は、第一段・第二弾にて完売の場合は"
+      ],
+      "diff_preview": "+ ※ A・B区分は、第一弾・第二弾にて完売の場合は\n+ ※ A・B区分は、第一弾・第二弾にて完売の場合は\n- ※ A・B区分は、第一段・第二弾にて完売の場合は\n- ※ A・B区分は、第一段・第二弾にて完売の場合は",
+      "old_hash": "18b8709bbe93ffe23155eea1955522b44dca92b92c4160b948f67b038118afbb",
+      "new_hash": "13f5c76af9e82fcfea6973edf248ea32d5bf64ba4f8ed1dcd6884fed34d4ac0e",
+      "notified_channels": [
+        "discord:event"
+      ]
+    },
+    {
+      "kind": "web_change",
+      "timestamp": "2026-12-16T03:32:24Z",
+      "target_id": "wonfes-official",
+      "target_name": "Wonder Festival 2027 [W] Official (ワンダーフェスティバル2027[冬] 公式)",
+      "url": "https://wonfes.jp/specialsite/",
+      "priority": "HIGH",
+      "alert_mode": "keywords_or_change",
+      "reason": "ตรวจพบข้อความเปลี่ยนแปลงจริง (+2 / -3 บรรทัด) บน Wonder Festival 2027 [W] Official",
+      "new_keywords": [],
+      "triggered_keywords": [],
+      "matched_keywords": [
+        "当日版権",
+        "エリアマップ",
+        "企業",
+        "会場マップ",
+        "ディーラー",
+        "チケット",
+        "Wonder Festival",
+        "ワンフェス",
+        "2027"
+      ],
+      "diff_added": [
+        "2026.12.16",
+        "「帰ってきたウルトラ怪獣ワンフェス」特設ページ公開！"
+      ],
+      "diff_removed": [
+        "2026.12.04",
+        "帰ってきたウルトラ怪獣WF",
+        "ディーラー情報"
+      ],
+      "diff_preview": "+ 2026.12.16\n+ 「帰ってきたウルトラ怪獣ワンフェス」特設ページ公開！\n- 2026.12.04\n- 帰ってきたウルトラ怪獣WF\n- ディーラー情報",
+      "old_hash": "3925d5d2f675b6c53e87dcc7b20c00f5e49bcb875c955d246b82f43a0196eb25",
+      "new_hash": "cb7f6da7609451329226c707ed180ec6fac286ef37984e9a3936748fb7706931",
+      "notified_channels": [
+        "discord:event"
+      ]
+    },
     {
       "kind": "web_change",
       "timestamp": "2026-12-16T02:36:20Z",
