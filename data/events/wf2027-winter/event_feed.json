@@ -3,12 +3,12 @@
     "schema_version": 1,
     "event_id": "wf2027-winter",
     "event_name": "Wonder Festival 2027 [Winter]",
-    "last_collected_at": "2026-12-16T00:59:13Z",
-    "total_items": 0,
+    "last_collected_at": "2026-12-16T12:43:40Z",
+    "total_items": 1,
     "total_watchlist_items": 0,
-    "recent_7d_count": 0,
+    "recent_7d_count": 1,
     "recent_7d_watchlist_count": 0,
-    "new_added_last_run": 0,
+    "new_added_last_run": 1,
     "sources": [
       {
         "id": "sofvi-tokyo",
@@ -19,7 +19,7 @@
         "scanned": 10,
         "matched": 0,
         "new_added": 0,
-        "checked_at": "2026-12-16T00:59:13Z"
+        "checked_at": "2026-12-16T12:43:40Z"
       },
       {
         "id": "hakaba-no-garou",
@@ -30,7 +30,7 @@
         "scanned": 10,
         "matched": 0,
         "new_added": 0,
-        "checked_at": "2026-12-16T00:59:13Z"
+        "checked_at": "2026-12-16T12:43:40Z"
       },
       {
         "id": "dengeki-hobby",
@@ -41,7 +41,7 @@
         "scanned": 10,
         "matched": 0,
         "new_added": 0,
-        "checked_at": "2026-12-16T00:59:13Z"
+        "checked_at": "2026-12-16T12:43:40Z"
       },
       {
         "id": "hobby-watch",
@@ -50,9 +50,9 @@
         "status": "OK",
         "http_status": 200,
         "scanned": 20,
-        "matched": 0,
-        "new_added": 0,
-        "checked_at": "2026-12-16T00:59:13Z"
+        "matched": 1,
+        "new_added": 1,
+        "checked_at": "2026-12-16T12:43:40Z"
       },
       {
         "id": "medicos-official",
@@ -63,7 +63,7 @@
         "scanned": 10,
         "matched": 0,
         "new_added": 0,
-        "checked_at": "2026-12-16T00:59:13Z"
+        "checked_at": "2026-12-16T12:43:40Z"
       },
       {
         "id": "kaiyodo-official",
@@ -74,7 +74,7 @@
         "scanned": 10,
         "matched": 0,
         "new_added": 0,
-        "checked_at": "2026-12-16T00:59:13Z"
+        "checked_at": "2026-12-16T12:43:40Z"
       },
       {
         "id": "tsuburaya-store",
@@ -85,7 +85,7 @@
         "scanned": 30,
         "matched": 0,
         "new_added": 0,
-        "checked_at": "2026-12-16T00:59:13Z"
+        "checked_at": "2026-12-16T12:43:40Z"
       },
       {
         "id": "tsuburaya-station",
@@ -96,7 +96,7 @@
         "scanned": 0,
         "matched": 0,
         "new_added": 0,
-        "checked_at": "2026-12-16T00:59:13Z"
+        "checked_at": "2026-12-16T12:43:40Z"
       },
       {
         "id": "blokees-official",
@@ -107,7 +107,7 @@
         "scanned": 30,
         "matched": 0,
         "new_added": 0,
-        "checked_at": "2026-12-16T00:59:13Z"
+        "checked_at": "2026-12-16T12:43:40Z"
       },
       {
         "id": "yolopark-official",
@@ -118,9 +118,27 @@
         "scanned": 16,
         "matched": 0,
         "new_added": 0,
-        "checked_at": "2026-12-16T00:59:13Z"
+        "checked_at": "2026-12-16T12:43:40Z"
       }
     ]
   },
-  "items": []
+  "items": [
+    {
+      "url": "https://hobby.watch.impress.co.jp/docs/news/2165273.html",
+      "title": "「帰ってきたウルトラ怪獣ワンフェス」特設ページ公開、造形作品の特設ブース、ヒーローショー、塗装体験など盛りだくさん",
+      "source_id": "hobby-watch",
+      "source_name": "Hobby Watch (Impress)",
+      "source_category": "Corporate / Hobby",
+      "published_at": "2026-12-16T04:08:49Z",
+      "discovered_at": "2026-12-16T12:43:40Z",
+      "summary": "ワンダーフェスティバル実行委員は2027年2月13日、14日の2日間開催される「ワンダーフェスティバル2027［冬］」での「帰ってきたウルトラ怪獣ワンフェス」において、特設ページを公開した。",
+      "event_keywords": [
+        "ワンダーフェスティバル2027",
+        "2027[冬]",
+        "2027［冬］"
+      ],
+      "matched_watchlist": [],
+      "matched_dealers": []
+    }
+  ]
 }
