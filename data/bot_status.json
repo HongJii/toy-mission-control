@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
-  "last_run_at": "2026-12-17T13:30:26Z",
-  "last_heartbeat_at": "2026-12-17T13:30:26Z",
-  "last_run_status": "OK",
+  "last_run_at": "2026-12-17T17:27:13Z",
+  "last_heartbeat_at": "2026-12-17T17:27:13Z",
+  "last_run_status": "CHANGES_DETECTED",
   "last_run_mode": "live",
   "last_save_reason": "manual/force-save",
   "targets": {
@@ -13,7 +13,7 @@
       "priority": "CRITICAL",
       "scope": "permanent",
       "alert_mode": "any_post",
-      "last_checked_at": "2026-12-17T13:30:26Z",
+      "last_checked_at": "2026-12-17T17:27:13Z",
       "http_status": 200,
       "content_hash": "bc0cd17ae04389038d6c7c6bda4d3c6d66e376a9339204876ec4c846b853f1fe",
       "content_length": 1431,
@@ -75,7 +75,7 @@
       "priority": "CRITICAL",
       "scope": "permanent",
       "alert_mode": "any_post",
-      "last_checked_at": "2026-12-17T13:30:26Z",
+      "last_checked_at": "2026-12-17T17:27:13Z",
       "http_status": 200,
       "content_hash": "4b04df5aa044eb06bb1f8d11218f018d7f284941d9e541d8b5fa100fc3988e7b",
       "content_length": 731,
@@ -136,7 +136,7 @@
       "priority": "HIGH",
       "scope": "wf2027-winter",
       "alert_mode": "keywords_or_change",
-      "last_checked_at": "2026-12-17T13:30:26Z",
+      "last_checked_at": "2026-12-17T17:27:13Z",
       "http_status": 200,
       "content_hash": "cb7f6da7609451329226c707ed180ec6fac286ef37984e9a3936748fb7706931",
       "content_length": 1478,
@@ -294,7 +294,7 @@
       "priority": "HIGH",
       "scope": "wf2027-winter",
       "alert_mode": "keywords_or_change",
-      "last_checked_at": "2026-12-17T13:30:26Z",
+      "last_checked_at": "2026-12-17T17:27:13Z",
       "http_status": 200,
       "content_hash": "13f5c76af9e82fcfea6973edf248ea32d5bf64ba4f8ed1dcd6884fed34d4ac0e",
       "content_length": 4759,
@@ -578,7 +578,7 @@
       "priority": "CRITICAL",
       "scope": "permanent",
       "alert_mode": "any_post",
-      "last_checked_at": "2026-12-17T13:30:26Z",
+      "last_checked_at": "2026-12-17T17:27:13Z",
       "http_status": 200,
       "content_hash": "0f2c90a5ff139ccfdc15208d7ec0a15d9e557220e00a61c982f1c13a7368eaee",
       "content_length": 129,
@@ -617,7 +617,7 @@
       "priority": "HIGH",
       "scope": "permanent",
       "alert_mode": "any_post",
-      "last_checked_at": "2026-12-17T13:30:26Z",
+      "last_checked_at": "2026-12-17T17:27:13Z",
       "http_status": 200,
       "content_hash": "ecb0aca788ba24692ba5f6d5c1ed8f9c4fb31d3601659d6e2aedb69cd72e1e48",
       "content_length": 14410,
@@ -1059,9 +1059,25 @@
     "vietsofvi-2026:vsf2026-dday-dec12": "2026-12-11T18:18:03Z",
     "vietsofvi-2026:vsf2026-posttrip-radar-dec14": "2026-12-13T17:57:09Z",
     "wf2027-winter:wf2027-ticket-remind-dec15": "2026-12-14T18:11:18Z",
-    "wf2027-winter:wf2027-ticket-remind-dec17": "2026-12-16T17:27:18Z"
+    "wf2027-winter:wf2027-ticket-remind-dec17": "2026-12-16T17:27:18Z",
+    "wf2027-winter:wf2027-ticket-drop-dec18": "2026-12-17T17:27:13Z"
   },
   "alert_history": [
+    {
+      "kind": "milestone",
+      "timestamp": "2026-12-17T17:27:13Z",
+      "target_id": "wf2027-winter:wf2027-ticket-drop-dec18",
+      "target_name": "WF2027 [Winter] — D-DAY! เปิดขายตั๋ว WF2027 Overseas 1DAY Category A (10:00 น. ไทย)",
+      "url": "https://wonfes.jp/specialsite/ticket/",
+      "priority": "CRITICAL",
+      "category": "Ticket Drop",
+      "event_date": "2026-12-18",
+      "reason": "รีบเข้าลิงก์ซื้อตั๋ว For overseas customer เวลา 10:00 น. ไทย (12:00 JST) กด 1DAY Category A ทั้งเสาร์ 13 ก.พ. และอาทิตย์ 14 ก.พ. ให้ครบ 2 คน",
+      "notes": "รีบเข้าลิงก์ซื้อตั๋ว For overseas customer เวลา 10:00 น. ไทย (12:00 JST) กด 1DAY Category A ทั้งเสาร์ 13 ก.พ. และอาทิตย์ 14 ก.พ. ให้ครบ 2 คน",
+      "notified_channels": [
+        "discord:event"
+      ]
+    },
     {
       "kind": "milestone",
       "timestamp": "2026-12-16T17:27:18Z",
