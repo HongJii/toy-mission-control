@@ -3,7 +3,7 @@
     "event_id": "wf2027-winter",
     "event": "Wonder Festival 2027 [Winter]",
     "event_dates": "2027-02-13 to 2027-02-14",
-    "updated_at": "2026-11-27",
+    "updated_at": "2026-12-18",
     "source_url": "https://wonfes.jp/specialsite/ticket/",
     "status_flow": [
       "Watching",
@@ -20,14 +20,14 @@
       "priority": "CRITICAL",
       "brand_en": "Overseas 1DAY Pass — Category A (วันเสาร์ 13 ก.พ.)",
       "brand_jp": "海外在住者向け 前売り入場券 1DAY（A区分・2/13土）",
-      "status": "Watching",
+      "status": "Claimed",
       "day": "SAT",
       "open_date": "18 ธ.ค. 2026 เวลา 10:00 น. ไทย (12:00 JST)",
-      "close_date": "มาก่อนได้ก่อน จนกว่ากลุ่ม A หมด",
-      "estimated_jpy": 3700,
-      "url": "https://wonfes.jp/specialsite/ticket/",
-      "last_verified": "2026-11-27",
-      "notes": "แนะนำที่สุดสำหรับต่างชาติ! ราคา ¥3,700/คน (ทีม 2 คน = ¥7,400) ได้คิวเข้ากลุ่ม A ต่อจาก Priority"
+      "close_date": "ซื้อสำเร็จแล้ว (18 ธ.ค. 2026)",
+      "estimated_jpy": 5240,
+      "url": "https://l-tike.com/st1/wf-inbound202702",
+      "last_verified": "2026-12-18",
+      "notes": "✅ ซื้อสำเร็จแล้ว 2 ใบ (Group A • เข้า 09:30 น.) • ตั๋ว ¥3,700 + ค่าธรรมเนียม ¥1,540 = ¥5,240/ใบ (รวม ¥10,480) • รับแบบ Electronic Ticket (MOALA — เปิดดู QR ได้เมื่อเข้าญี่ปุ่น + พกพาสปอร์ตตัวจริง)"
     },
     {
       "id": "wf2027-overseas-cat-a-sun",
@@ -35,14 +35,14 @@
       "priority": "CRITICAL",
       "brand_en": "Overseas 1DAY Pass — Category A (วันอาทิตย์ 14 ก.พ.)",
       "brand_jp": "海外在住者向け 前売り入場券 1DAY（A区分・2/14日）",
-      "status": "Watching",
+      "status": "Claimed",
       "day": "SUN",
       "open_date": "18 ธ.ค. 2026 เวลา 10:00 น. ไทย (12:00 JST)",
-      "close_date": "มาก่อนได้ก่อน จนกว่ากลุ่ม A หมด",
-      "estimated_jpy": 3700,
-      "url": "https://wonfes.jp/specialsite/ticket/",
-      "last_verified": "2026-11-27",
-      "notes": "จำเป็นมาก! วันอาทิตย์มีบูธ S-Tier เฉพาะวันอาทิตย์ (HxS, 暗黒エンターテイメント, 日ノ元重工) ต้องเข้ากลุ่ม A ให้ไวที่สุด (¥3,700 × 2 = ¥7,400)"
+      "close_date": "ซื้อสำเร็จแล้ว (18 ธ.ค. 2026)",
+      "estimated_jpy": 5240,
+      "url": "https://l-tike.com/st1/wf-inbound202702",
+      "last_verified": "2026-12-18",
+      "notes": "✅ ซื้อสำเร็จแล้ว 2 ใบ (Group A • เข้า 09:30 น.) • ตั๋ว ¥3,700 + ค่าธรรมเนียม ¥1,540 = ¥5,240/ใบ (รวม ¥10,480) • รับแบบ Electronic Ticket (MOALA — เปิดดู QR ได้เมื่อเข้าญี่ปุ่น + พกพาสปอร์ตตัวจริง)"
     },
     {
       "id": "wf2027-2days-pass-warning",
