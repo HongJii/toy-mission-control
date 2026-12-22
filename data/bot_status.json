@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
-  "last_run_at": "2026-12-22T11:32:37Z",
-  "last_heartbeat_at": "2026-12-22T11:32:37Z",
-  "last_run_status": "OK",
+  "last_run_at": "2026-12-22T12:41:16Z",
+  "last_heartbeat_at": "2026-12-22T12:41:16Z",
+  "last_run_status": "CHANGES_DETECTED",
   "last_run_mode": "live",
   "last_save_reason": "manual/force-save",
   "targets": {
@@ -13,10 +13,10 @@
       "priority": "CRITICAL",
       "scope": "permanent",
       "alert_mode": "any_post",
-      "last_checked_at": "2026-12-22T11:32:37Z",
+      "last_checked_at": "2026-12-22T12:41:16Z",
       "http_status": 200,
-      "content_hash": "eca0a14d3f27f74199863c727efe7450c71a0c86eb36245f50e8ce3aa7e34cbf",
-      "content_length": 4170,
+      "content_hash": "7ae2822bbf359367c323072206fc398f8a656010b5ebb2dddaea48aad2b282fd",
+      "content_length": 4082,
       "content_lines": [
         "HOME",
         "Information List",
@@ -61,8 +61,6 @@
         "We do not accept any complaints regarding lottery sales. Thank you for your support!",
         "請務必在申請表備註欄（預約欄）寫上參與！",
         "Please be sure to enter DESIGNER TOY TAINAN participation in the comment column (spare column) of the application form!",
-        "請使用以下連結進行註冊 / Please entry from following link",
-        "https://www.headlockstudio.com/entry.php",
         "SUPER FESTIVAL NAGOYA 事前選考抽選",
         "2026年10月27日",
         "Category - Information",
@@ -108,7 +106,7 @@
         "選考",
         "OPEN"
       ],
-      "status": "OK",
+      "status": "CHANGED",
       "error": null
     },
     "headlock-studio-home": {
@@ -118,7 +116,7 @@
       "priority": "CRITICAL",
       "scope": "permanent",
       "alert_mode": "any_post",
-      "last_checked_at": "2026-12-22T11:32:37Z",
+      "last_checked_at": "2026-12-22T12:41:16Z",
       "http_status": 200,
       "content_hash": "061dc918845aebfdeb333e236e1feb6b032c920601122c03141abaaca74672a7",
       "content_length": 767,
@@ -182,7 +180,7 @@
       "priority": "HIGH",
       "scope": "wf2027-winter",
       "alert_mode": "keywords_or_change",
-      "last_checked_at": "2026-12-22T11:32:37Z",
+      "last_checked_at": "2026-12-22T12:41:16Z",
       "http_status": 200,
       "content_hash": "cb7f6da7609451329226c707ed180ec6fac286ef37984e9a3936748fb7706931",
       "content_length": 1478,
@@ -340,7 +338,7 @@
       "priority": "HIGH",
       "scope": "wf2027-winter",
       "alert_mode": "keywords_or_change",
-      "last_checked_at": "2026-12-22T11:32:37Z",
+      "last_checked_at": "2026-12-22T12:41:16Z",
       "http_status": 200,
       "content_hash": "c3020bddcd6d370f4bbf4f5eb7ffbf824e7d7b657952301a76835eb563b53e0a",
       "content_length": 4719,
@@ -624,7 +622,7 @@
       "priority": "CRITICAL",
       "scope": "permanent",
       "alert_mode": "any_post",
-      "last_checked_at": "2026-12-22T11:32:37Z",
+      "last_checked_at": "2026-12-22T12:41:16Z",
       "http_status": 200,
       "content_hash": "0f2c90a5ff139ccfdc15208d7ec0a15d9e557220e00a61c982f1c13a7368eaee",
       "content_length": 129,
@@ -663,7 +661,7 @@
       "priority": "HIGH",
       "scope": "permanent",
       "alert_mode": "any_post",
-      "last_checked_at": "2026-12-22T11:32:37Z",
+      "last_checked_at": "2026-12-22T12:41:16Z",
       "http_status": 200,
       "content_hash": "ecb0aca788ba24692ba5f6d5c1ed8f9c4fb31d3601659d6e2aedb69cd72e1e48",
       "content_length": 14410,
@@ -1109,6 +1107,36 @@
     "wf2027-winter:wf2027-ticket-drop-dec18": "2026-12-17T17:27:13Z"
   },
   "alert_history": [
+    {
+      "kind": "web_change",
+      "timestamp": "2026-12-22T12:41:16Z",
+      "target_id": "headlock-studio-info",
+      "target_name": "Headlock Studio — Information List (ヘッドロックスタジオ お知らせ一覧)",
+      "url": "https://headlockstudio.com/content/",
+      "priority": "CRITICAL",
+      "alert_mode": "any_post",
+      "reason": "📢 [เฝ้าถาวรตลอดปี] ตรวจพบโพสต์/อัปเดตใหม่บน Headlock Studio — Information List!",
+      "new_keywords": [],
+      "triggered_keywords": [],
+      "matched_keywords": [
+        "Lottery",
+        "抽選",
+        "事前選考抽選",
+        "選考",
+        "OPEN"
+      ],
+      "diff_added": [],
+      "diff_removed": [
+        "請使用以下連結進行註冊 / Please entry from following link",
+        "https://www.headlockstudio.com/entry.php"
+      ],
+      "diff_preview": "- 請使用以下連結進行註冊 / Please entry from following link\n- https://www.headlockstudio.com/entry.php",
+      "old_hash": "eca0a14d3f27f74199863c727efe7450c71a0c86eb36245f50e8ce3aa7e34cbf",
+      "new_hash": "7ae2822bbf359367c323072206fc398f8a656010b5ebb2dddaea48aad2b282fd",
+      "notified_channels": [
+        "discord:brand"
+      ]
+    },
     {
       "kind": "web_change",
       "timestamp": "2026-12-21T23:26:12Z",
