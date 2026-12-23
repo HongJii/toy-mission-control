@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "last_run_at": "2026-12-23T02:41:04Z",
-  "last_heartbeat_at": "2026-12-23T02:41:04Z",
+  "last_run_at": "2026-12-23T03:40:10Z",
+  "last_heartbeat_at": "2026-12-23T03:40:10Z",
   "last_run_status": "CHANGES_DETECTED",
   "last_run_mode": "live",
   "last_save_reason": "manual/force-save",
@@ -13,7 +13,7 @@
       "priority": "CRITICAL",
       "scope": "permanent",
       "alert_mode": "any_post",
-      "last_checked_at": "2026-12-23T02:41:04Z",
+      "last_checked_at": "2026-12-23T03:40:10Z",
       "http_status": 200,
       "content_hash": "7ae2822bbf359367c323072206fc398f8a656010b5ebb2dddaea48aad2b282fd",
       "content_length": 4082,
@@ -116,7 +116,7 @@
       "priority": "CRITICAL",
       "scope": "permanent",
       "alert_mode": "any_post",
-      "last_checked_at": "2026-12-23T02:41:04Z",
+      "last_checked_at": "2026-12-23T03:40:10Z",
       "http_status": 200,
       "content_hash": "061dc918845aebfdeb333e236e1feb6b032c920601122c03141abaaca74672a7",
       "content_length": 767,
@@ -180,10 +180,10 @@
       "priority": "HIGH",
       "scope": "wf2027-winter",
       "alert_mode": "keywords_or_change",
-      "last_checked_at": "2026-12-23T02:41:04Z",
+      "last_checked_at": "2026-12-23T03:40:10Z",
       "http_status": 200,
-      "content_hash": "eb34657a0880513201e60c3970c2acf65dfa9f821e814d841acb3d3cd8303202",
-      "content_length": 1481,
+      "content_hash": "23801e1da99c5ff4a71ddf3cc4722f9bec03b28ed61934912c349928e9711288",
+      "content_length": 1470,
       "content_lines": [
         "新着情報",
         "ディーラーリスト",
@@ -214,15 +214,14 @@
         "View More",
         "新着情報",
         "一般入場者情報",
+        "2026.12.23",
+        "「WF公式ステージ」プログラムを公開！",
+        "一般入場者情報",
         "2026.12.16",
         "「帰ってきたウルトラ怪獣ワンフェス」特設ページ公開！",
         "一般入場者情報",
         "2026.11.27",
         "入場券販売のお知らせ",
-        "一般入場者情報",
-        "ディーラー情報",
-        "2026.11.11",
-        "新たな取り組み「WFアワード」創設のお知らせ",
         "View More",
         "開催概要",
         "日時",
@@ -339,7 +338,7 @@
       "priority": "HIGH",
       "scope": "wf2027-winter",
       "alert_mode": "keywords_or_change",
-      "last_checked_at": "2026-12-23T02:41:04Z",
+      "last_checked_at": "2026-12-23T03:40:10Z",
       "http_status": 200,
       "content_hash": "d6e76849683a9d7e1f3072c9c9dd70bdddc5f1eadc6e05ae0e1869e5a3f037c7",
       "content_length": 4724,
@@ -614,7 +613,7 @@
         "抽選",
         "2027"
       ],
-      "status": "CHANGED",
+      "status": "OK",
       "error": null
     },
     "t9g-museum-shop": {
@@ -624,7 +623,7 @@
       "priority": "CRITICAL",
       "scope": "permanent",
       "alert_mode": "any_post",
-      "last_checked_at": "2026-12-23T02:41:04Z",
+      "last_checked_at": "2026-12-23T03:40:10Z",
       "http_status": 200,
       "content_hash": "0f2c90a5ff139ccfdc15208d7ec0a15d9e557220e00a61c982f1c13a7368eaee",
       "content_length": 129,
@@ -663,7 +662,7 @@
       "priority": "HIGH",
       "scope": "permanent",
       "alert_mode": "any_post",
-      "last_checked_at": "2026-12-23T02:41:04Z",
+      "last_checked_at": "2026-12-23T03:40:10Z",
       "http_status": 200,
       "content_hash": "ecb0aca788ba24692ba5f6d5c1ed8f9c4fb31d3601659d6e2aedb69cd72e1e48",
       "content_length": 14410,
@@ -1109,6 +1108,44 @@
     "wf2027-winter:wf2027-ticket-drop-dec18": "2026-12-17T17:27:13Z"
   },
   "alert_history": [
+    {
+      "kind": "web_change",
+      "timestamp": "2026-12-23T03:40:10Z",
+      "target_id": "wonfes-official",
+      "target_name": "Wonder Festival 2027 [W] Official (ワンダーフェスティバル2027[冬] 公式)",
+      "url": "https://wonfes.jp/specialsite/",
+      "priority": "HIGH",
+      "alert_mode": "keywords_or_change",
+      "reason": "ตรวจพบข้อความเปลี่ยนแปลงจริง (+2 / -3 บรรทัด) บน Wonder Festival 2027 [W] Official",
+      "new_keywords": [],
+      "triggered_keywords": [],
+      "matched_keywords": [
+        "当日版権",
+        "エリアマップ",
+        "企業",
+        "会場マップ",
+        "ディーラー",
+        "チケット",
+        "Wonder Festival",
+        "ワンフェス",
+        "2027"
+      ],
+      "diff_added": [
+        "2026.12.23",
+        "「WF公式ステージ」プログラムを公開！"
+      ],
+      "diff_removed": [
+        "ディーラー情報",
+        "2026.11.11",
+        "新たな取り組み「WFアワード」創設のお知らせ"
+      ],
+      "diff_preview": "+ 2026.12.23\n+ 「WF公式ステージ」プログラムを公開！\n- ディーラー情報\n- 2026.11.11\n- 新たな取り組み「WFアワード」創設のお知らせ",
+      "old_hash": "eb34657a0880513201e60c3970c2acf65dfa9f821e814d841acb3d3cd8303202",
+      "new_hash": "23801e1da99c5ff4a71ddf3cc4722f9bec03b28ed61934912c349928e9711288",
+      "notified_channels": [
+        "discord:event"
+      ]
+    },
     {
       "kind": "web_change",
       "timestamp": "2026-12-23T02:41:04Z",
