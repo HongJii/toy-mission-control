@@ -3,10 +3,10 @@
     "schema_version": 1,
     "event_id": "wf2027-winter",
     "event_name": "Wonder Festival 2027 [Winter]",
-    "last_collected_at": "2026-12-23T00:45:19Z",
+    "last_collected_at": "2026-12-23T12:46:29Z",
     "total_items": 1,
     "total_watchlist_items": 0,
-    "recent_7d_count": 1,
+    "recent_7d_count": 0,
     "recent_7d_watchlist_count": 0,
     "new_added_last_run": 0,
     "sources": [
@@ -19,7 +19,7 @@
         "scanned": 10,
         "matched": 0,
         "new_added": 0,
-        "checked_at": "2026-12-23T00:45:19Z"
+        "checked_at": "2026-12-23T12:46:29Z"
       },
       {
         "id": "hakaba-no-garou",
@@ -30,7 +30,7 @@
         "scanned": 10,
         "matched": 0,
         "new_added": 0,
-        "checked_at": "2026-12-23T00:45:19Z"
+        "checked_at": "2026-12-23T12:46:29Z"
       },
       {
         "id": "dengeki-hobby",
@@ -41,7 +41,7 @@
         "scanned": 10,
         "matched": 0,
         "new_added": 0,
-        "checked_at": "2026-12-23T00:45:19Z"
+        "checked_at": "2026-12-23T12:46:29Z"
       },
       {
         "id": "hobby-watch",
@@ -52,7 +52,7 @@
         "scanned": 20,
         "matched": 0,
         "new_added": 0,
-        "checked_at": "2026-12-23T00:45:19Z"
+        "checked_at": "2026-12-23T12:46:29Z"
       },
       {
         "id": "medicos-official",
@@ -63,7 +63,7 @@
         "scanned": 10,
         "matched": 0,
         "new_added": 0,
-        "checked_at": "2026-12-23T00:45:19Z"
+        "checked_at": "2026-12-23T12:46:29Z"
       },
       {
         "id": "kaiyodo-official",
@@ -74,7 +74,7 @@
         "scanned": 10,
         "matched": 0,
         "new_added": 0,
-        "checked_at": "2026-12-23T00:45:19Z"
+        "checked_at": "2026-12-23T12:46:29Z"
       },
       {
         "id": "tsuburaya-store",
@@ -85,18 +85,18 @@
         "scanned": 30,
         "matched": 0,
         "new_added": 0,
-        "checked_at": "2026-12-23T00:45:19Z"
+        "checked_at": "2026-12-23T12:46:29Z"
       },
       {
         "id": "tsuburaya-station",
         "name": "Tsuburaya Station (m-78.jp)",
         "url": "https://m-78.jp/feed/",
         "status": "OK",
-        "http_status": 200,
-        "scanned": 20,
+        "http_status": 202,
+        "scanned": 0,
         "matched": 0,
         "new_added": 0,
-        "checked_at": "2026-12-23T00:45:19Z"
+        "checked_at": "2026-12-23T12:46:29Z"
       },
       {
         "id": "blokees-official",
@@ -107,7 +107,7 @@
         "scanned": 30,
         "matched": 0,
         "new_added": 0,
-        "checked_at": "2026-12-23T00:45:19Z"
+        "checked_at": "2026-12-23T12:46:29Z"
       },
       {
         "id": "yolopark-official",
@@ -118,7 +118,7 @@
         "scanned": 16,
         "matched": 0,
         "new_added": 0,
-        "checked_at": "2026-12-23T00:45:19Z"
+        "checked_at": "2026-12-23T12:46:29Z"
       }
     ]
   },
