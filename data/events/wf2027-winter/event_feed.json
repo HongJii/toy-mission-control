@@ -3,12 +3,12 @@
     "schema_version": 1,
     "event_id": "wf2027-winter",
     "event_name": "Wonder Festival 2027 [Winter]",
-    "last_collected_at": "2026-12-28T00:45:37Z",
-    "total_items": 1,
+    "last_collected_at": "2026-12-28T22:03:51Z",
+    "total_items": 2,
     "total_watchlist_items": 0,
-    "recent_7d_count": 0,
+    "recent_7d_count": 1,
     "recent_7d_watchlist_count": 0,
-    "new_added_last_run": 0,
+    "new_added_last_run": 1,
     "sources": [
       {
         "id": "sofvi-tokyo",
@@ -19,7 +19,7 @@
         "scanned": 10,
         "matched": 0,
         "new_added": 0,
-        "checked_at": "2026-12-28T00:45:37Z"
+        "checked_at": "2026-12-28T22:03:51Z"
       },
       {
         "id": "hakaba-no-garou",
@@ -30,7 +30,7 @@
         "scanned": 10,
         "matched": 0,
         "new_added": 0,
-        "checked_at": "2026-12-28T00:45:37Z"
+        "checked_at": "2026-12-28T22:03:51Z"
       },
       {
         "id": "dengeki-hobby",
@@ -41,7 +41,7 @@
         "scanned": 10,
         "matched": 0,
         "new_added": 0,
-        "checked_at": "2026-12-28T00:45:37Z"
+        "checked_at": "2026-12-28T22:03:51Z"
       },
       {
         "id": "hobby-watch",
@@ -50,9 +50,9 @@
         "status": "OK",
         "http_status": 200,
         "scanned": 20,
-        "matched": 0,
-        "new_added": 0,
-        "checked_at": "2026-12-28T00:45:37Z"
+        "matched": 1,
+        "new_added": 1,
+        "checked_at": "2026-12-28T22:03:51Z"
       },
       {
         "id": "medicos-official",
@@ -63,7 +63,7 @@
         "scanned": 10,
         "matched": 0,
         "new_added": 0,
-        "checked_at": "2026-12-28T00:45:37Z"
+        "checked_at": "2026-12-28T22:03:51Z"
       },
       {
         "id": "kaiyodo-official",
@@ -74,7 +74,7 @@
         "scanned": 10,
         "matched": 0,
         "new_added": 0,
-        "checked_at": "2026-12-28T00:45:37Z"
+        "checked_at": "2026-12-28T22:03:51Z"
       },
       {
         "id": "tsuburaya-store",
@@ -85,18 +85,18 @@
         "scanned": 30,
         "matched": 0,
         "new_added": 0,
-        "checked_at": "2026-12-28T00:45:37Z"
+        "checked_at": "2026-12-28T22:03:51Z"
       },
       {
         "id": "tsuburaya-station",
         "name": "Tsuburaya Station (m-78.jp)",
         "url": "https://m-78.jp/feed/",
         "status": "OK",
-        "http_status": 200,
-        "scanned": 20,
+        "http_status": 202,
+        "scanned": 0,
         "matched": 0,
         "new_added": 0,
-        "checked_at": "2026-12-28T00:45:37Z"
+        "checked_at": "2026-12-28T22:03:51Z"
       },
       {
         "id": "blokees-official",
@@ -107,7 +107,7 @@
         "scanned": 30,
         "matched": 0,
         "new_added": 0,
-        "checked_at": "2026-12-28T00:45:37Z"
+        "checked_at": "2026-12-28T22:03:51Z"
       },
       {
         "id": "yolopark-official",
@@ -118,11 +118,26 @@
         "scanned": 16,
         "matched": 0,
         "new_added": 0,
-        "checked_at": "2026-12-28T00:45:37Z"
+        "checked_at": "2026-12-28T22:03:51Z"
       }
     ]
   },
   "items": [
+    {
+      "url": "https://hobby.watch.impress.co.jp/docs/news/2168549.html",
+      "title": "ボークス「F.S.S.」イベントが2年ぶりに福岡で開催！ 「ボークスF.S.S.シリーズ展ミニキャラバン」来年1月30日より開催春には大阪、高知で開催",
+      "source_id": "hobby-watch",
+      "source_name": "Hobby Watch (Impress)",
+      "source_category": "Corporate / Hobby",
+      "published_at": "2026-12-28T05:06:21Z",
+      "discovered_at": "2026-12-28T22:03:51Z",
+      "summary": "ボークスは、原作・永野護の人気コミック「ファイブスター物語（F.S.S.）」に登場するメカの立体造形をすぐ間近に観覧できるイベント「ボークスF.S.S.シリーズ展ミニキャラバン in 福岡SR 2027冬」を、ボークス福岡ショールームにて2027年1月30日から2月14日まで開催する。",
+      "event_keywords": [
+        "2027冬"
+      ],
+      "matched_watchlist": [],
+      "matched_dealers": []
+    },
     {
       "url": "https://hobby.watch.impress.co.jp/docs/news/2165273.html",
       "title": "「帰ってきたウルトラ怪獣ワンフェス」特設ページ公開、造形作品の特設ブース、ヒーローショー、塗装体験など盛りだくさん",
