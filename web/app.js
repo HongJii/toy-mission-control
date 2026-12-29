@@ -17,6 +17,7 @@
   const CURRENCY_META = {
     JPY: { symbol: "¥", defaultFx: 0.22, step: "0.01", min: "0.05", max: "5" },
     USD: { symbol: "$", defaultFx: 34.5, step: "0.1", min: "10", max: "60" },
+    TWD: { symbol: "NT$", defaultFx: 1.05, step: "0.01", min: "0.5", max: "3" },
     VND: { symbol: "₫", defaultFx: 0.00135, step: "0.0001", min: "0.0005", max: "0.01" },
   };
   const HOURS_48_MS = 48 * 60 * 60 * 1000;

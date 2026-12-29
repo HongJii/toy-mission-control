@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "event_id": "dtt-2027",
+    "event_name": "4th Designer Toy Tainan (DTT)",
+    "updated_at": "2026-12-29",
+    "source_url": "https://www.instagram.com/utoyia2001/"
+  },
+  "milestones": [
+    {
+      "id": "dtt2027-prep-baggage-hotel-jan05",
+      "title": "4th DTT: ซื้อน้ำหนักโหลดขากลับ + จองโรงแรมเกาสงใกล้ MRT สายสีแดง",
+      "event_date": "2027-01-22",
+      "alert_date": "2027-01-05",
+      "priority": "HIGH",
+      "category": "Travel Prep",
+      "url": "https://www.lionairthai.com/",
+      "notes": "ซื้อน้ำหนักโหลดขากลับล่วงหน้า (แนะนำ 20–25 kg สำหรับ 1 คน; ถือ HL Sofubi ขึ้น Carry-on) + จองโรงแรมเกาสง 5 คืนใกล้ MRT Red Line (R10 Formosa Boulevard – R16 Zuoying)"
+    },
+    {
+      "id": "dtt2027-prelotto-radar-jan12",
+      "title": "4th DTT: เช็ก IG Pre-Lotto ค่ายหลัก + ผังบูธ @utoyia2001",
+      "event_date": "2027-01-22",
+      "alert_date": "2027-01-12",
+      "priority": "HIGH",
+      "category": "Plan Update",
+      "url": "https://www.instagram.com/utoyia2001/",
+      "notes": "ไล่เช็กประกาศ Pre-Lotto และราคาจริงของ Sarujirushi, Shirahama Toy, Creature Bazaar, Chokehazrd พร้อมอัปเดตเลขบูธลงแอปก่อนบิน"
+    },
+    {
+      "id": "dtt2027-arrive-khh-jan22",
+      "title": "4th DTT: วันเดินทางถึงเกาสง (เช้า) — กดบัตร General NT$200 ที่ตู้ ibon",
+      "event_date": "2027-01-22",
+      "alert_date": "2027-01-22",
+      "priority": "CRITICAL",
+      "category": "Ticket Prep",
+      "url": "https://tour.ibon.com.tw/event/e2612000008o2kc",
+      "notes": "แวะ 7-Eleven กดซื้อบัตร 單日入場票 NT$200/วัน × 2 วัน × 2 คน ด้วยเงินสดที่ตู้ ibon (ไม่ต้องใช้เบอร์ไต้หวัน/SMS) เตรียมไว้ก่อนวันงาน"
+    },
+    {
+      "id": "dtt2027-dday-jan23",
+      "title": "D-DAY! 4th Designer Toy Tainan @ ICC Tainan (รับ HL 14:00–17:00)",
+      "event_date": "2027-01-24",
+      "alert_date": "2027-01-23",
+      "priority": "CRITICAL",
+      "category": "Event Day",
+      "url": "https://www.instagram.com/utoyia2001/",
+      "notes": "จากเกาสงนั่ง HSR Zuoying→Tainan (11–15 นาที) เดิน 5 นาทีถึง ICC Tainan 1F East Exhibition Area • รับ HEADLOCK Lucky Bag ช่วง 14:00–17:00 น. (พาสปอร์ตตัวจริง + หน้า IG ที่ใช้สมัคร + อีเมลยืนยัน • ห้ามรับแทน)"
+    }
+  ]
+}

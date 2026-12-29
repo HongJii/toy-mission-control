@@ -20,6 +20,25 @@
       "notes": "งานหลัก 2 วันเต็ม — โฟกัส Sofubi / Designer Toy / Corporate Exclusive สำหรับตลาดเมก้าสะพานเหล็ก"
     },
     {
+      "id": "dtt-2027",
+      "name": "4th Designer Toy Tainan — 玩具大典 TOY FEAST (台南國際玩具博覽會)",
+      "short_name": "4th DTT 2027",
+      "dates": "23–24 ม.ค. 2027 (13:00–18:00)",
+      "start_iso": "2027-01-23T13:00:00+08:00",
+      "venue": "ICC Tainan 1F East Exhibition Area (ติดสถานี HSR Tainan)",
+      "status": "ACTIVE",
+      "currency": "TWD",
+      "fx_rate_thb": 1.05,
+      "team_size": 2,
+      "single_day": false,
+      "has_wristband_tiers": false,
+      "has_raw_dealers": false,
+      "has_event_feed": false,
+      "buy_methods": ["Pre-Lotto", "FCFS", "On-site Lotto", "TBD"],
+      "data_dir": "events/dtt-2027",
+      "notes": "COMMITTED (Manual JSON ล้วน — เหลือ < 30 วัน ไม่ใช้ Bot #2) • ฐานพักเกาสง นั่ง HSR Zuoying→Tainan 11–15 นาที • บัตร General NT$200 ซื้อที่ตู้ ibon 7-Eleven ไต้หวัน • แยก HEADLOCK เป็น 🔒 VIP/Hold ห้ามบวกเข้า Flippable Cash ROI"
+    },
+    {
       "id": "vietsofvi-2026",
       "name": "VIETSOFVI FESTIVAL 2026 (VSF)",
       "short_name": "VIETSOFVI 2026",
@@ -69,20 +88,6 @@
     }
   ],
   "radar_events": [
-    {
-      "id": "dtt-2027",
-      "short_name": "4th Designer Toy Tainan",
-      "name": "4th Designer Toy Tainan — 玩具大典 TOY FEAST (台南國際玩具博覽會)",
-      "city": "Tainan, TW",
-      "dates": "23–24 ม.ค. 2027 (13:00–18:00)",
-      "start_date": "2027-01-23",
-      "end_date": "2027-01-24",
-      "status": "RADAR",
-      "priority": "HIGH",
-      "anchors": ["HEADLOCK STUDIO", "Creature Bazaar", "Chokehazrd", "Shirahama Toy", "Sarujirushi", "Sqdblaster"],
-      "ticket_note": "เปิดขาย ibon ศุกร์ 25 ธ.ค. 2026 เวลา 11:00 น. ไทย (12:00 UTC+8) • Priority (優先入場票) NT$600 จำกัด 300 ใบ/วัน (เลข 001–300 แยก 23–24 ม.ค., ต่อแถว 11:30–12:00, เข้า 13:00) • แผน: 2 วัน × 2 คน = NT$2,400 (~฿2,600–2,700) • ขายเฉพาะเว็บ ibon & ตู้ 7-Eleven ไต้หวัน (⚠️ ติดปัญหา SMS OTP เบอร์ไทย +66) • General NT$200/วัน • รอผล 29 ธ.ค.: HEADLOCK Lucky Bag (¥69,000 สมัครแล้ว) & VIP 3 ใบ (ถึง 27 ธ.ค.) • ยังไม่จองตั๋วเครื่องบินจนกว่าผลออก 29 ธ.ค.",
-      "url": "https://tour.ibon.com.tw/event/e2612000008o2kc"
-    },
     {
       "id": "sofcon-osaka-2027",
       "short_name": "Sofcon / Sofuvicon Osaka",

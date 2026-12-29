@@ -1,0 +1,60 @@
+{
+  "meta": {
+    "event_id": "dtt-2027",
+    "event": "4th Designer Toy Tainan (DTT)",
+    "event_dates": "2027-01-23 to 2027-01-24",
+    "updated_at": "2026-12-29",
+    "source_url": "https://tour.ibon.com.tw/event/e2612000008o2kc",
+    "status_flow": [
+      "Watching",
+      "Open",
+      "Applied",
+      "Won",
+      "Claimed"
+    ]
+  },
+  "items": [
+    {
+      "id": "dtt2027-headlock-luckybag",
+      "priority": "CRITICAL",
+      "brand_en": "HEADLOCK STUDIO — DTT Lucky Bag (ชำระแล้ว)",
+      "brand_jp": "HEADLOCK STUDIO LUCKY BAG（現地受取限定）",
+      "status": "Claimed",
+      "day": "BOTH",
+      "open_date": "ปิดรับ 22 ธ.ค. 2026 (ประกาศผล 28–29 ธ.ค. 2026)",
+      "close_date": "ชำระเงินเรียบร้อยแล้ว (29 ธ.ค. 2026)",
+      "estimated_amount": 14500,
+      "url": "https://headlockstudio.com/content/",
+      "last_verified": "2026-12-29",
+      "notes": "Pre-Lotto ชนะและชำระเงินแล้ว (¥69,000 ≈ NT$14,500) • รับด้วยตัวเอง 23–24 ม.ค. 14:00–17:00 น. (พกพาสปอร์ต + หน้า IG ที่ใช้สมัคร + อีเมลยืนยัน • ห้ามรับแทน)"
+    },
+    {
+      "id": "dtt2027-general-tickets-x2",
+      "priority": "HIGH",
+      "brand_en": "General Ticket 單日入場票 (2 วัน × 2 คน)",
+      "brand_jp": "單日入場票（NT$200/日）",
+      "status": "Watching",
+      "day": "BOTH",
+      "open_date": "25 ธ.ค. 2026 – 24 ม.ค. 2027",
+      "close_date": "24 ม.ค. 2027 18:00 (UTC+8)",
+      "estimated_amount": 400,
+      "url": "https://tour.ibon.com.tw/event/e2612000008o2kc",
+      "last_verified": "2026-12-29",
+      "notes": "บัตร General 單日入場票 NT$200/วัน × 2 วัน = NT$400/คน (2 คน = NT$800) • เดินเข้า 7-Eleven กดซื้อเงินสดที่ตู้ ibon ได้เลยวันศุกร์ 22 ม.ค. (ไม่ต้องใช้ SMS) หรือซื้อหน้างาน ICC Tainan"
+    },
+    {
+      "id": "dtt2027-vip-lottery",
+      "priority": "MEDIUM",
+      "brand_en": "DTT VIP Ticket Lottery (3 ใบทั้งงาน)",
+      "brand_jp": "第4屆台南國際玩具博覽會 VIP抽選（3名限定）",
+      "status": "Applied",
+      "day": "BOTH",
+      "open_date": "14–27 ธ.ค. 2026 (@utoyia2001)",
+      "close_date": "ประกาศผล 29 ธ.ค. 2026",
+      "estimated_amount": 0,
+      "url": "https://www.instagram.com/utoyia2001/",
+      "last_verified": "2026-12-29",
+      "notes": "กิจกรรมสุ่ม VIP 3 ใบของ @utoyia2001 (เช็กผลประกาศบน IG/Threads 29 ธ.ค.)"
+    }
+  ]
+}
