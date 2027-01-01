@@ -3,12 +3,12 @@
     "schema_version": 1,
     "event_id": "wf2027-winter",
     "event_name": "Wonder Festival 2027 [Winter]",
-    "last_collected_at": "2026-12-31T19:36:44Z",
-    "total_items": 2,
-    "total_watchlist_items": 0,
-    "recent_7d_count": 1,
-    "recent_7d_watchlist_count": 0,
-    "new_added_last_run": 0,
+    "last_collected_at": "2027-01-01T05:44:47Z",
+    "total_items": 3,
+    "total_watchlist_items": 1,
+    "recent_7d_count": 2,
+    "recent_7d_watchlist_count": 1,
+    "new_added_last_run": 1,
     "sources": [
       {
         "id": "sofvi-tokyo",
@@ -19,7 +19,7 @@
         "scanned": 10,
         "matched": 0,
         "new_added": 0,
-        "checked_at": "2026-12-31T19:36:44Z"
+        "checked_at": "2027-01-01T05:44:47Z"
       },
       {
         "id": "hakaba-no-garou",
@@ -30,7 +30,7 @@
         "scanned": 10,
         "matched": 0,
         "new_added": 0,
-        "checked_at": "2026-12-31T19:36:44Z"
+        "checked_at": "2027-01-01T05:44:47Z"
       },
       {
         "id": "dengeki-hobby",
@@ -39,9 +39,9 @@
         "status": "OK",
         "http_status": 200,
         "scanned": 10,
-        "matched": 0,
-        "new_added": 0,
-        "checked_at": "2026-12-31T19:36:44Z"
+        "matched": 1,
+        "new_added": 1,
+        "checked_at": "2027-01-01T05:44:47Z"
       },
       {
         "id": "hobby-watch",
@@ -52,7 +52,7 @@
         "scanned": 20,
         "matched": 1,
         "new_added": 0,
-        "checked_at": "2026-12-31T19:36:44Z"
+        "checked_at": "2027-01-01T05:44:47Z"
       },
       {
         "id": "medicos-official",
@@ -63,7 +63,7 @@
         "scanned": 10,
         "matched": 0,
         "new_added": 0,
-        "checked_at": "2026-12-31T19:36:44Z"
+        "checked_at": "2027-01-01T05:44:47Z"
       },
       {
         "id": "kaiyodo-official",
@@ -74,7 +74,7 @@
         "scanned": 10,
         "matched": 0,
         "new_added": 0,
-        "checked_at": "2026-12-31T19:36:44Z"
+        "checked_at": "2027-01-01T05:44:47Z"
       },
       {
         "id": "tsuburaya-store",
@@ -85,7 +85,7 @@
         "scanned": 30,
         "matched": 0,
         "new_added": 0,
-        "checked_at": "2026-12-31T19:36:44Z"
+        "checked_at": "2027-01-01T05:44:47Z"
       },
       {
         "id": "tsuburaya-station",
@@ -96,7 +96,7 @@
         "scanned": 0,
         "matched": 0,
         "new_added": 0,
-        "checked_at": "2026-12-31T19:36:44Z"
+        "checked_at": "2027-01-01T05:44:47Z"
       },
       {
         "id": "blokees-official",
@@ -107,7 +107,7 @@
         "scanned": 30,
         "matched": 0,
         "new_added": 0,
-        "checked_at": "2026-12-31T19:36:44Z"
+        "checked_at": "2027-01-01T05:44:47Z"
       },
       {
         "id": "yolopark-official",
@@ -118,11 +118,40 @@
         "scanned": 16,
         "matched": 0,
         "new_added": 0,
-        "checked_at": "2026-12-31T19:36:44Z"
+        "checked_at": "2027-01-01T05:44:47Z"
       }
     ]
   },
   "items": [
+    {
+      "url": "https://hobby.dengeki.com/event/3275545/",
+      "title": "ワンダーフェスティバル（ワンフェス）2027冬（まとめ）",
+      "source_id": "dengeki-hobby",
+      "source_name": "Dengeki Hobby Web",
+      "source_category": "Corporate / Hobby",
+      "published_at": "2026-12-31T23:30:00Z",
+      "discovered_at": "2027-01-01T05:44:47Z",
+      "summary": "2027年2月13日（土）・14日（日）、千葉・幕張メッセで開催される「ワンダーフェスティバル 2027[冬]」。物販や展示などの事前情報、開催当日の速報写真レポートをお届け！ #WF2027W #WF2027冬",
+      "event_keywords": [
+        "WF2027",
+        "WF2027W",
+        "WF2027冬",
+        "ワンフェス2027",
+        "ワンダーフェスティバル2027",
+        "ワンダーフェスティバル 2027",
+        "2027冬",
+        "2027[冬]",
+        "2027［冬］"
+      ],
+      "matched_watchlist": [
+        {
+          "id": "kaiyodo-corp",
+          "brand_en": "Kaiyodo",
+          "grade": "A"
+        }
+      ],
+      "matched_dealers": []
+    },
     {
       "url": "https://hobby.watch.impress.co.jp/docs/news/2168549.html",
       "title": "ボークス「F.S.S.」イベントが2年ぶりに福岡で開催！ 「ボークスF.S.S.シリーズ展ミニキャラバン」来年1月30日より開催春には大阪、高知で開催",
