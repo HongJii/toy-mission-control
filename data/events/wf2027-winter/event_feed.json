@@ -3,12 +3,12 @@
     "schema_version": 1,
     "event_id": "wf2027-winter",
     "event_name": "Wonder Festival 2027 [Winter]",
-    "last_collected_at": "2027-01-01T05:44:47Z",
+    "last_collected_at": "2027-01-01T19:32:12Z",
     "total_items": 3,
     "total_watchlist_items": 1,
     "recent_7d_count": 2,
     "recent_7d_watchlist_count": 1,
-    "new_added_last_run": 1,
+    "new_added_last_run": 0,
     "sources": [
       {
         "id": "sofvi-tokyo",
@@ -19,7 +19,7 @@
         "scanned": 10,
         "matched": 0,
         "new_added": 0,
-        "checked_at": "2027-01-01T05:44:47Z"
+        "checked_at": "2027-01-01T19:32:12Z"
       },
       {
         "id": "hakaba-no-garou",
@@ -30,7 +30,7 @@
         "scanned": 10,
         "matched": 0,
         "new_added": 0,
-        "checked_at": "2027-01-01T05:44:47Z"
+        "checked_at": "2027-01-01T19:32:12Z"
       },
       {
         "id": "dengeki-hobby",
@@ -39,9 +39,9 @@
         "status": "OK",
         "http_status": 200,
         "scanned": 10,
-        "matched": 1,
-        "new_added": 1,
-        "checked_at": "2027-01-01T05:44:47Z"
+        "matched": 0,
+        "new_added": 0,
+        "checked_at": "2027-01-01T19:32:12Z"
       },
       {
         "id": "hobby-watch",
@@ -50,9 +50,9 @@
         "status": "OK",
         "http_status": 200,
         "scanned": 20,
-        "matched": 1,
+        "matched": 0,
         "new_added": 0,
-        "checked_at": "2027-01-01T05:44:47Z"
+        "checked_at": "2027-01-01T19:32:12Z"
       },
       {
         "id": "medicos-official",
@@ -63,7 +63,7 @@
         "scanned": 10,
         "matched": 0,
         "new_added": 0,
-        "checked_at": "2027-01-01T05:44:47Z"
+        "checked_at": "2027-01-01T19:32:12Z"
       },
       {
         "id": "kaiyodo-official",
@@ -74,7 +74,7 @@
         "scanned": 10,
         "matched": 0,
         "new_added": 0,
-        "checked_at": "2027-01-01T05:44:47Z"
+        "checked_at": "2027-01-01T19:32:12Z"
       },
       {
         "id": "tsuburaya-store",
@@ -85,7 +85,7 @@
         "scanned": 30,
         "matched": 0,
         "new_added": 0,
-        "checked_at": "2027-01-01T05:44:47Z"
+        "checked_at": "2027-01-01T19:32:12Z"
       },
       {
         "id": "tsuburaya-station",
@@ -96,7 +96,7 @@
         "scanned": 0,
         "matched": 0,
         "new_added": 0,
-        "checked_at": "2027-01-01T05:44:47Z"
+        "checked_at": "2027-01-01T19:32:12Z"
       },
       {
         "id": "blokees-official",
@@ -107,7 +107,7 @@
         "scanned": 30,
         "matched": 0,
         "new_added": 0,
-        "checked_at": "2027-01-01T05:44:47Z"
+        "checked_at": "2027-01-01T19:32:12Z"
       },
       {
         "id": "yolopark-official",
@@ -118,7 +118,7 @@
         "scanned": 16,
         "matched": 0,
         "new_added": 0,
-        "checked_at": "2027-01-01T05:44:47Z"
+        "checked_at": "2027-01-01T19:32:12Z"
       }
     ]
   },
